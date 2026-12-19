@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rails English 500</title>
-<meta name="claude:search" content="Ứng dụng học 500 từ vựng tiếng Anh cho phỏng vấn lập trình viên Ruby on Rails. Mỗi ngày mở 10 từ mới, mỗi từ có phiên âm IPA, nút nghe phát âm và nghĩa tiếng Việt, kèm bài trắc nghiệm ôn lại các bài đã học. Giao diện thẻ từ trên nền trắng với dải màu đỏ ruby, giống flashcard hoặc Duolingo cho từ vựng IT.">
+<meta name="claude:search" content="Ứng dụng học 500 từ vựng tiếng Anh cho phỏng vấn lập trình viên Ruby on Rails. Mỗi ngày mở 10 từ mới, mỗi từ có phiên âm IPA, nút nghe phát âm, nghĩa tiếng Việt và một câu ví dụ tiếng Anh trong ngữ cảnh phỏng vấn, kèm bài trắc nghiệm ôn lại các bài đã học. Giao diện thẻ từ trên nền trắng với dải màu đỏ ruby, giống flashcard hoặc Duolingo cho từ vựng IT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,6 +51,11 @@ ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 .card h3{font-size:22px;font-weight:700;overflow-wrap:anywhere}
 .ipa{margin:4px 0 6px;color:var(--mute);font-family:"Lucida Sans Unicode","Segoe UI",Inter,sans-serif}
 .vi{margin:0;font-weight:500}
+.ex{grid-column:1/-1;margin:8px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-style:italic;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ex mark{background:none;color:inherit;font-weight:700;font-style:normal;text-decoration:underline;text-decoration-color:var(--ruby);text-decoration-thickness:2px;text-underline-offset:3px}
+.exb{min-height:36px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px;font-weight:600;background:var(--bg)}
+.exb svg{width:16px;height:16px}
+.fb .ex,.miss .ex{border-top-color:rgba(127,127,127,.35)}
 .hide .vi{filter:blur(6px);user-select:none;cursor:pointer}
 .hide .card.show .vi{filter:none}
 .snd{display:flex;flex-direction:column;gap:6px}
@@ -109,7 +114,7 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 <header>
   <div class="wrap">
     <h1>Rails English 500</h1>
-    <p class="sub">500 từ vựng phỏng vấn Ruby on Rails. Mỗi ngày mở 10 từ mới, nghe phát âm, rồi làm trắc nghiệm để ôn bài cũ.</p>
+    <p class="sub">500 từ vựng phỏng vấn Ruby on Rails. Mỗi ngày mở 10 từ mới, nghe phát âm và câu ví dụ, rồi làm trắc nghiệm để ôn bài cũ.</p>
     <div class="stats" id="stats"></div>
     <div class="strip" id="strip" aria-hidden="true"></div>
     <nav id="nav">
@@ -131,528 +136,528 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 <script>
 {
 const RAW=`##Giới thiệu bản thân & kinh nghiệm
-background|ˈbæk.ɡraʊnd|nền tảng, xuất thân
-work experience|wɜːrk ɪkˈspɪr.i.əns|kinh nghiệm làm việc
-hands-on|ˌhændzˈɑːn|thực chiến, trực tiếp làm
-proficient|prəˈfɪʃ.ənt|thành thạo
-specialize in|ˈspeʃ.ə.laɪz ɪn|chuyên về
-years of experience|jɪrz əv ɪkˈspɪr.i.əns|số năm kinh nghiệm
-back-end developer|ˈbæk.end dɪˈvel.ə.pɚ|lập trình viên backend
-full-stack|ˈfʊl.stæk|làm cả frontend lẫn backend
-career path|kəˈrɪr pæθ|lộ trình sự nghiệp
-passionate|ˈpæʃ.ən.ət|đam mê
-self-taught|ˌselfˈtɑːt|tự học
-degree|dɪˈɡriː|bằng cấp
-major|ˈmeɪ.dʒɚ|chuyên ngành
-graduate|ˈɡrædʒ.u.eɪt|tốt nghiệp
-internship|ˈɪn.tɝːn.ʃɪp|thực tập
-freelance|ˈfriː.læns|làm tự do
-outsourcing|ˈaʊt.sɔːr.sɪŋ|gia công phần mềm
-product company|ˈprɑː.dʌkt ˈkʌm.pə.ni|công ty sản phẩm
-startup|ˈstɑːrt.ʌp|công ty khởi nghiệp
-enterprise|ˈen.t̬ɚ.praɪz|doanh nghiệp lớn
-domain|doʊˈmeɪn|lĩnh vực nghiệp vụ
-e-commerce|ˈiːˌkɑː.mɝːs|thương mại điện tử
-fintech|ˈfɪn.tek|công nghệ tài chính
-SaaS|sæs|phần mềm dạng dịch vụ
-portfolio|pɔːrtˈfoʊ.li.oʊ|hồ sơ dự án
+background|ˈbæk.ɡraʊnd|nền tảng, xuất thân|My background is in back-end development with Ruby on Rails.
+work experience|wɜːrk ɪkˈspɪr.i.əns|kinh nghiệm làm việc|I have four years of work experience building web applications.
+hands-on|ˌhændzˈɑːn|thực chiến, trực tiếp làm|I have hands-on experience with Sidekiq and Redis in production.
+proficient|prəˈfɪʃ.ənt|thành thạo|I'm proficient in Ruby, Rails, and PostgreSQL.
+specialize in|ˈspeʃ.ə.laɪz ɪn|chuyên về|I specialize in building scalable APIs for e-commerce platforms.
+years of experience|jɪrz əv ɪkˈspɪr.i.əns|số năm kinh nghiệm|I have five years of experience with Ruby on Rails.
+back-end developer|ˈbæk.end dɪˈvel.ə.pɚ|lập trình viên backend|I currently work as a back-end developer at a product company.
+full-stack|ˈfʊl.stæk|làm cả frontend lẫn backend|In my last role, I worked as a full-stack developer using Rails and React.
+career path|kəˈrɪr pæθ|lộ trình sự nghiệp|My career path has always focused on web development.
+passionate|ˈpæʃ.ən.ət|đam mê|I'm passionate about writing clean, maintainable code.
+self-taught|ˌselfˈtɑːt|tự học|I'm a self-taught developer who started with online Ruby courses.
+degree|dɪˈɡriː|bằng cấp|I have a degree in Computer Science.
+major|ˈmeɪ.dʒɚ|chuyên ngành|My major at university was Software Engineering.
+graduate|ˈɡrædʒ.u.eɪt|tốt nghiệp|I graduated from university in 2020.
+internship|ˈɪn.tɝːn.ʃɪp|thực tập|I started my career with an internship at a local startup.
+freelance|ˈfriː.læns|làm tự do|I did freelance Rails projects for overseas clients for two years.
+outsourcing|ˈaʊt.sɔːr.sɪŋ|gia công phần mềm|I worked at an outsourcing company serving Japanese clients.
+product company|ˈprɑː.dʌkt ˈkʌm.pə.ni|công ty sản phẩm|I want to join a product company and grow with one product long term.
+startup|ˈstɑːrt.ʌp|công ty khởi nghiệp|At a startup, I learned to wear many hats.
+enterprise|ˈen.t̬ɚ.praɪz|doanh nghiệp lớn|I've also worked on enterprise systems with millions of records.
+domain|doʊˈmeɪn|lĩnh vực nghiệp vụ|I have strong knowledge of the logistics domain.
+e-commerce|ˈiːˌkɑː.mɝːs|thương mại điện tử|I built the checkout flow for an e-commerce platform.
+fintech|ˈfɪn.tek|công nghệ tài chính|In fintech, accuracy and security are critical.
+SaaS|sæs|phần mềm dạng dịch vụ|Our SaaS product served over 2,000 business customers.
+portfolio|pɔːrtˈfoʊ.li.oʊ|hồ sơ dự án|You can find my side projects in my portfolio on GitHub.
 ##Ruby core
-object-oriented|ˈɑːb.dʒekt ˈɔːr.i.en.t̬ɪd|hướng đối tượng
-dynamic typing|daɪˈnæm.ɪk ˈtaɪ.pɪŋ|kiểu động
-duck typing|dʌk ˈtaɪ.pɪŋ|định kiểu theo hành vi
-block|blɑːk|khối lệnh truyền vào method
-proc|prɑːk|khối lệnh lưu thành đối tượng
-lambda|ˈlæm.də|hàm ẩn danh
-closure|ˈkloʊ.ʒɚ|bao đóng
-yield|jiːld|chuyển quyền thực thi cho block
-module|ˈmɑː.dʒuːl|mô-đun
-mixin|ˈmɪks.ɪn|trộn module vào class
-include|ɪnˈkluːd|nhúng module làm instance method
-extend|ɪkˈstend|nhúng module làm class method
-prepend|priːˈpend|chèn module lên trước class
-singleton class|ˈsɪŋ.ɡəl.tən klæs|lớp riêng của một đối tượng
-metaprogramming|ˌmet̬.əˈproʊ.ɡræm.ɪŋ|lập trình meta (code sinh code)
-method_missing|ˈmeθ.əd ˈmɪs.ɪŋ|bắt lời gọi method không tồn tại
-define_method|dɪˈfaɪn ˈmeθ.əd|tạo method động
-monkey patching|ˈmʌŋ.ki ˈpætʃ.ɪŋ|sửa class có sẵn lúc chạy
-refinement|rɪˈfaɪn.mənt|patch có phạm vi giới hạn
-symbol|ˈsɪm.bəl|ký hiệu bất biến
-Enumerable|ɪˈnuː.mɚ.ə.bəl|module duyệt tập hợp
-iterator|ˈɪt̬.ə.reɪ.t̬ɚ|bộ lặp
-garbage collection|ˈɡɑːr.bɪdʒ kəˈlek.ʃən|thu gom rác bộ nhớ
-gem|dʒem|thư viện Ruby
-Bundler|ˈbʌnd.lɚ|công cụ quản lý gem
+object-oriented|ˈɑːb.dʒekt ˈɔːr.i.en.t̬ɪd|hướng đối tượng|Ruby is a fully object-oriented language where everything is an object.
+dynamic typing|daɪˈnæm.ɪk ˈtaɪ.pɪŋ|kiểu động|With dynamic typing, Ruby checks types at runtime, not at compile time.
+duck typing|dʌk ˈtaɪ.pɪŋ|định kiểu theo hành vi|Thanks to duck typing, any object that responds to each can be used here.
+block|blɑːk|khối lệnh truyền vào method|I passed a block to each to process every record.
+proc|prɑːk|khối lệnh lưu thành đối tượng|I stored the validation logic in a proc and reused it.
+lambda|ˈlæm.də|hàm ẩn danh|A lambda checks the number of arguments, unlike a proc.
+closure|ˈkloʊ.ʒɚ|bao đóng|A block is a closure, so it can access the local variables around it.
+yield|jiːld|chuyển quyền thực thi cho block|The method calls yield to run the block given to it.
+module|ˈmɑː.dʒuːl|mô-đun|I extracted the shared logic into a module.
+mixin|ˈmɪks.ɪn|trộn module vào class|Comparable is a common mixin in Ruby.
+include|ɪnˈkluːd|nhúng module làm instance method|We include the module to add instance methods to the class.
+extend|ɪkˈstend|nhúng module làm class method|We extend the class with the module to add class methods.
+prepend|priːˈpend|chèn module lên trước class|I used prepend to wrap an existing method with logging.
+singleton class|ˈsɪŋ.ɡəl.tən klæs|lớp riêng của một đối tượng|Class methods are actually defined on the singleton class.
+metaprogramming|ˌmet̬.əˈproʊ.ɡræm.ɪŋ|lập trình meta (code sinh code)|Rails uses metaprogramming to generate attribute methods.
+method_missing|ˈmeθ.əd ˈmɪs.ɪŋ|bắt lời gọi method không tồn tại|Old versions of Active Record used method_missing for dynamic finders.
+define_method|dɪˈfaɪn ˈmeθ.əd|tạo method động|I used define_method to generate similar methods dynamically.
+monkey patching|ˈmʌŋ.ki ˈpætʃ.ɪŋ|sửa class có sẵn lúc chạy|Monkey patching core classes can cause hard-to-find bugs.
+refinement|rɪˈfaɪn.mənt|patch có phạm vi giới hạn|I used a refinement so the change only affects one file.
+symbol|ˈsɪm.bəl|ký hiệu bất biến|A symbol is memory-efficient, so we use symbols as hash keys.
+Enumerable|ɪˈnuː.mɚ.ə.bəl|module duyệt tập hợp|Methods like map and select come from Enumerable.
+iterator|ˈɪt̬.ə.reɪ.t̬ɚ|bộ lặp|each_with_index is a handy iterator.
+garbage collection|ˈɡɑːr.bɪdʒ kəˈlek.ʃən|thu gom rác bộ nhớ|We tuned garbage collection to reduce memory spikes.
+gem|dʒem|thư viện Ruby|I wrote an internal gem to share code between services.
+Bundler|ˈbʌnd.lɚ|công cụ quản lý gem|Bundler makes sure every environment uses the same gem versions.
 ##Rails core
-convention over configuration|kənˈven.ʃən ˈoʊ.vɚ kənˌfɪɡ.jəˈreɪ.ʃən|quy ước hơn cấu hình
-DRY|draɪ|không lặp lại code (Don't Repeat Yourself)
-MVC|ˌem.viːˈsiː|kiến trúc Model-View-Controller
-model|ˈmɑː.dəl|tầng dữ liệu và nghiệp vụ
-view|vjuː|tầng giao diện
-controller|kənˈtroʊ.lɚ|tầng điều khiển request
-routing|ˈruː.t̬ɪŋ|định tuyến
-RESTful|ˈrest.fəl|theo chuẩn REST
-resource|ˈriː.sɔːrs|tài nguyên
-nested routes|ˈnes.tɪd ruːts|route lồng nhau
-helper|ˈhel.pɚ|hàm hỗ trợ cho view
-partial|ˈpɑːr.ʃəl|view con dùng lại
-layout|ˈleɪ.aʊt|khung giao diện chung
-asset pipeline|ˈæs.et ˈpaɪp.laɪn|xử lý tài nguyên tĩnh
-Hotwire|ˈhɑːt.waɪɚ|bộ công cụ HTML-over-the-wire
-Turbo|ˈtɝː.boʊ|tăng tốc điều hướng trang
-Stimulus|ˈstɪm.jə.ləs|framework JS nhẹ của Rails
-Action Cable|ˈæk.ʃən ˈkeɪ.bəl|WebSocket của Rails
-Active Job|ˈæk.tɪv dʒɑːb|khung xử lý job nền
-Action Mailer|ˈæk.ʃən ˈmeɪ.lɚ|gửi email
-Active Storage|ˈæk.tɪv ˈstɔːr.ɪdʒ|lưu trữ file
-concern|kənˈsɝːn|module dùng chung
-initializer|ɪˈnɪʃ.əl.aɪ.zɚ|file khởi tạo
-environment|ɪnˈvaɪ.rən.mənt|môi trường chạy
-credentials|krəˈden.ʃəlz|thông tin bí mật được mã hóa
+convention over configuration|kənˈven.ʃən ˈoʊ.vɚ kənˌfɪɡ.jəˈreɪ.ʃən|quy ước hơn cấu hình|Convention over configuration lets us build features quickly in Rails.
+DRY|draɪ|không lặp lại code (Don't Repeat Yourself)|I refactored the controllers to keep the code DRY.
+MVC|ˌem.viːˈsiː|kiến trúc Model-View-Controller|Rails follows the MVC pattern.
+model|ˈmɑː.dəl|tầng dữ liệu và nghiệp vụ|I keep business rules in the model or in service objects.
+view|vjuː|tầng giao diện|The view should contain as little logic as possible.
+controller|kənˈtroʊ.lɚ|tầng điều khiển request|I keep each controller thin and focused on HTTP concerns.
+routing|ˈruː.t̬ɪŋ|định tuyến|Rails routing maps URLs to controller actions.
+RESTful|ˈrest.fəl|theo chuẩn REST|We designed RESTful routes for all resources.
+resource|ˈriː.sɔːrs|tài nguyên|Each order is a resource with its own endpoints.
+nested routes|ˈnes.tɪd ruːts|route lồng nhau|We used nested routes for comments under posts.
+helper|ˈhel.pɚ|hàm hỗ trợ cho view|I moved the date formatting logic into a helper.
+partial|ˈpɑːr.ʃəl|view con dùng lại|I extracted the form into a partial so we can reuse it.
+layout|ˈleɪ.aʊt|khung giao diện chung|The admin area uses a different layout.
+asset pipeline|ˈæs.et ˈpaɪp.laɪn|xử lý tài nguyên tĩnh|The asset pipeline compiles and fingerprints our CSS files.
+Hotwire|ˈhɑːt.waɪɚ|bộ công cụ HTML-over-the-wire|With Hotwire, we built interactive pages with very little JavaScript.
+Turbo|ˈtɝː.boʊ|tăng tốc điều hướng trang|Turbo Streams update parts of the page in real time.
+Stimulus|ˈstɪm.jə.ləs|framework JS nhẹ của Rails|I used Stimulus for small interactions like dropdowns.
+Action Cable|ˈæk.ʃən ˈkeɪ.bəl|WebSocket của Rails|We used Action Cable to push live notifications.
+Active Job|ˈæk.tɪv dʒɑːb|khung xử lý job nền|Active Job gives us one interface for different queue backends.
+Action Mailer|ˈæk.ʃən ˈmeɪ.lɚ|gửi email|We send order confirmation emails with Action Mailer.
+Active Storage|ˈæk.tɪv ˈstɔːr.ɪdʒ|lưu trữ file|Users upload avatars to S3 through Active Storage.
+concern|kənˈsɝːn|module dùng chung|I extracted the soft-delete logic into a concern.
+initializer|ɪˈnɪʃ.əl.aɪ.zɚ|file khởi tạo|We configure Sidekiq in an initializer.
+environment|ɪnˈvaɪ.rən.mənt|môi trường chạy|Each environment has its own database settings.
+credentials|krəˈden.ʃəlz|thông tin bí mật được mã hóa|API keys are stored in encrypted credentials.
 ##Active Record & Database
-ORM|ˌoʊ.ɑːrˈem|ánh xạ đối tượng sang bảng
-migration|maɪˈɡreɪ.ʃən|thay đổi cấu trúc DB
-schema|ˈskiː.mə|cấu trúc DB
-association|əˌsoʊ.siˈeɪ.ʃən|quan hệ giữa các model
-has_many|hæz ˈmen.i|quan hệ một-nhiều
-belongs_to|bɪˈlɑːŋz tuː|quan hệ thuộc về
-polymorphic association|ˌpɑː.liˈmɔːr.fɪk əˌsoʊ.siˈeɪ.ʃən|quan hệ đa hình
-validation|ˌvæl.əˈdeɪ.ʃən|kiểm tra dữ liệu
-callback|ˈkɑːl.bæk|hook vòng đời
-scope|skoʊp|truy vấn được đặt tên
-query interface|ˈkwɪr.i ˈɪn.t̬ɚ.feɪs|giao diện truy vấn
-eager loading|ˈiː.ɡɚ ˈloʊ.dɪŋ|tải trước dữ liệu liên quan
-includes|ɪnˈkluːdz|method tải kèm quan hệ
-preload|ˌpriːˈloʊd|tải trước bằng truy vấn riêng
-N+1 query|en plʌs wʌn ˈkwɪr.i|lỗi truy vấn lặp
-index|ˈɪn.deks|chỉ mục
-composite index|kəmˈpɑː.zɪt ˈɪn.deks|chỉ mục nhiều cột
-foreign key|ˈfɔːr.ən kiː|khóa ngoại
-transaction|trænˈzæk.ʃən|giao dịch
-rollback|ˈroʊl.bæk|hoàn tác
-constraint|kənˈstreɪnt|ràng buộc
-normalization|ˌnɔːr.mə.ləˈzeɪ.ʃən|chuẩn hóa
-denormalization|diːˌnɔːr.mə.ləˈzeɪ.ʃən|phi chuẩn hóa
-PostgreSQL|ˈpoʊst.ɡres.kjuːˈel|hệ quản trị CSDL PostgreSQL
-MySQL|ˌmaɪ.es.kjuːˈel|hệ quản trị CSDL MySQL
+ORM|ˌoʊ.ɑːrˈem|ánh xạ đối tượng sang bảng|Active Record is the ORM that comes with Rails.
+migration|maɪˈɡreɪ.ʃən|thay đổi cấu trúc DB|I wrote a migration to add an index without locking the table.
+schema|ˈskiː.mə|cấu trúc DB|The schema file shows the current database structure.
+association|əˌsoʊ.siˈeɪ.ʃən|quan hệ giữa các model|I set up an association between users and orders.
+has_many|hæz ˈmen.i|quan hệ một-nhiều|A user has_many orders.
+belongs_to|bɪˈlɑːŋz tuː|quan hệ thuộc về|Each order belongs_to a user.
+polymorphic association|ˌpɑː.liˈmɔːr.fɪk əˌsoʊ.siˈeɪ.ʃən|quan hệ đa hình|Comments use a polymorphic association to attach to posts or videos.
+validation|ˌvæl.əˈdeɪ.ʃən|kiểm tra dữ liệu|I added a validation to make sure emails are unique.
+callback|ˈkɑːl.bæk|hook vòng đời|I avoid putting heavy logic in a callback.
+scope|skoʊp|truy vấn được đặt tên|I created a scope called active for published products.
+query interface|ˈkwɪr.i ˈɪn.t̬ɚ.feɪs|giao diện truy vấn|The query interface lets us chain where, order, and limit.
+eager loading|ˈiː.ɡɚ ˈloʊ.dɪŋ|tải trước dữ liệu liên quan|Eager loading fixed the slow dashboard page.
+includes|ɪnˈkluːdz|method tải kèm quan hệ|I used includes to load authors together with posts.
+preload|ˌpriːˈloʊd|tải trước bằng truy vấn riêng|Preload runs a separate query for each association.
+N+1 query|en plʌs wʌn ˈkwɪr.i|lỗi truy vấn lặp|We caught an N+1 query with the Bullet gem.
+index|ˈɪn.deks|chỉ mục|Adding an index cut the query time from two seconds to twenty milliseconds.
+composite index|kəmˈpɑː.zɪt ˈɪn.deks|chỉ mục nhiều cột|We added a composite index on user_id and created_at.
+foreign key|ˈfɔːr.ən kiː|khóa ngoại|A foreign key constraint keeps the data consistent.
+transaction|trænˈzæk.ʃən|giao dịch|I wrapped the payment and order creation in a transaction.
+rollback|ˈroʊl.bæk|hoàn tác|If any step fails, the transaction does a rollback.
+constraint|kənˈstreɪnt|ràng buộc|We added a database constraint, not just a model validation.
+normalization|ˌnɔːr.mə.ləˈzeɪ.ʃən|chuẩn hóa|Normalization reduces duplicated data.
+denormalization|diːˌnɔːr.mə.ləˈzeɪ.ʃən|phi chuẩn hóa|We used denormalization to speed up reporting queries.
+PostgreSQL|ˈpoʊst.ɡres.kjuːˈel|hệ quản trị CSDL PostgreSQL|We use PostgreSQL features like JSONB and full-text search.
+MySQL|ˌmaɪ.es.kjuːˈel|hệ quản trị CSDL MySQL|My previous project ran on MySQL.
 ##Hiệu năng & mở rộng
-performance|pɚˈfɔːr.məns|hiệu năng
-bottleneck|ˈbɑː.t̬əl.nek|điểm nghẽn
-latency|ˈleɪ.tən.si|độ trễ
-throughput|ˈθruː.pʊt|thông lượng
-response time|rɪˈspɑːns taɪm|thời gian phản hồi
-caching|ˈkæʃ.ɪŋ|bộ nhớ đệm
-fragment caching|ˈfræɡ.mənt ˈkæʃ.ɪŋ|cache từng phần view
-Russian doll caching|ˈrʌʃ.ən dɑːl ˈkæʃ.ɪŋ|cache lồng nhau
-Redis|ˈred.ɪs|kho dữ liệu trong bộ nhớ
-Memcached|ˈmem.kæʃt|hệ thống cache bộ nhớ
-background job|ˈbæk.ɡraʊnd dʒɑːb|tác vụ nền
-Sidekiq|ˈsaɪd.kɪk|thư viện xử lý job nền
-queue|kjuː|hàng đợi
-concurrency|kənˈkɝː.ən.si|xử lý đồng thời
-thread-safe|ˈθred.seɪf|an toàn đa luồng
-Puma|ˈpjuː.mə|web server cho Rails
-load balancer|loʊd ˈbæl.ən.sɚ|cân bằng tải
-horizontal scaling|ˌhɔːr.ɪˈzɑːn.t̬əl ˈskeɪ.lɪŋ|mở rộng ngang
-vertical scaling|ˈvɝː.t̬ɪ.kəl ˈskeɪ.lɪŋ|mở rộng dọc
-sharding|ˈʃɑːr.dɪŋ|phân mảnh DB
-replication|ˌrep.ləˈkeɪ.ʃən|nhân bản DB
-read replica|riːd ˈrep.lɪ.kə|bản sao chỉ đọc
-pagination|ˌpædʒ.əˈneɪ.ʃən|phân trang
-profiling|ˈproʊ.faɪ.lɪŋ|phân tích hiệu năng
-benchmark|ˈbentʃ.mɑːrk|đo hiệu năng
+performance|pɚˈfɔːr.məns|hiệu năng|I improved the performance of our search API.
+bottleneck|ˈbɑː.t̬əl.nek|điểm nghẽn|Profiling showed that the database was the bottleneck.
+latency|ˈleɪ.tən.si|độ trễ|We reduced API latency by 40 percent.
+throughput|ˈθruː.pʊt|thông lượng|Adding more Sidekiq workers increased throughput.
+response time|rɪˈspɑːns taɪm|thời gian phản hồi|The average response time dropped to 150 milliseconds.
+caching|ˈkæʃ.ɪŋ|bộ nhớ đệm|Caching the product list reduced database load significantly.
+fragment caching|ˈfræɡ.mənt ˈkæʃ.ɪŋ|cache từng phần view|I used fragment caching for the product cards.
+Russian doll caching|ˈrʌʃ.ən dɑːl ˈkæʃ.ɪŋ|cache lồng nhau|Russian doll caching lets us reuse nested fragments.
+Redis|ˈred.ɪs|kho dữ liệu trong bộ nhớ|We use Redis for caching and as the Sidekiq backend.
+Memcached|ˈmem.kæʃt|hệ thống cache bộ nhớ|The legacy app stored sessions in Memcached.
+background job|ˈbæk.ɡraʊnd dʒɑːb|tác vụ nền|Sending emails runs in a background job.
+Sidekiq|ˈsaɪd.kɪk|thư viện xử lý job nền|Sidekiq processes about one million jobs per day in our system.
+queue|kjuː|hàng đợi|We use a separate queue for critical jobs.
+concurrency|kənˈkɝː.ən.si|xử lý đồng thời|Puma handles concurrency with multiple threads.
+thread-safe|ˈθred.seɪf|an toàn đa luồng|Make sure your code is thread-safe before increasing the number of threads.
+Puma|ˈpjuː.mə|web server cho Rails|We tuned Puma workers and threads to match our server's CPU.
+load balancer|loʊd ˈbæl.ən.sɚ|cân bằng tải|The load balancer spreads traffic across four app servers.
+horizontal scaling|ˌhɔːr.ɪˈzɑːn.t̬əl ˈskeɪ.lɪŋ|mở rộng ngang|We chose horizontal scaling by adding more app servers.
+vertical scaling|ˈvɝː.t̬ɪ.kəl ˈskeɪ.lɪŋ|mở rộng dọc|Vertical scaling was a quick fix, but it got expensive.
+sharding|ˈʃɑːr.dɪŋ|phân mảnh DB|We considered sharding when the orders table reached a billion rows.
+replication|ˌrep.ləˈkeɪ.ʃən|nhân bản DB|Replication keeps a copy of the database on another server.
+read replica|riːd ˈrep.lɪ.kə|bản sao chỉ đọc|Heavy reports run against a read replica.
+pagination|ˌpædʒ.əˈneɪ.ʃən|phân trang|I added pagination to stop loading thousands of records at once.
+profiling|ˈproʊ.faɪ.lɪŋ|phân tích hiệu năng|I used rack-mini-profiler for profiling slow pages.
+benchmark|ˈbentʃ.mɑːrk|đo hiệu năng|I wrote a benchmark to compare the two approaches.
 ##Testing & chất lượng code
-RSpec|ˈɑːr.spek|framework test RSpec
-Minitest|ˈmɪn.i.test|framework test mặc định của Rails
-unit test|ˈjuː.nɪt test|kiểm thử đơn vị
-integration test|ˌɪn.t̬əˈɡreɪ.ʃən test|kiểm thử tích hợp
-system test|ˈsɪs.təm test|kiểm thử hệ thống
-end-to-end|ˌend.təˈend|kiểm thử toàn luồng
-test coverage|test ˈkʌv.ɚ.ɪdʒ|độ phủ test
-TDD|ˌtiː.diːˈdiː|viết test trước code
-BDD|ˌbiː.diːˈdiː|phát triển theo hành vi
-FactoryBot|ˈfæk.tɚ.i bɑːt|thư viện tạo dữ liệu test
-fixture|ˈfɪks.tʃɚ|dữ liệu mẫu cố định
-mock|mɑːk|đối tượng giả
-stub|stʌb|giả lập kết quả trả về
-test double|test ˈdʌb.əl|đối tượng thay thế khi test
-regression|rɪˈɡreʃ.ən|lỗi tái phát
-edge case|edʒ keɪs|trường hợp biên
-assertion|əˈsɝː.ʃən|khẳng định trong test
-Capybara|ˌkæp.ɪˈbɑːr.ə|thư viện mô phỏng trình duyệt
-flaky test|ˈfleɪ.ki test|test lúc pass lúc fail
-linting|ˈlɪn.tɪŋ|kiểm tra style code
-RuboCop|ˈruː.boʊ.kɑːp|công cụ lint cho Ruby
-code review|koʊd rɪˈvjuː|review code
-static analysis|ˈstæt̬.ɪk əˈnæl.ə.sɪs|phân tích tĩnh
-refactor|riːˈfæk.tɚ|tái cấu trúc code
-technical debt|ˈtek.nɪ.kəl det|nợ kỹ thuật
+RSpec|ˈɑːr.spek|framework test RSpec|We write all our tests in RSpec.
+Minitest|ˈmɪn.i.test|framework test mặc định của Rails|Minitest is simple and ships with Rails by default.
+unit test|ˈjuː.nɪt test|kiểm thử đơn vị|Every service object has its own unit test.
+integration test|ˌɪn.t̬əˈɡreɪ.ʃən test|kiểm thử tích hợp|An integration test checks that the parts work together.
+system test|ˈsɪs.təm test|kiểm thử hệ thống|A system test simulates a real user clicking through the app.
+end-to-end|ˌend.təˈend|kiểm thử toàn luồng|We run end-to-end tests before every release.
+test coverage|test ˈkʌv.ɚ.ɪdʒ|độ phủ test|Our test coverage is above 90 percent.
+TDD|ˌtiː.diːˈdiː|viết test trước code|I practice TDD for complex business logic.
+BDD|ˌbiː.diːˈdiː|phát triển theo hành vi|With BDD, tests read like descriptions of behavior.
+FactoryBot|ˈfæk.tɚ.i bɑːt|thư viện tạo dữ liệu test|We use FactoryBot to create test data.
+fixture|ˈfɪks.tʃɚ|dữ liệu mẫu cố định|A fixture loads the same sample data for every test.
+mock|mɑːk|đối tượng giả|I used a mock to avoid calling the real payment API.
+stub|stʌb|giả lập kết quả trả về|I used a stub to make the HTTP request return a fixed response.
+test double|test ˈdʌb.əl|đối tượng thay thế khi test|A test double replaces a slow dependency during tests.
+regression|rɪˈɡreʃ.ən|lỗi tái phát|I added a test to prevent this regression in the future.
+edge case|edʒ keɪs|trường hợp biên|Always consider an edge case like an empty list or a nil value.
+assertion|əˈsɝː.ʃən|khẳng định trong test|Each test should have a clear assertion.
+Capybara|ˌkæp.ɪˈbɑːr.ə|thư viện mô phỏng trình duyệt|Capybara fills in forms and clicks buttons in system tests.
+flaky test|ˈfleɪ.ki test|test lúc pass lúc fail|I fixed a flaky test caused by time zones.
+linting|ˈlɪn.tɪŋ|kiểm tra style code|Linting runs automatically on every pull request.
+RuboCop|ˈruː.boʊ.kɑːp|công cụ lint cho Ruby|RuboCop keeps our code style consistent.
+code review|koʊd rɪˈvjuː|review code|I learn a lot from code review feedback.
+static analysis|ˈstæt̬.ɪk əˈnæl.ə.sɪs|phân tích tĩnh|Static analysis tools catch problems before runtime.
+refactor|riːˈfæk.tɚ|tái cấu trúc code|I helped refactor a 500-line model into smaller service objects.
+technical debt|ˈtek.nɪ.kəl det|nợ kỹ thuật|We set aside time every sprint to pay down technical debt.
 ##Kiến trúc & thiết kế
-architecture|ˈɑːr.kə.tek.tʃɚ|kiến trúc
-monolith|ˈmɑː.nə.lɪθ|ứng dụng nguyên khối
-modular monolith|ˈmɑː.dʒə.lɚ ˈmɑː.nə.lɪθ|nguyên khối chia module
-microservices|ˈmaɪ.kroʊˌsɝː.vɪ.sɪz|vi dịch vụ
-service object|ˈsɝː.vɪs ˈɑːb.dʒekt|đối tượng chứa nghiệp vụ
-form object|fɔːrm ˈɑːb.dʒekt|đối tượng xử lý form
-query object|ˈkwɪr.i ˈɑːb.dʒekt|đối tượng đóng gói truy vấn
-presenter|prɪˈzen.t̬ɚ|lớp trình bày dữ liệu
-decorator|ˈdek.ə.reɪ.t̬ɚ|lớp bổ sung hành vi
-design pattern|dɪˈzaɪn ˈpæt̬.ɚn|mẫu thiết kế
-SOLID|ˈsɑː.lɪd|5 nguyên tắc thiết kế hướng đối tượng
-single responsibility|ˈsɪŋ.ɡəl rɪˌspɑːn.səˈbɪl.ə.t̬i|đơn trách nhiệm
-separation of concerns|ˌsep.əˈreɪ.ʃən əv kənˈsɝːnz|tách biệt trách nhiệm
-dependency injection|dɪˈpen.dən.si ɪnˈdʒek.ʃən|tiêm phụ thuộc
-coupling|ˈkʌp.lɪŋ|độ phụ thuộc giữa các phần
-cohesion|koʊˈhiː.ʒən|độ gắn kết
-abstraction|æbˈstræk.ʃən|trừu tượng hóa
-encapsulation|ɪnˌkæp.səˈleɪ.ʃən|đóng gói
-inheritance|ɪnˈher.ɪ.t̬əns|kế thừa
-composition|ˌkɑːm.pəˈzɪʃ.ən|kết hợp đối tượng
-domain-driven design|doʊˈmeɪn ˈdrɪv.ən dɪˈzaɪn|thiết kế hướng nghiệp vụ
-event-driven|ɪˈvent ˈdrɪv.ən|hướng sự kiện
-maintainable|meɪnˈteɪ.nə.bəl|dễ bảo trì
-scalable|ˈskeɪ.lə.bəl|dễ mở rộng
-extensible|ɪkˈsten.sə.bəl|dễ thêm tính năng
+architecture|ˈɑːr.kə.tek.tʃɚ|kiến trúc|I designed the architecture for our new billing system.
+monolith|ˈmɑː.nə.lɪθ|ứng dụng nguyên khối|Our app started as a Rails monolith.
+modular monolith|ˈmɑː.dʒə.lɚ ˈmɑː.nə.lɪθ|nguyên khối chia module|We moved to a modular monolith instead of microservices.
+microservices|ˈmaɪ.kroʊˌsɝː.vɪ.sɪz|vi dịch vụ|Microservices add complexity, so we only use them when needed.
+service object|ˈsɝː.vɪs ˈɑːb.dʒekt|đối tượng chứa nghiệp vụ|I moved the checkout logic into a service object.
+form object|fɔːrm ˈɑːb.dʒekt|đối tượng xử lý form|A form object handles a sign-up form that touches three models.
+query object|ˈkwɪr.i ˈɑːb.dʒekt|đối tượng đóng gói truy vấn|I wrapped the complex search in a query object.
+presenter|prɪˈzen.t̬ɚ|lớp trình bày dữ liệu|A presenter formats data for the view.
+decorator|ˈdek.ə.reɪ.t̬ɚ|lớp bổ sung hành vi|We used a decorator to add display methods to the model.
+design pattern|dɪˈzaɪn ˈpæt̬.ɚn|mẫu thiết kế|Choosing the right design pattern makes code easier to change.
+SOLID|ˈsɑː.lɪd|5 nguyên tắc thiết kế hướng đối tượng|I try to follow SOLID principles when designing classes.
+single responsibility|ˈsɪŋ.ɡəl rɪˌspɑːn.səˈbɪl.ə.t̬i|đơn trách nhiệm|Each class should have a single responsibility.
+separation of concerns|ˌsep.əˈreɪ.ʃən əv kənˈsɝːnz|tách biệt trách nhiệm|Separation of concerns keeps our controllers thin.
+dependency injection|dɪˈpen.dən.si ɪnˈdʒek.ʃən|tiêm phụ thuộc|Dependency injection makes the class easier to test.
+coupling|ˈkʌp.lɪŋ|độ phụ thuộc giữa các phần|Loose coupling lets us change one part without breaking others.
+cohesion|koʊˈhiː.ʒən|độ gắn kết|High cohesion means related code lives together.
+abstraction|æbˈstræk.ʃən|trừu tượng hóa|I created an abstraction over different payment providers.
+encapsulation|ɪnˌkæp.səˈleɪ.ʃən|đóng gói|Encapsulation hides internal details behind a clear interface.
+inheritance|ɪnˈher.ɪ.t̬əns|kế thừa|I prefer composition over deep inheritance.
+composition|ˌkɑːm.pəˈzɪʃ.ən|kết hợp đối tượng|Composition made our notification system more flexible.
+domain-driven design|doʊˈmeɪn ˈdrɪv.ən dɪˈzaɪn|thiết kế hướng nghiệp vụ|We used domain-driven design to organize code by business area.
+event-driven|ɪˈvent ˈdrɪv.ən|hướng sự kiện|An event-driven design lets services react to order updates.
+maintainable|meɪnˈteɪ.nə.bəl|dễ bảo trì|My goal is to keep the codebase maintainable for the whole team.
+scalable|ˈskeɪ.lə.bəl|dễ mở rộng|We built a scalable system that handled ten times more traffic.
+extensible|ɪkˈsten.sə.bəl|dễ thêm tính năng|The plugin system is extensible, so adding new providers is easy.
 ##API & tích hợp
-API|ˌeɪ.piːˈaɪ|giao diện lập trình ứng dụng
-REST|rest|kiến trúc API REST
-GraphQL|ˈɡræf.kjuːˌel|ngôn ngữ truy vấn API
-endpoint|ˈend.pɔɪnt|điểm truy cập API
-JSON|ˈdʒeɪ.sən|định dạng dữ liệu JSON
-serializer|ˈsɪr.i.ə.laɪ.zɚ|bộ chuyển đổi dữ liệu trả về
-versioning|ˈvɝː.ʒən.ɪŋ|quản lý phiên bản API
-authentication|ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực
-authorization|ˌɑː.θɚ.əˈzeɪ.ʃən|phân quyền
-JWT|ˌdʒeɪ.dʌb.əl.juːˈtiː|token JSON Web Token
-OAuth|ˈoʊ.ɑːθ|chuẩn ủy quyền OAuth
-token|ˈtoʊ.kən|mã thông báo
-webhook|ˈweb.hʊk|gọi ngược khi có sự kiện
-third-party|ˌθɝːdˈpɑːr.t̬i|bên thứ ba
-payment gateway|ˈpeɪ.mənt ˈɡeɪt.weɪ|cổng thanh toán
-rate limiting|reɪt ˈlɪm.ɪ.t̬ɪŋ|giới hạn số request
-throttling|ˈθrɑː.t̬əl.ɪŋ|điều tiết lưu lượng
-idempotent|ˌaɪ.dəmˈpoʊ.tənt|gọi nhiều lần vẫn cho cùng kết quả
-status code|ˈsteɪ.t̬əs koʊd|mã trạng thái HTTP
-payload|ˈpeɪ.loʊd|dữ liệu gửi đi
-request|rɪˈkwest|yêu cầu
-response|rɪˈspɑːns|phản hồi
-API documentation|ˌeɪ.piːˈaɪ ˌdɑː.kjə.menˈteɪ.ʃən|tài liệu API
-Swagger|ˈswæɡ.ɚ|bộ công cụ mô tả API (OpenAPI)
-API-only mode|ˌeɪ.piːˈaɪ ˈoʊn.li moʊd|chế độ Rails chỉ làm API
+API|ˌeɪ.piːˈaɪ|giao diện lập trình ứng dụng|I built a public API used by our mobile apps.
+REST|rest|kiến trúc API REST|Our services communicate over REST.
+GraphQL|ˈɡræf.kjuːˌel|ngôn ngữ truy vấn API|We used GraphQL so the frontend can request only the fields it needs.
+endpoint|ˈend.pɔɪnt|điểm truy cập API|I added a new endpoint for order history.
+JSON|ˈdʒeɪ.sən|định dạng dữ liệu JSON|The API returns data in JSON format.
+serializer|ˈsɪr.i.ə.laɪ.zɚ|bộ chuyển đổi dữ liệu trả về|I used a serializer to control which fields are returned.
+versioning|ˈvɝː.ʒən.ɪŋ|quản lý phiên bản API|API versioning lets old mobile apps keep working.
+authentication|ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực|We handle authentication with Devise and JWT.
+authorization|ˌɑː.θɚ.əˈzeɪ.ʃən|phân quyền|Authorization decides what each user is allowed to do.
+JWT|ˌdʒeɪ.dʌb.əl.juːˈtiː|token JSON Web Token|The mobile app sends a JWT with every request.
+OAuth|ˈoʊ.ɑːθ|chuẩn ủy quyền OAuth|Users can sign in with Google through OAuth.
+token|ˈtoʊ.kən|mã thông báo|The token expires after 24 hours.
+webhook|ˈweb.hʊk|gọi ngược khi có sự kiện|We receive a webhook when a payment succeeds.
+third-party|ˌθɝːdˈpɑːr.t̬i|bên thứ ba|I integrated several third-party services, such as Stripe and Twilio.
+payment gateway|ˈpeɪ.mənt ˈɡeɪt.weɪ|cổng thanh toán|I integrated a local payment gateway for Vietnamese customers.
+rate limiting|reɪt ˈlɪm.ɪ.t̬ɪŋ|giới hạn số request|We added rate limiting to protect the API from abuse.
+throttling|ˈθrɑː.t̬əl.ɪŋ|điều tiết lưu lượng|Throttling slows down clients that send too many requests.
+idempotent|ˌaɪ.dəmˈpoʊ.tənt|gọi nhiều lần vẫn cho cùng kết quả|Payment endpoints must be idempotent to avoid double charges.
+status code|ˈsteɪ.t̬əs koʊd|mã trạng thái HTTP|The API returns a 422 status code for validation errors.
+payload|ˈpeɪ.loʊd|dữ liệu gửi đi|The webhook payload contains the order ID and status.
+request|rɪˈkwest|yêu cầu|Each request is logged with a unique request ID.
+response|rɪˈspɑːns|phản hồi|The response includes pagination metadata.
+API documentation|ˌeɪ.piːˈaɪ ˌdɑː.kjə.menˈteɪ.ʃən|tài liệu API|I keep the API documentation up to date for the mobile team.
+Swagger|ˈswæɡ.ɚ|bộ công cụ mô tả API (OpenAPI)|We generate Swagger docs from our request specs.
+API-only mode|ˌeɪ.piːˈaɪ ˈoʊn.li moʊd|chế độ Rails chỉ làm API|We created the backend in API-only mode.
 ##Bảo mật
-security|sɪˈkjʊr.ə.t̬i|bảo mật
-vulnerability|ˌvʌl.nɚ.əˈbɪl.ə.t̬i|lỗ hổng
-SQL injection|ˌes.kjuːˈel ɪnˈdʒek.ʃən|tấn công chèn câu lệnh SQL
-XSS|ˌeks.esˈes|tấn công chèn script (cross-site scripting)
-CSRF|ˌsiː.es.ɑːrˈef|giả mạo request (cross-site request forgery)
-mass assignment|mæs əˈsaɪn.mənt|gán thuộc tính hàng loạt
-strong parameters|strɑːŋ pəˈræm.ə.t̬ɚz|lọc tham số được phép
-encryption|ɪnˈkrɪp.ʃən|mã hóa
-hashing|ˈhæʃ.ɪŋ|băm
-bcrypt|ˈbiː.krɪpt|thuật toán băm mật khẩu
-Devise|dɪˈvaɪz|gem xác thực người dùng
-Pundit|ˈpʌn.dɪt|gem phân quyền theo policy
-CanCanCan|ˌkæn.kænˈkæn|gem phân quyền theo ability
-sanitize|ˈsæn.ə.taɪz|làm sạch dữ liệu đầu vào
-sensitive data|ˈsen.sə.t̬ɪv ˈdeɪ.t̬ə|dữ liệu nhạy cảm
-compliance|kəmˈplaɪ.əns|tuân thủ quy định
-GDPR|ˌdʒiː.diː.piːˈɑːr|quy định bảo vệ dữ liệu của EU
-audit log|ˈɑː.dɪt lɑːɡ|nhật ký kiểm toán
-penetration testing|ˌpen.əˈtreɪ.ʃən ˈtes.tɪŋ|kiểm thử xâm nhập
-Brakeman|ˈbreɪk.mən|công cụ quét bảo mật Rails
-patch|pætʃ|bản vá
-HTTPS|ˌeɪtʃ.tiː.tiː.piːˈes|giao thức web bảo mật
-access control|ˈæk.ses kənˈtroʊl|kiểm soát truy cập
-two-factor authentication|ˈtuː.fæk.tɚ ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực hai lớp
-OWASP|ˈoʊ.wɑːsp|tổ chức về bảo mật ứng dụng web
+security|sɪˈkjʊr.ə.t̬i|bảo mật|Security is part of every code review.
+vulnerability|ˌvʌl.nɚ.əˈbɪl.ə.t̬i|lỗ hổng|We fixed a vulnerability reported by a security scanner.
+SQL injection|ˌes.kjuːˈel ɪnˈdʒek.ʃən|tấn công chèn câu lệnh SQL|Using parameterized queries prevents SQL injection.
+XSS|ˌeks.esˈes|tấn công chèn script (cross-site scripting)|Rails escapes output by default to prevent XSS.
+CSRF|ˌsiː.es.ɑːrˈef|giả mạo request (cross-site request forgery)|Rails includes CSRF protection for form submissions.
+mass assignment|mæs əˈsaɪn.mənt|gán thuộc tính hàng loạt|Mass assignment can let users change fields they shouldn't.
+strong parameters|strɑːŋ pəˈræm.ə.t̬ɚz|lọc tham số được phép|Strong parameters only allow permitted attributes.
+encryption|ɪnˈkrɪp.ʃən|mã hóa|We use encryption for sensitive fields like ID numbers.
+hashing|ˈhæʃ.ɪŋ|băm|Passwords are stored using hashing, never as plain text.
+bcrypt|ˈbiː.krɪpt|thuật toán băm mật khẩu|Devise uses bcrypt to hash passwords.
+Devise|dɪˈvaɪz|gem xác thực người dùng|We use Devise for sign-up, login, and password reset.
+Pundit|ˈpʌn.dɪt|gem phân quyền theo policy|Pundit policies keep our authorization rules clear.
+CanCanCan|ˌkæn.kænˈkæn|gem phân quyền theo ability|The legacy app used CanCanCan for permissions.
+sanitize|ˈsæn.ə.taɪz|làm sạch dữ liệu đầu vào|We sanitize user input before rendering HTML.
+sensitive data|ˈsen.sə.t̬ɪv ˈdeɪ.t̬ə|dữ liệu nhạy cảm|We filter sensitive data out of our logs.
+compliance|kəmˈplaɪ.əns|tuân thủ quy định|The project had strict compliance requirements for banking data.
+GDPR|ˌdʒiː.diː.piːˈɑːr|quy định bảo vệ dữ liệu của EU|We added data export and deletion features for GDPR.
+audit log|ˈɑː.dɪt lɑːɡ|nhật ký kiểm toán|Every admin action is recorded in an audit log.
+penetration testing|ˌpen.əˈtreɪ.ʃən ˈtes.tɪŋ|kiểm thử xâm nhập|An external team did penetration testing before launch.
+Brakeman|ˈbreɪk.mən|công cụ quét bảo mật Rails|Brakeman runs in our CI pipeline to find security issues.
+patch|pætʃ|bản vá|We applied the security patch within one day.
+HTTPS|ˌeɪtʃ.tiː.tiː.piːˈes|giao thức web bảo mật|All traffic is forced to use HTTPS.
+access control|ˈæk.ses kənˈtroʊl|kiểm soát truy cập|Role-based access control limits what staff can see.
+two-factor authentication|ˈtuː.fæk.tɚ ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực hai lớp|We added two-factor authentication for admin accounts.
+OWASP|ˈoʊ.wɑːsp|tổ chức về bảo mật ứng dụng web|I follow the OWASP Top 10 guidelines.
 ##DevOps & triển khai
-deployment|dɪˈplɔɪ.mənt|triển khai
-Docker|ˈdɑː.kɚ|nền tảng container Docker
-container|kənˈteɪ.nɚ|môi trường đóng gói ứng dụng
-Kubernetes|ˌkuː.bɚˈnet̬.iːz|hệ thống điều phối container
-CI/CD pipeline|ˌsiːˈaɪ ˌsiːˈdiː ˈpaɪp.laɪn|quy trình tích hợp và triển khai liên tục
-GitHub Actions|ˈɡɪt.hʌb ˈæk.ʃənz|CI/CD của GitHub
-AWS|ˌeɪ.dʌb.əl.juːˈes|nền tảng đám mây Amazon
-Heroku|həˈroʊ.kuː|nền tảng hosting Heroku
-Capistrano|ˌkæp.ɪˈstrɑː.noʊ|công cụ deploy cho Ruby
-Kamal|kəˈmɑːl|công cụ deploy container của Rails
-staging|ˈsteɪ.dʒɪŋ|môi trường thử nghiệm
-production|prəˈdʌk.ʃən|môi trường thật
-environment variable|ɪnˈvaɪ.rən.mənt ˈver.i.ə.bəl|biến môi trường
-zero-downtime|ˈzɪr.oʊ ˈdaʊn.taɪm|triển khai không gián đoạn
-release|rɪˈliːs|phát hành
-monitoring|ˈmɑː.nə.t̬ɚ.ɪŋ|giám sát
-logging|ˈlɑː.ɡɪŋ|ghi log
-alerting|əˈlɝː.t̬ɪŋ|cảnh báo
-Sentry|ˈsen.tri|công cụ theo dõi lỗi
-New Relic|nuː ˈrel.ɪk|công cụ giám sát hiệu năng
-Datadog|ˈdeɪ.t̬ə.dɑːɡ|nền tảng giám sát hệ thống
-uptime|ˈʌp.taɪm|thời gian hoạt động
-incident|ˈɪn.sɪ.dənt|sự cố
-infrastructure|ˈɪn.frəˌstrʌk.tʃɚ|hạ tầng
-auto-scaling|ˈɑː.t̬oʊ ˈskeɪ.lɪŋ|tự động mở rộng
+deployment|dɪˈplɔɪ.mənt|triển khai|I automated our deployment process.
+Docker|ˈdɑː.kɚ|nền tảng container Docker|We use Docker to keep development and production environments consistent.
+container|kənˈteɪ.nɚ|môi trường đóng gói ứng dụng|Each service runs in its own container.
+Kubernetes|ˌkuː.bɚˈnet̬.iːz|hệ thống điều phối container|Our apps are deployed on Kubernetes.
+CI/CD pipeline|ˌsiːˈaɪ ˌsiːˈdiː ˈpaɪp.laɪn|quy trình tích hợp và triển khai liên tục|I set up a CI/CD pipeline that deploys after the tests pass.
+GitHub Actions|ˈɡɪt.hʌb ˈæk.ʃənz|CI/CD của GitHub|Our tests run on GitHub Actions for every pull request.
+AWS|ˌeɪ.dʌb.əl.juːˈes|nền tảng đám mây Amazon|We host our infrastructure on AWS.
+Heroku|həˈroʊ.kuː|nền tảng hosting Heroku|Our first version was deployed on Heroku.
+Capistrano|ˌkæp.ɪˈstrɑː.noʊ|công cụ deploy cho Ruby|We used Capistrano to deploy to our own servers.
+Kamal|kəˈmɑːl|công cụ deploy container của Rails|We moved to Kamal to deploy containers without Kubernetes.
+staging|ˈsteɪ.dʒɪŋ|môi trường thử nghiệm|Every feature is tested on staging before going live.
+production|prəˈdʌk.ʃən|môi trường thật|We watch errors in production closely after each release.
+environment variable|ɪnˈvaɪ.rən.mənt ˈver.i.ə.bəl|biến môi trường|The database URL is set as an environment variable.
+zero-downtime|ˈzɪr.oʊ ˈdaʊn.taɪm|triển khai không gián đoạn|We achieved zero-downtime deployments with rolling restarts.
+release|rɪˈliːs|phát hành|We release new features every two weeks.
+monitoring|ˈmɑː.nə.t̬ɚ.ɪŋ|giám sát|Good monitoring helps us find problems before users do.
+logging|ˈlɑː.ɡɪŋ|ghi log|Structured logging makes debugging much easier.
+alerting|əˈlɝː.t̬ɪŋ|cảnh báo|Alerting notifies the on-call engineer when error rates rise.
+Sentry|ˈsen.tri|công cụ theo dõi lỗi|Sentry shows us the full stack trace of every error.
+New Relic|nuː ˈrel.ɪk|công cụ giám sát hiệu năng|New Relic helped us find slow database queries.
+Datadog|ˈdeɪ.t̬ə.dɑːɡ|nền tảng giám sát hệ thống|We built Datadog dashboards for our key metrics.
+uptime|ˈʌp.taɪm|thời gian hoạt động|We maintained 99.9 percent uptime last year.
+incident|ˈɪn.sɪ.dənt|sự cố|I led the response to a production incident.
+infrastructure|ˈɪn.frəˌstrʌk.tʃɚ|hạ tầng|I manage our infrastructure with Terraform.
+auto-scaling|ˈɑː.t̬oʊ ˈskeɪ.lɪŋ|tự động mở rộng|Auto-scaling adds servers during traffic peaks.
 ##Frontend & liên quan
-JavaScript|ˈdʒɑː.vəˌskrɪpt|ngôn ngữ JavaScript
-TypeScript|ˈtaɪp.skrɪpt|JavaScript có kiểu tĩnh
-React|riˈækt|thư viện giao diện React
-Vue|vjuː|framework giao diện Vue
-ERB|ˌiː.ɑːrˈbiː|template Ruby nhúng trong HTML
-HAML|ˈhæm.əl|ngôn ngữ template HAML
-Slim|slɪm|ngôn ngữ template Slim
-HTML|ˌeɪtʃ.tiː.emˈel|ngôn ngữ đánh dấu trang web
-CSS|ˌsiː.esˈes|ngôn ngữ định kiểu
-Tailwind|ˈteɪl.wɪnd|framework CSS tiện ích
-responsive|rɪˈspɑːn.sɪv|tương thích nhiều màn hình
-SPA|ˌes.piːˈeɪ|ứng dụng một trang
-importmap|ˈɪm.pɔːrt.mæp|nạp JS không cần bundler
-esbuild|ˈiː.es.bɪld|công cụ đóng gói JS tốc độ cao
-Webpacker|ˈwebˌpæk.ɚ|gem tích hợp webpack (cũ)
-ViewComponent|vjuː kəmˈpoʊ.nənt|thành phần view dạng class
-AJAX|ˈeɪ.dʒæks|gọi server không tải lại trang
-WebSocket|ˈwebˌsɑː.kɪt|kết nối hai chiều liên tục
-real-time|ˈriːl.taɪm|thời gian thực
-UI|ˌjuːˈaɪ|giao diện người dùng
-UX|ˌjuːˈeks|trải nghiệm người dùng
-accessibility|əkˌses.əˈbɪl.ə.t̬i|khả năng truy cập cho mọi người
-SEO|ˌes.iːˈoʊ|tối ưu công cụ tìm kiếm
-browser compatibility|ˈbraʊ.zɚ kəmˌpæt̬.əˈbɪl.ə.t̬i|tương thích trình duyệt
-server-side rendering|ˈsɝː.vɚ saɪd ˈren.dɚ.ɪŋ|render phía server
+JavaScript|ˈdʒɑː.vəˌskrɪpt|ngôn ngữ JavaScript|I'm comfortable writing JavaScript for the frontend.
+TypeScript|ˈtaɪp.skrɪpt|JavaScript có kiểu tĩnh|TypeScript helps catch bugs early in large frontend codebases.
+React|riˈækt|thư viện giao diện React|Our admin dashboard is built with React.
+Vue|vjuː|framework giao diện Vue|I've built several components with Vue.
+ERB|ˌiː.ɑːrˈbiː|template Ruby nhúng trong HTML|Most of our views are written in ERB.
+HAML|ˈhæm.əl|ngôn ngữ template HAML|HAML makes templates shorter and cleaner.
+Slim|slɪm|ngôn ngữ template Slim|The project used Slim templates for faster rendering.
+HTML|ˌeɪtʃ.tiː.emˈel|ngôn ngữ đánh dấu trang web|I write semantic HTML for better accessibility.
+CSS|ˌsiː.esˈes|ngôn ngữ định kiểu|I can handle CSS for layouts and small UI fixes.
+Tailwind|ˈteɪl.wɪnd|framework CSS tiện ích|We style our pages with Tailwind.
+responsive|rɪˈspɑːn.sɪv|tương thích nhiều màn hình|All pages are responsive and work well on mobile.
+SPA|ˌes.piːˈeɪ|ứng dụng một trang|The customer portal is an SPA that talks to our Rails API.
+importmap|ˈɪm.pɔːrt.mæp|nạp JS không cần bundler|With importmap, we don't need Node.js to manage JavaScript.
+esbuild|ˈiː.es.bɪld|công cụ đóng gói JS tốc độ cao|We switched to esbuild for faster JavaScript builds.
+Webpacker|ˈwebˌpæk.ɚ|gem tích hợp webpack (cũ)|We migrated from Webpacker to jsbundling-rails.
+ViewComponent|vjuː kəmˈpoʊ.nənt|thành phần view dạng class|ViewComponent makes our UI components easy to test.
+AJAX|ˈeɪ.dʒæks|gọi server không tải lại trang|The form submits via AJAX without reloading the page.
+WebSocket|ˈwebˌsɑː.kɪt|kết nối hai chiều liên tục|Chat messages are delivered over a WebSocket connection.
+real-time|ˈriːl.taɪm|thời gian thực|Drivers see new orders in real-time.
+UI|ˌjuːˈaɪ|giao diện người dùng|I worked closely with designers to polish the UI.
+UX|ˌjuːˈeks|trải nghiệm người dùng|Small changes to the UX increased sign-ups.
+accessibility|əkˌses.əˈbɪl.ə.t̬i|khả năng truy cập cho mọi người|We improved accessibility for screen reader users.
+SEO|ˌes.iːˈoʊ|tối ưu công cụ tìm kiếm|Server-rendered pages are good for SEO.
+browser compatibility|ˈbraʊ.zɚ kəmˌpæt̬.əˈbɪl.ə.t̬i|tương thích trình duyệt|We test browser compatibility on Chrome, Safari, and Firefox.
+server-side rendering|ˈsɝː.vɚ saɪd ˈren.dɚ.ɪŋ|render phía server|Rails uses server-side rendering by default.
 ##Quy trình & công cụ
-Git|ɡɪt|hệ thống quản lý mã nguồn Git
-branch|bræntʃ|nhánh
-merge|mɝːdʒ|gộp nhánh
-rebase|ˌriːˈbeɪs|đặt lại gốc nhánh
-pull request|pʊl rɪˈkwest|yêu cầu gộp code
-conflict|ˈkɑːn.flɪkt|xung đột code
-commit|kəˈmɪt|lưu thay đổi
-version control|ˈvɝː.ʒən kənˈtroʊl|quản lý phiên bản
-Agile|ˈædʒ.əl|phương pháp phát triển linh hoạt
-Scrum|skrʌm|khung làm việc Scrum
-sprint|sprɪnt|chu kỳ phát triển ngắn
-daily stand-up|ˈdeɪ.li ˈstænd.ʌp|họp ngắn hằng ngày
-retrospective|ˌret.roʊˈspek.tɪv|họp rút kinh nghiệm
-backlog|ˈbæk.lɑːɡ|danh sách việc tồn đọng
-user story|ˈjuː.zɚ ˈstɔːr.i|yêu cầu từ góc nhìn người dùng
-estimation|ˌes.təˈmeɪ.ʃən|ước lượng
-story point|ˈstɔːr.i pɔɪnt|điểm độ phức tạp
-Kanban|ˈkɑːn.bɑːn|bảng quản lý công việc Kanban
-Jira|ˈdʒɪr.ə|công cụ quản lý dự án Jira
-ticket|ˈtɪk.ɪt|đầu việc
-requirement|rɪˈkwaɪɚ.mənt|yêu cầu
-specification|ˌspes.ə.fəˈkeɪ.ʃən|đặc tả
-deadline|ˈded.laɪn|hạn chót
-milestone|ˈmaɪl.stoʊn|cột mốc
-deliverable|dɪˈlɪv.ɚ.ə.bəl|sản phẩm bàn giao
+Git|ɡɪt|hệ thống quản lý mã nguồn Git|I use Git every day for version control.
+branch|bræntʃ|nhánh|I create a new branch for each feature.
+merge|mɝːdʒ|gộp nhánh|We merge pull requests after two approvals.
+rebase|ˌriːˈbeɪs|đặt lại gốc nhánh|I rebase my branch to keep the history clean.
+pull request|pʊl rɪˈkwest|yêu cầu gộp code|I keep each pull request small and easy to review.
+conflict|ˈkɑːn.flɪkt|xung đột code|I resolved a merge conflict in the schema file.
+commit|kəˈmɪt|lưu thay đổi|I write a clear message for every commit.
+version control|ˈvɝː.ʒən kənˈtroʊl|quản lý phiên bản|Version control lets us track every change.
+Agile|ˈædʒ.əl|phương pháp phát triển linh hoạt|Our team follows Agile practices.
+Scrum|skrʌm|khung làm việc Scrum|We use Scrum with two-week sprints.
+sprint|sprɪnt|chu kỳ phát triển ngắn|We finished all planned tasks in the last sprint.
+daily stand-up|ˈdeɪ.li ˈstænd.ʌp|họp ngắn hằng ngày|In the daily stand-up, I share my progress and blockers.
+retrospective|ˌret.roʊˈspek.tɪv|họp rút kinh nghiệm|In the retrospective, we discuss what to improve.
+backlog|ˈbæk.lɑːɡ|danh sách việc tồn đọng|The product owner prioritizes the backlog.
+user story|ˈjuː.zɚ ˈstɔːr.i|yêu cầu từ góc nhìn người dùng|Each user story has clear acceptance criteria.
+estimation|ˌes.təˈmeɪ.ʃən|ước lượng|I break tasks down to make estimation more accurate.
+story point|ˈstɔːr.i pɔɪnt|điểm độ phức tạp|This task was estimated at five story points.
+Kanban|ˈkɑːn.bɑːn|bảng quản lý công việc Kanban|The support team uses a Kanban board.
+Jira|ˈdʒɪr.ə|công cụ quản lý dự án Jira|We track all our tasks in Jira.
+ticket|ˈtɪk.ɪt|đầu việc|I picked up a ticket to fix the login bug.
+requirement|rɪˈkwaɪɚ.mənt|yêu cầu|I clarify every requirement with the product owner before coding.
+specification|ˌspes.ə.fəˈkeɪ.ʃən|đặc tả|I wrote a technical specification for the new feature.
+deadline|ˈded.laɪn|hạn chót|We delivered the project before the deadline.
+milestone|ˈmaɪl.stoʊn|cột mốc|The first milestone was launching the MVP.
+deliverable|dɪˈlɪv.ɚ.ə.bəl|sản phẩm bàn giao|The main deliverable was a working payment module.
 ##Động từ kể thành tích (1)
-develop|dɪˈvel.əp|phát triển
-build|bɪld|xây dựng
-design|dɪˈzaɪn|thiết kế
-implement|ˈɪm.plə.ment|triển khai, hiện thực
-architect|ˈɑːr.kə.tekt|thiết kế kiến trúc
-lead|liːd|dẫn dắt
-launch|lɑːntʃ|ra mắt
-deliver|dɪˈlɪv.ɚ|bàn giao
-optimize|ˈɑːp.tə.maɪz|tối ưu
-improve|ɪmˈpruːv|cải thiện
-reduce|rɪˈduːs|giảm
-increase|ɪnˈkriːs|tăng
-migrate|ˈmaɪ.ɡreɪt|chuyển đổi hệ thống
-upgrade|ʌpˈɡreɪd|nâng cấp
-automate|ˈɑː.t̬ə.meɪt|tự động hóa
-streamline|ˈstriːm.laɪn|tinh gọn
-integrate|ˈɪn.t̬ə.ɡreɪt|tích hợp
-maintain|meɪnˈteɪn|bảo trì
-troubleshoot|ˈtrʌb.əl.ʃuːt|xử lý sự cố
-debug|diːˈbʌɡ|gỡ lỗi
-resolve|rɪˈzɑːlv|giải quyết
-mentor|ˈmen.tɔːr|kèm cặp
-collaborate|kəˈlæb.ə.reɪt|hợp tác
-contribute|kənˈtrɪb.juːt|đóng góp
-initiate|ɪˈnɪʃ.i.eɪt|khởi xướng
+develop|dɪˈvel.əp|phát triển|I helped develop a booking system from scratch.
+build|bɪld|xây dựng|I like to build internal tools that save the team hours every week.
+design|dɪˈzaɪn|thiết kế|I helped design the database schema for the new module.
+implement|ˈɪm.plə.ment|triển khai, hiện thực|I implemented a new search feature using Elasticsearch.
+architect|ˈɑːr.kə.tekt|thiết kế kiến trúc|I was asked to architect the move from a monolith to modules.
+lead|liːd|dẫn dắt|I lead a team of three developers.
+launch|lɑːntʃ|ra mắt|We launched the new mobile API in three months.
+deliver|dɪˈlɪv.ɚ|bàn giao|I always deliver features on time.
+optimize|ˈɑːp.tə.maɪz|tối ưu|I optimized slow SQL queries on the reports page.
+improve|ɪmˈpruːv|cải thiện|I improved page load time by 50 percent.
+reduce|rɪˈduːs|giảm|We managed to reduce server costs by 30 percent.
+increase|ɪnˈkriːs|tăng|The new checkout helped increase conversion by 15 percent.
+migrate|ˈmaɪ.ɡreɪt|chuyển đổi hệ thống|I helped migrate the app from Rails 5 to Rails 7.
+upgrade|ʌpˈɡreɪd|nâng cấp|I upgraded Ruby to the latest version with zero downtime.
+automate|ˈɑː.t̬ə.meɪt|tự động hóa|I automated the weekly report generation.
+streamline|ˈstriːm.laɪn|tinh gọn|We streamlined the onboarding process for new developers.
+integrate|ˈɪn.t̬ə.ɡreɪt|tích hợp|I integrated Stripe for subscription billing.
+maintain|meɪnˈteɪn|bảo trì|I maintain several legacy Rails applications.
+troubleshoot|ˈtrʌb.əl.ʃuːt|xử lý sự cố|I troubleshoot production issues using logs and metrics.
+debug|diːˈbʌɡ|gỡ lỗi|I had to debug a memory leak in a background job.
+resolve|rɪˈzɑːlv|giải quyết|I resolved over 100 bug tickets last quarter.
+mentor|ˈmen.tɔːr|kèm cặp|I mentor junior developers on testing and code quality.
+collaborate|kəˈlæb.ə.reɪt|hợp tác|I collaborate closely with designers and product managers.
+contribute|kənˈtrɪb.juːt|đóng góp|I contribute to open-source Ruby gems.
+initiate|ɪˈnɪʃ.i.eɪt|khởi xướng|I helped initiate the move to automated testing.
 ##Động từ kể thành tích (2)
-spearhead|ˈspɪr.hed|đi đầu
-drive|draɪv|thúc đẩy
-own|oʊn|chịu trách nhiệm chính
-revamp|ˌriːˈvæmp|làm mới
-restructure|ˌriːˈstrʌk.tʃɚ|tái cấu trúc
-accelerate|əkˈsel.ə.reɪt|tăng tốc
-enhance|ɪnˈhæns|nâng cao
-ship|ʃɪp|đưa lên production
-coordinate|koʊˈɔːr.dən.eɪt|điều phối
-facilitate|fəˈsɪl.ə.teɪt|hỗ trợ, tạo điều kiện
-oversee|ˌoʊ.vɚˈsiː|giám sát
-analyze|ˈæn.əl.aɪz|phân tích
-evaluate|ɪˈvæl.ju.eɪt|đánh giá
-identify|aɪˈden.t̬ə.faɪ|xác định
-propose|prəˈpoʊz|đề xuất
-negotiate|nəˈɡoʊ.ʃi.eɪt|đàm phán
-prioritize|praɪˈɔːr.ə.taɪz|ưu tiên
-document|ˈdɑː.kjə.ment|viết tài liệu
-standardize|ˈstæn.dɚ.daɪz|chuẩn hóa
-simplify|ˈsɪm.plə.faɪ|đơn giản hóa
-transform|trænsˈfɔːrm|chuyển đổi
-achieve|əˈtʃiːv|đạt được
-exceed|ɪkˈsiːd|vượt
-consolidate|kənˈsɑː.lə.deɪt|hợp nhất
-adopt|əˈdɑːpt|áp dụng
+spearhead|ˈspɪr.hed|đi đầu|I spearheaded the adoption of Hotwire in our team.
+drive|draɪv|thúc đẩy|I helped drive the effort to improve our test coverage.
+own|oʊn|chịu trách nhiệm chính|I own the payment module from design to production.
+revamp|ˌriːˈvæmp|làm mới|We decided to revamp the admin dashboard.
+restructure|ˌriːˈstrʌk.tʃɚ|tái cấu trúc|I restructured the codebase into clear domains.
+accelerate|əkˈsel.ə.reɪt|tăng tốc|Automated tests helped accelerate our release cycle.
+enhance|ɪnˈhæns|nâng cao|I enhanced the search with filters and sorting.
+ship|ʃɪp|đưa lên production|We ship small changes to production every day.
+coordinate|koʊˈɔːr.dən.eɪt|điều phối|I coordinate with the mobile team on API changes.
+facilitate|fəˈsɪl.ə.teɪt|hỗ trợ, tạo điều kiện|I facilitate our weekly tech-sharing sessions.
+oversee|ˌoʊ.vɚˈsiː|giám sát|I oversee the database migration project.
+analyze|ˈæn.əl.aɪz|phân tích|I analyze slow queries using EXPLAIN.
+evaluate|ɪˈvæl.ju.eɪt|đánh giá|We had to evaluate three job libraries before choosing Sidekiq.
+identify|aɪˈden.t̬ə.faɪ|xác định|I was the first to identify the root cause of the outage.
+propose|prəˈpoʊz|đề xuất|I proposed a caching strategy that cut response time in half.
+negotiate|nəˈɡoʊ.ʃi.eɪt|đàm phán|I had to negotiate the scope with stakeholders to meet the deadline.
+prioritize|praɪˈɔːr.ə.taɪz|ưu tiên|I prioritize tasks based on business impact.
+document|ˈdɑː.kjə.ment|viết tài liệu|I document the deployment process for the team.
+standardize|ˈstæn.dɚ.daɪz|chuẩn hóa|We decided to standardize error handling across all APIs.
+simplify|ˈsɪm.plə.faɪ|đơn giản hóa|I worked to simplify a complex pricing module.
+transform|trænsˈfɔːrm|chuyển đổi|We transformed a manual process into an automated workflow.
+achieve|əˈtʃiːv|đạt được|We were able to achieve 99.9 percent uptime.
+exceed|ɪkˈsiːd|vượt|Our new release managed to exceed the performance targets.
+consolidate|kənˈsɑː.lə.deɪt|hợp nhất|I helped consolidate three similar services into one.
+adopt|əˈdɑːpt|áp dụng|The team decided to adopt RuboCop after my proposal.
 ##Tính từ mô tả bản thân
-reliable|rɪˈlaɪ.ə.bəl|đáng tin cậy
-detail-oriented|ˈdiː.teɪl ˈɔːr.i.en.t̬ɪd|chú ý chi tiết
-proactive|ˌproʊˈæk.tɪv|chủ động
-adaptable|əˈdæp.tə.bəl|thích nghi tốt
-fast learner|fæst ˈlɝː.nɚ|người học nhanh
-self-motivated|ˌselfˈmoʊ.t̬ə.veɪ.t̬ɪd|tự tạo động lực
-result-driven|rɪˈzʌlt ˈdrɪv.ən|hướng kết quả
-analytical|ˌæn.əˈlɪt̬.ɪ.kəl|có tư duy phân tích
-team player|tiːm ˈpleɪ.ɚ|người làm việc nhóm tốt
-dedicated|ˈded.ə.keɪ.t̬ɪd|tận tâm
-resourceful|rɪˈsɔːrs.fəl|tháo vát
-organized|ˈɔːr.ɡən.aɪzd|ngăn nắp
-curious|ˈkjʊr.i.əs|ham học hỏi
-open-minded|ˌoʊ.pənˈmaɪn.dɪd|cởi mở
-accountable|əˈkaʊn.t̬ə.bəl|có trách nhiệm giải trình
-responsible|rɪˈspɑːn.sə.bəl|có trách nhiệm
-persistent|pɚˈsɪs.tənt|kiên trì
-creative|kriˈeɪ.t̬ɪv|sáng tạo
-articulate|ɑːrˈtɪk.jə.lət|diễn đạt rõ ràng
-independent|ˌɪn.dɪˈpen.dənt|độc lập
-versatile|ˈvɝː.sə.t̬əl|đa năng
-pragmatic|præɡˈmæt̬.ɪk|thực tế
-humble|ˈhʌm.bəl|khiêm tốn
-ambitious|æmˈbɪʃ.əs|có hoài bão
-solution-oriented|səˈluː.ʃən ˈɔːr.i.en.t̬ɪd|hướng giải pháp
+reliable|rɪˈlaɪ.ə.bəl|đáng tin cậy|My manager describes me as reliable under pressure.
+detail-oriented|ˈdiː.teɪl ˈɔːr.i.en.t̬ɪd|chú ý chi tiết|I'm detail-oriented, especially when reviewing code.
+proactive|ˌproʊˈæk.tɪv|chủ động|I'm proactive about fixing problems before they grow.
+adaptable|əˈdæp.tə.bəl|thích nghi tốt|I'm adaptable and can learn new tools quickly.
+fast learner|fæst ˈlɝː.nɚ|người học nhanh|I'm a fast learner; I picked up GraphQL in two weeks.
+self-motivated|ˌselfˈmoʊ.t̬ə.veɪ.t̬ɪd|tự tạo động lực|I'm self-motivated and enjoy working remotely.
+result-driven|rɪˈzʌlt ˈdrɪv.ən|hướng kết quả|I'm result-driven and focus on business impact.
+analytical|ˌæn.əˈlɪt̬.ɪ.kəl|có tư duy phân tích|My analytical skills help me find the root cause of bugs.
+team player|tiːm ˈpleɪ.ɚ|người làm việc nhóm tốt|I'm a team player who enjoys helping others.
+dedicated|ˈded.ə.keɪ.t̬ɪd|tận tâm|I'm dedicated to delivering high-quality work.
+resourceful|rɪˈsɔːrs.fəl|tháo vát|I'm resourceful when solving problems with limited time.
+organized|ˈɔːr.ɡən.aɪzd|ngăn nắp|I stay organized by breaking big tasks into small ones.
+curious|ˈkjʊr.i.əs|ham học hỏi|I'm curious about how things work under the hood.
+open-minded|ˌoʊ.pənˈmaɪn.dɪd|cởi mở|I'm open-minded about other people's ideas in code reviews.
+accountable|əˈkaʊn.t̬ə.bəl|có trách nhiệm giải trình|I hold myself accountable for the code I ship.
+responsible|rɪˈspɑːn.sə.bəl|có trách nhiệm|I was responsible for the entire checkout flow.
+persistent|pɚˈsɪs.tənt|kiên trì|I'm persistent when a bug is hard to reproduce.
+creative|kriˈeɪ.t̬ɪv|sáng tạo|I found a creative solution to reduce API calls.
+articulate|ɑːrˈtɪk.jə.lət|diễn đạt rõ ràng|I'm articulate when explaining technical ideas to non-technical people.
+independent|ˌɪn.dɪˈpen.dənt|độc lập|I'm independent and can work with little supervision.
+versatile|ˈvɝː.sə.t̬əl|đa năng|I'm versatile and can work on both backend and frontend.
+pragmatic|præɡˈmæt̬.ɪk|thực tế|I take a pragmatic approach and avoid over-engineering.
+humble|ˈhʌm.bəl|khiêm tốn|I stay humble and keep learning from my teammates.
+ambitious|æmˈbɪʃ.əs|có hoài bão|I'm ambitious and want to become a tech lead.
+solution-oriented|səˈluː.ʃən ˈɔːr.i.en.t̬ɪd|hướng giải pháp|I'm solution-oriented, not just focused on problems.
 ##Kỹ năng mềm
-communication|kəˌmjuː.nəˈkeɪ.ʃən|giao tiếp
-teamwork|ˈtiːm.wɝːk|làm việc nhóm
-leadership|ˈliː.dɚ.ʃɪp|lãnh đạo
-problem-solving|ˈprɑː.bləm ˌsɑːl.vɪŋ|giải quyết vấn đề
-critical thinking|ˈkrɪt̬.ɪ.kəl ˈθɪŋ.kɪŋ|tư duy phản biện
-time management|taɪm ˈmæn.ɪdʒ.mənt|quản lý thời gian
-ownership|ˈoʊ.nɚ.ʃɪp|tinh thần làm chủ
-mentorship|ˈmen.tɔːr.ʃɪp|sự kèm cặp
-empathy|ˈem.pə.θi|sự đồng cảm
-conflict resolution|ˈkɑːn.flɪkt ˌrez.əˈluː.ʃən|giải quyết mâu thuẫn
-decision-making|dɪˈsɪʒ.ən ˌmeɪ.kɪŋ|ra quyết định
-stakeholder|ˈsteɪkˌhoʊl.dɚ|các bên liên quan
-cross-functional|ˌkrɑːsˈfʌŋk.ʃən.əl|liên phòng ban
-feedback|ˈfiːd.bæk|phản hồi
-constructive|kənˈstrʌk.tɪv|mang tính xây dựng
-growth mindset|ɡroʊθ ˈmaɪnd.set|tư duy phát triển
-work ethic|wɝːk ˈeθ.ɪk|đạo đức nghề nghiệp
-initiative|ɪˈnɪʃ.ə.t̬ɪv|sự chủ động
-transparency|trænˈsper.ən.si|sự minh bạch
-trust|trʌst|sự tin tưởng
-active listening|ˈæk.tɪv ˈlɪs.ən.ɪŋ|lắng nghe chủ động
-multitasking|ˌmʌl.t̬iˈtæs.kɪŋ|làm nhiều việc cùng lúc
-presentation skills|ˌprez.ənˈteɪ.ʃən skɪlz|kỹ năng thuyết trình
-emotional intelligence|ɪˈmoʊ.ʃən.əl ɪnˈtel.ə.dʒəns|trí tuệ cảm xúc
-continuous learning|kənˈtɪn.ju.əs ˈlɝː.nɪŋ|học hỏi liên tục
+communication|kəˌmjuː.nəˈkeɪ.ʃən|giao tiếp|Clear communication helps avoid misunderstandings in remote teams.
+teamwork|ˈtiːm.wɝːk|làm việc nhóm|Good teamwork helped us deliver the project on time.
+leadership|ˈliː.dɚ.ʃɪp|lãnh đạo|I showed leadership by guiding the team through a difficult release.
+problem-solving|ˈprɑː.bləm ˌsɑːl.vɪŋ|giải quyết vấn đề|Problem-solving is the part of the job I enjoy most.
+critical thinking|ˈkrɪt̬.ɪ.kəl ˈθɪŋ.kɪŋ|tư duy phản biện|Critical thinking helps me question requirements when needed.
+time management|taɪm ˈmæn.ɪdʒ.mənt|quản lý thời gian|Good time management lets me balance features and bug fixes.
+ownership|ˈoʊ.nɚ.ʃɪp|tinh thần làm chủ|I take ownership of my features after they are released.
+mentorship|ˈmen.tɔːr.ʃɪp|sự kèm cặp|Mentorship from senior developers helped me grow quickly.
+empathy|ˈem.pə.θi|sự đồng cảm|Empathy helps me understand users' problems.
+conflict resolution|ˈkɑːn.flɪkt ˌrez.əˈluː.ʃən|giải quyết mâu thuẫn|For conflict resolution, I focus on facts, not people.
+decision-making|dɪˈsɪʒ.ən ˌmeɪ.kɪŋ|ra quyết định|I base my decision-making on data, not assumptions.
+stakeholder|ˈsteɪkˌhoʊl.dɚ|các bên liên quan|I update every stakeholder regularly on project progress.
+cross-functional|ˌkrɑːsˈfʌŋk.ʃən.əl|liên phòng ban|I worked in a cross-functional team with designers and QA.
+feedback|ˈfiːd.bæk|phản hồi|I welcome feedback and use it to improve.
+constructive|kənˈstrʌk.tɪv|mang tính xây dựng|I try to give constructive comments in code reviews.
+growth mindset|ɡroʊθ ˈmaɪnd.set|tư duy phát triển|A growth mindset helps me treat mistakes as lessons.
+work ethic|wɝːk ˈeθ.ɪk|đạo đức nghề nghiệp|I have a strong work ethic and always keep my commitments.
+initiative|ɪˈnɪʃ.ə.t̬ɪv|sự chủ động|I took the initiative to write documentation for new members.
+transparency|trænˈsper.ən.si|sự minh bạch|I value transparency, so I report risks early.
+trust|trʌst|sự tin tưởng|Building trust with the team takes time and consistency.
+active listening|ˈæk.tɪv ˈlɪs.ən.ɪŋ|lắng nghe chủ động|Active listening helps me understand what clients really need.
+multitasking|ˌmʌl.t̬iˈtæs.kɪŋ|làm nhiều việc cùng lúc|I avoid too much multitasking and focus on one task at a time.
+presentation skills|ˌprez.ənˈteɪ.ʃən skɪlz|kỹ năng thuyết trình|I improved my presentation skills by giving tech talks.
+emotional intelligence|ɪˈmoʊ.ʃən.əl ɪnˈtel.ə.dʒəns|trí tuệ cảm xúc|Emotional intelligence helps me work well under stress.
+continuous learning|kənˈtɪn.ju.əs ˈlɝː.nɪŋ|học hỏi liên tục|I believe in continuous learning, so I read Ruby blogs every week.
 ##Kết quả & số liệu
-impact|ˈɪm.pækt|tác động
-outcome|ˈaʊt.kʌm|kết quả
-achievement|əˈtʃiːv.mənt|thành tựu
-metric|ˈmet.rɪk|chỉ số
-KPI|ˌkeɪ.piːˈaɪ|chỉ số hiệu suất chính
-measurable|ˈmeʒ.ɚ.ə.bəl|đo lường được
-significantly|sɪɡˈnɪf.ə.kənt.li|một cách đáng kể
-by X percent|baɪ eks pɚˈsent|(tăng hoặc giảm) X phần trăm
-revenue|ˈrev.ə.nuː|doanh thu
-conversion rate|kənˈvɝː.ʒən reɪt|tỷ lệ chuyển đổi
-user retention|ˈjuː.zɚ rɪˈten.ʃən|giữ chân người dùng
-downtime|ˈdaʊn.taɪm|thời gian ngừng hoạt động
-cost saving|kɑːst ˈseɪ.vɪŋ|tiết kiệm chi phí
-efficiency|ɪˈfɪʃ.ən.si|hiệu suất
-productivity|ˌproʊ.dʌkˈtɪv.ə.t̬i|năng suất
-availability|əˌveɪ.ləˈbɪl.ə.t̬i|độ sẵn sàng của hệ thống
-reduction|rɪˈdʌk.ʃən|sự cắt giảm
-growth|ɡroʊθ|tăng trưởng
-turnaround time|ˈtɝːn.ə.raʊnd taɪm|thời gian xử lý xong việc
-quality|ˈkwɑː.lə.t̬i|chất lượng
-stability|stəˈbɪl.ə.t̬i|độ ổn định
-customer satisfaction|ˈkʌs.tə.mɚ ˌsæt̬.ɪsˈfæk.ʃən|sự hài lòng của khách hàng
-error rate|ˈer.ɚ reɪt|tỷ lệ lỗi
-load time|loʊd taɪm|thời gian tải trang
-ROI|ˌɑːr.oʊˈaɪ|lợi tức đầu tư
+impact|ˈɪm.pækt|tác động|My work had a direct impact on revenue.
+outcome|ˈaʊt.kʌm|kết quả|The outcome was a faster and more stable system.
+achievement|əˈtʃiːv.mənt|thành tựu|My biggest achievement was leading the Rails upgrade.
+metric|ˈmet.rɪk|chỉ số|We tracked response time as our main metric.
+KPI|ˌkeɪ.piːˈaɪ|chỉ số hiệu suất chính|Our team KPI was to keep the error rate below 0.1 percent.
+measurable|ˈmeʒ.ɚ.ə.bəl|đo lường được|I like setting measurable goals for each project.
+significantly|sɪɡˈnɪf.ə.kənt.li|một cách đáng kể|Caching significantly reduced database load.
+by X percent|baɪ eks pɚˈsent|(tăng hoặc giảm) X phần trăm|We cut page load time by 60 percent.
+revenue|ˈrev.ə.nuː|doanh thu|The new subscription feature increased revenue by 20 percent.
+conversion rate|kənˈvɝː.ʒən reɪt|tỷ lệ chuyển đổi|A simpler checkout improved the conversion rate.
+user retention|ˈjuː.zɚ rɪˈten.ʃən|giữ chân người dùng|Push notifications improved user retention.
+downtime|ˈdaʊn.taɪm|thời gian ngừng hoạt động|We reduced downtime during deployments to zero.
+cost saving|kɑːst ˈseɪ.vɪŋ|tiết kiệm chi phí|Moving jobs to cheaper servers led to a big cost saving.
+efficiency|ɪˈfɪʃ.ən.si|hiệu suất|Automation improved the team's efficiency.
+productivity|ˌproʊ.dʌkˈtɪv.ə.t̬i|năng suất|Better tooling boosted developer productivity.
+availability|əˌveɪ.ləˈbɪl.ə.t̬i|độ sẵn sàng của hệ thống|We designed the system for high availability.
+reduction|rɪˈdʌk.ʃən|sự cắt giảm|We saw a 40 percent reduction in support tickets.
+growth|ɡroʊθ|tăng trưởng|The system handled rapid user growth without issues.
+turnaround time|ˈtɝːn.ə.raʊnd taɪm|thời gian xử lý xong việc|We shortened the turnaround time for bug fixes.
+quality|ˈkwɑː.lə.t̬i|chất lượng|Code reviews raised the quality of our releases.
+stability|stəˈbɪl.ə.t̬i|độ ổn định|Better tests improved the stability of the app.
+customer satisfaction|ˈkʌs.tə.mɚ ˌsæt̬.ɪsˈfæk.ʃən|sự hài lòng của khách hàng|Faster pages led to higher customer satisfaction.
+error rate|ˈer.ɚ reɪt|tỷ lệ lỗi|The error rate dropped after we added retries.
+load time|loʊd taɪm|thời gian tải trang|The new design halved the load time of the home page.
+ROI|ˌɑːr.oʊˈaɪ|lợi tức đầu tư|The automation project had a clear ROI within three months.
 ##Kể chuyện theo STAR
-situation|ˌsɪtʃ.uˈeɪ.ʃən|tình huống
-task|tæsk|nhiệm vụ
-action|ˈæk.ʃən|hành động
-result|rɪˈzʌlt|kết quả
-challenge|ˈtʃæl.ɪndʒ|thử thách
-obstacle|ˈɑːb.stə.kəl|trở ngại
-root cause|ruːt kɑːz|nguyên nhân gốc
-trade-off|ˈtreɪd.ɑːf|sự đánh đổi
-solution|səˈluː.ʃən|giải pháp
-approach|əˈproʊtʃ|cách tiếp cận
-lesson learned|ˈles.ən lɝːnd|bài học rút ra
-in retrospect|ɪn ˈret.rə.spekt|khi nhìn lại
-as a result|æz ə rɪˈzʌlt|kết quả là
-consequently|ˈkɑːn.sə.kwent.li|do đó
-initially|ɪˈnɪʃ.əl.i|ban đầu
-eventually|ɪˈven.tʃu.ə.li|cuối cùng
-to tackle this|tə ˈtæk.əl ðɪs|để giải quyết việc này
-I was responsible for|aɪ wəz rɪˈspɑːn.sə.bəl fɔːr|tôi phụ trách
-I took the initiative to|aɪ tʊk ði ɪˈnɪʃ.ə.t̬ɪv tuː|tôi đã chủ động
-we managed to|wi ˈmæn.ɪdʒd tuː|chúng tôi đã làm được
-it turned out that|ɪt tɝːnd aʊt ðæt|hóa ra là
-the key takeaway|ðə kiː ˈteɪk.ə.weɪ|điều rút ra quan trọng nhất
-under pressure|ˈʌn.dɚ ˈpreʃ.ɚ|dưới áp lực
-tight deadline|taɪt ˈded.laɪn|deadline gấp
-post-mortem|ˌpoʊstˈmɔːr.t̬əm|phân tích sau sự cố
+situation|ˌsɪtʃ.uˈeɪ.ʃən|tình huống|The situation was that our checkout failed during a big sale.
+task|tæsk|nhiệm vụ|My task was to find the cause and fix it quickly.
+action|ˈæk.ʃən|hành động|The first action I took was checking the logs and metrics.
+result|rɪˈzʌlt|kết quả|As a final result, the checkout success rate went back to 99 percent.
+challenge|ˈtʃæl.ɪndʒ|thử thách|The biggest challenge was working with legacy code without tests.
+obstacle|ˈɑːb.stə.kəl|trở ngại|The main obstacle was a lack of documentation.
+root cause|ruːt kɑːz|nguyên nhân gốc|The root cause was a missing database index.
+trade-off|ˈtreɪd.ɑːf|sự đánh đổi|We accepted a trade-off between speed and consistency.
+solution|səˈluː.ʃən|giải pháp|My solution was to move heavy work to background jobs.
+approach|əˈproʊtʃ|cách tiếp cận|My approach was to fix the urgent issue first, then refactor.
+lesson learned|ˈles.ən lɝːnd|bài học rút ra|The lesson learned was to always add monitoring.
+in retrospect|ɪn ˈret.rə.spekt|khi nhìn lại|In retrospect, I should have asked for help earlier.
+as a result|æz ə rɪˈzʌlt|kết quả là|As a result, we saved ten hours of manual work per week.
+consequently|ˈkɑːn.sə.kwent.li|do đó|The tests were slow; consequently, developers skipped them.
+initially|ɪˈnɪʃ.əl.i|ban đầu|Initially, we stored all uploaded files on the app server.
+eventually|ɪˈven.tʃu.ə.li|cuối cùng|Eventually, we moved all the files to S3.
+to tackle this|tə ˈtæk.əl ðɪs|để giải quyết việc này|To tackle this, I split the large job into smaller batches.
+I was responsible for|aɪ wəz rɪˈspɑːn.sə.bəl fɔːr|tôi phụ trách|I was responsible for the payment integration.
+I took the initiative to|aɪ tʊk ði ɪˈnɪʃ.ə.t̬ɪv tuː|tôi đã chủ động|I took the initiative to set up error monitoring.
+we managed to|wi ˈmæn.ɪdʒd tuː|chúng tôi đã làm được|In the end, we managed to launch two weeks ahead of schedule.
+it turned out that|ɪt tɝːnd aʊt ðæt|hóa ra là|It turned out that a gem update caused the memory leak.
+the key takeaway|ðə kiː ˈteɪk.ə.weɪ|điều rút ra quan trọng nhất|The key takeaway was that small pull requests are easier to review.
+under pressure|ˈʌn.dɚ ˈpreʃ.ɚ|dưới áp lực|I stay calm and focused under pressure.
+tight deadline|taɪt ˈded.laɪn|deadline gấp|We had a tight deadline, so I cut scope with the product owner.
+post-mortem|ˌpoʊstˈmɔːr.t̬əm|phân tích sau sự cố|After the outage, I wrote a post-mortem to share what we learned.
 ##Cụm từ thuyết phục
-align with|əˈlaɪn wɪð|phù hợp với
-a good fit|ə ɡʊd fɪt|người phù hợp
-bring value|brɪŋ ˈvæl.juː|mang lại giá trị
-hit the ground running|hɪt ðə ɡraʊnd ˈrʌn.ɪŋ|bắt tay vào việc ngay
-long-term commitment|ˈlɑːŋ.tɝːm kəˈmɪt.mənt|gắn bó lâu dài
-culture fit|ˈkʌl.tʃɚ fɪt|hợp văn hóa công ty
-mission|ˈmɪʃ.ən|sứ mệnh
-vision|ˈvɪʒ.ən|tầm nhìn
-core values|kɔːr ˈvæl.juːz|giá trị cốt lõi
-eager to|ˈiː.ɡɚ tuː|háo hức muốn
-excited about|ɪkˈsaɪ.t̬ɪd əˈbaʊt|hào hứng với
-I'm confident that|aɪm ˈkɑːn.fə.dənt ðæt|tôi tự tin rằng
-strength|streŋθ|điểm mạnh
-area for improvement|ˈer.i.ə fɚ ɪmˈpruːv.mənt|điểm cần cải thiện
-career goal|kəˈrɪr ɡoʊl|mục tiêu nghề nghiệp
-growth opportunity|ɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i|cơ hội phát triển
-challenge myself|ˈtʃæl.ɪndʒ maɪˈself|thử thách bản thân
-make a difference|meɪk ə ˈdɪf.ɚ.əns|tạo ra khác biệt
-track record|ˈtræk ˌrek.ɚd|thành tích đã có
-proven|ˈpruː.vən|đã được chứng minh
-transferable skills|trænsˈfɝː.ə.bəl skɪlz|kỹ năng dùng được ở nhiều nơi
-stand out|stænd aʊt|nổi bật
-ramp up|ræmp ʌp|bắt nhịp nhanh
-motivated by|ˈmoʊ.t̬ə.veɪ.t̬ɪd baɪ|có động lực từ
-keen on|kiːn ɑːn|rất thích
+align with|əˈlaɪn wɪð|phù hợp với|My goals align with your company's mission.
+a good fit|ə ɡʊd fɪt|người phù hợp|I believe I'm a good fit for this role.
+bring value|brɪŋ ˈvæl.juː|mang lại giá trị|I can bring value with my experience in scaling Rails apps.
+hit the ground running|hɪt ðə ɡraʊnd ˈrʌn.ɪŋ|bắt tay vào việc ngay|I know your tech stack well, so I can hit the ground running.
+long-term commitment|ˈlɑːŋ.tɝːm kəˈmɪt.mənt|gắn bó lâu dài|I'm looking for a long-term commitment with a stable team.
+culture fit|ˈkʌl.tʃɚ fɪt|hợp văn hóa công ty|I think I'm a culture fit because I value openness and learning.
+mission|ˈmɪʃ.ən|sứ mệnh|Your mission of helping people find better jobs really inspires me.
+vision|ˈvɪʒ.ən|tầm nhìn|I share the company's vision for the product.
+core values|kɔːr ˈvæl.juːz|giá trị cốt lõi|Ownership is one of your core values, and it's also important to me.
+eager to|ˈiː.ɡɚ tuː|háo hức muốn|I'm eager to take on more responsibility.
+excited about|ɪkˈsaɪ.t̬ɪd əˈbaʊt|hào hứng với|I'm excited about the chance to work on a large-scale product.
+I'm confident that|aɪm ˈkɑːn.fə.dənt ðæt|tôi tự tin rằng|I'm confident that I can improve your API performance.
+strength|streŋθ|điểm mạnh|My main strength is solving performance problems.
+area for improvement|ˈer.i.ə fɚ ɪmˈpruːv.mənt|điểm cần cải thiện|An area for improvement is public speaking, and I'm working on it.
+career goal|kəˈrɪr ɡoʊl|mục tiêu nghề nghiệp|My career goal is to become a senior engineer within three years.
+growth opportunity|ɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i|cơ hội phát triển|This role is a great growth opportunity for me.
+challenge myself|ˈtʃæl.ɪndʒ maɪˈself|thử thách bản thân|I want to challenge myself with bigger technical problems.
+make a difference|meɪk ə ˈdɪf.ɚ.əns|tạo ra khác biệt|I want to make a difference for real users.
+track record|ˈtræk ˌrek.ɚd|thành tích đã có|I have a strong track record of delivering projects on time.
+proven|ˈpruː.vən|đã được chứng minh|I have proven experience in building secure payment systems.
+transferable skills|trænsˈfɝː.ə.bəl skɪlz|kỹ năng dùng được ở nhiều nơi|My transferable skills include communication and problem-solving.
+stand out|stænd aʊt|nổi bật|What makes me stand out is my focus on business impact.
+ramp up|ræmp ʌp|bắt nhịp nhanh|I can ramp up quickly on a new codebase.
+motivated by|ˈmoʊ.t̬ə.veɪ.t̬ɪd baɪ|có động lực từ|I'm motivated by solving hard problems.
+keen on|kiːn ɑːn|rất thích|I'm keen on learning more about system design.
 ##Hỏi ngược & đàm phán
-tech stack|tek stæk|bộ công nghệ sử dụng
-team structure|tiːm ˈstrʌk.tʃɚ|cơ cấu team
-onboarding|ˈɑːnˌbɔːr.dɪŋ|hội nhập nhân viên mới
-engineering culture|ˌen.dʒɪˈnɪr.ɪŋ ˈkʌl.tʃɚ|văn hóa kỹ thuật
-career development|kəˈrɪr dɪˈvel.əp.mənt|phát triển sự nghiệp
-promotion|prəˈmoʊ.ʃən|thăng chức
-performance review|pɚˈfɔːr.məns rɪˈvjuː|đánh giá hiệu suất
-salary expectation|ˈsæl.ɚ.i ˌek.spekˈteɪ.ʃən|mức lương mong muốn
-compensation|ˌkɑːm.pənˈseɪ.ʃən|đãi ngộ
-benefits|ˈben.ə.fɪts|phúc lợi
-package|ˈpæk.ɪdʒ|gói đãi ngộ
-bonus|ˈboʊ.nəs|thưởng
-negotiable|nəˈɡoʊ.ʃi.ə.bəl|có thể thương lượng
-notice period|ˈnoʊ.t̬ɪs ˈpɪr.i.əd|thời gian báo nghỉ việc
-probation|proʊˈbeɪ.ʃən|thử việc
-remote|rɪˈmoʊt|làm từ xa
-hybrid|ˈhaɪ.brɪd|kết hợp tại nhà và văn phòng
-on-site|ˌɑːnˈsaɪt|làm tại văn phòng
-working hours|ˈwɝː.kɪŋ aʊrz|giờ làm việc
-overtime|ˈoʊ.vɚ.taɪm|làm thêm giờ
-work-life balance|ˌwɝːkˈlaɪf ˈbæl.əns|cân bằng công việc và cuộc sống
-training budget|ˈtreɪ.nɪŋ ˈbʌdʒ.ɪt|ngân sách đào tạo
-next steps|nekst steps|các bước tiếp theo
-timeline|ˈtaɪm.laɪn|lộ trình tuyển dụng
-offer letter|ˈɑː.fɚ ˈlet̬.ɚ|thư mời nhận việc`;
+tech stack|tek stæk|bộ công nghệ sử dụng|Could you tell me more about your tech stack?
+team structure|tiːm ˈstrʌk.tʃɚ|cơ cấu team|What does the team structure look like?
+onboarding|ˈɑːnˌbɔːr.dɪŋ|hội nhập nhân viên mới|How does onboarding work for new developers?
+engineering culture|ˌen.dʒɪˈnɪr.ɪŋ ˈkʌl.tʃɚ|văn hóa kỹ thuật|How would you describe your engineering culture?
+career development|kəˈrɪr dɪˈvel.əp.mənt|phát triển sự nghiệp|What opportunities are there for career development?
+promotion|prəˈmoʊ.ʃən|thăng chức|How does promotion work in the engineering team?
+performance review|pɚˈfɔːr.məns rɪˈvjuː|đánh giá hiệu suất|How often do you have a performance review?
+salary expectation|ˈsæl.ɚ.i ˌek.spekˈteɪ.ʃən|mức lương mong muốn|My salary expectation is around 2,000 to 2,500 dollars per month.
+compensation|ˌkɑːm.pənˈseɪ.ʃən|đãi ngộ|Could you share more about the compensation for this role?
+benefits|ˈben.ə.fɪts|phúc lợi|What benefits do you offer, such as health insurance?
+package|ˈpæk.ɪdʒ|gói đãi ngộ|I'm open to discussing the whole package, not just the salary.
+bonus|ˈboʊ.nəs|thưởng|Is there a performance bonus at the end of the year?
+negotiable|nəˈɡoʊ.ʃi.ə.bəl|có thể thương lượng|Is the salary negotiable?
+notice period|ˈnoʊ.t̬ɪs ˈpɪr.i.əd|thời gian báo nghỉ việc|My notice period at my current company is 30 days.
+probation|proʊˈbeɪ.ʃən|thử việc|How long is the probation period?
+remote|rɪˈmoʊt|làm từ xa|Is this position fully remote?
+hybrid|ˈhaɪ.brɪd|kết hợp tại nhà và văn phòng|I prefer a hybrid model with two office days a week.
+on-site|ˌɑːnˈsaɪt|làm tại văn phòng|I'm happy to work on-site if needed.
+working hours|ˈwɝː.kɪŋ aʊrz|giờ làm việc|What are the usual working hours?
+overtime|ˈoʊ.vɚ.taɪm|làm thêm giờ|How often does the team need to work overtime?
+work-life balance|ˌwɝːkˈlaɪf ˈbæl.əns|cân bằng công việc và cuộc sống|How does the company support work-life balance?
+training budget|ˈtreɪ.nɪŋ ˈbʌdʒ.ɪt|ngân sách đào tạo|Is there a training budget for courses and conferences?
+next steps|nekst steps|các bước tiếp theo|What are the next steps in the hiring process?
+timeline|ˈtaɪm.laɪn|lộ trình tuyển dụng|What is the timeline for making a decision?
+offer letter|ˈɑː.fɚ ˈlet̬.ɚ|thư mời nhận việc|When can I expect to receive the offer letter?`;
 
 const G=[],W=[];
-RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##')){G.push(l.slice(2));return}const [w,ipa,vi]=l.split('|');W.push({id:W.length,w,ipa,vi,g:G.length-1})});
+RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##')){G.push(l.slice(2));return}const [w,ipa,vi,ex]=l.split('|');W.push({id:W.length,w,ipa,vi,ex:ex||'',g:G.length-1})});
 const DAYS=Math.ceil(W.length/10);
 const lesson=d=>W.slice((d-1)*10,d*10);
 const $=id=>document.getElementById(id);
@@ -671,6 +676,8 @@ if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoi
 const SAY={SaaS:'sass',PostgreSQL:'postgres Q L',MySQL:'my S Q L',DRY:'dry',SOLID:'solid',OWASP:'oh wasp',JSON:'jay son',AJAX:'ay jax',OAuth:'oh auth',GraphQL:'graph Q L',bcrypt:'B crypt',importmap:'import map',esbuild:'E S build','by X percent':'by ten percent','CI/CD pipeline':'C I C D pipeline',CanCanCan:'can can can',ROI:'R O I'};
 const spoken=w=>SAY[w]||w.replace(/_/g,' ').replace(/\+/g,' plus ').replace(/\//g,' ');
 function say(text,rate=.92,cancel=true){if(!TTS)return;try{if(cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken(text));u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function hl(s,w){const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+w.length))+'</mark>'+esc(s.slice(i+w.length))}
+function exHtml(x){if(!x.ex)return '';return `<p class="ex"><span lang="en">${hl(x.ex,x.w)}</span>${TTS?` <button class="exb" data-ex="${x.id}" aria-label="Nghe câu ví dụ">${ICON}<span>Nghe câu</span></button>`:''}</p>`}
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
 /* ---------- state ---------- */
@@ -732,6 +739,7 @@ function renderLearn(){
       <span class="n">${x.id+1}</span>
       <div><h3 lang="en">${esc(x.w)}</h3><p class="ipa">/${esc(x.ipa)}/</p><p class="vi">${esc(x.vi)}</p></div>
       ${TTS?`<div class="snd"><button class="ic" data-say="${x.id}" aria-label="Nghe ${esc(x.w)}">${ICON}</button><button class="ic slow" data-slow="${x.id}" aria-label="Nghe chậm ${esc(x.w)}">0.6×</button></div>`:'<span></span>'}
+      ${exHtml(x)}
     </li>`).join('')}</ol>
   <div class="foot">
     ${done
@@ -778,7 +786,7 @@ function renderQuiz(){
       <p class="kick">Kết quả ${qDay==='mix'?'ôn tổng hợp':'ngày '+qDay}</p>
       <p class="score">${right.length}/${n}</p>
       <p>${right.length===n?'Tuyệt vời, bạn đã thuộc hết bài này.':right.length>=7?'Khá tốt. Ôn lại vài từ bên dưới nhé.':'Nên học lại bài này rồi làm lại.'}</p>
-      ${wrong.length?`<h3>Từ cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}</li>`}).join('')}</ul>`:''}
+      ${wrong.length?`<h3>Từ cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}${exHtml(x)}</li>`}).join('')}</ul>`:''}
       <div class="tools"><button class="pri" id="qRetry">Làm lại</button>${qDay!=='mix'?`<button id="qLearn">Xem lại bài ngày ${qDay}</button>`:''}</div></div>`;
     return;
   }
@@ -794,7 +802,7 @@ function renderQuiz(){
     <div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
     <div class="prompt">${promptHtml}</div>
     <div class="opts" id="opts">${it.opts.map((o,k)=>{const y=W[o];const c=ans?(o===it.id?'ok':o===it.pick?'bad':''):'';return `<button data-o="${o}" class="${c}" ${ans?'disabled':''}><kbd>${k+1}</kbd>${label(y)}</button>`}).join('')}</div>
-    <div class="fb on ${ans?(it.pick===it.id?'ok':'bad'):''}" ${ans?'':'hidden'}>${ans?`${it.pick===it.id?'Chính xác.':'Chưa đúng.'} <b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}`:''}</div>
+    <div class="fb on ${ans?(it.pick===it.id?'ok':'bad'):''}" ${ans?'':'hidden'}>${ans?`${it.pick===it.id?'Chính xác.':'Chưa đúng.'} <b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}${exHtml(x)}`:''}</div>
     ${ans?`<button class="pri" id="qNext">${Q.i+1<n?'Câu tiếp':'Xem kết quả'} (Enter)</button>`:''}
   </div>`;
 }
@@ -842,6 +850,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,.card');if(!b)return;
   if(b.dataset.say!=null){say(W[+b.dataset.say].w);return}
   if(b.dataset.slow!=null){say(W[+b.dataset.slow].w,.6);return}
+  if(b.dataset.ex!=null){say(W[+b.dataset.ex].ex,.88);return}
   if(b.classList.contains('card')){if(hideVi)b.classList.toggle('show');return}
   if(b.dataset.o!=null){answer(+b.dataset.o);return}
   if(b.dataset.day!=null){cur=+b.dataset.day;go('hoc');return}
@@ -871,7 +880,7 @@ document.addEventListener('keydown',e=>{
   else if(it.pick!=null&&e.key==='Enter'&&e.target.id!=='qNext'){e.preventDefault();nextQ()}
 });
 addEventListener('hashchange',render);
-addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Ngày':String(Math.floor(x.id/10)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Ngày':String(Math.floor(x.id/10)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Ví dụ':x.ex,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
 
 /* ---------- restore across republish ---------- */
 function start(d){
