@@ -1,9 +1,10 @@
 # Rails English 500
 
-Trang web học 500 từ vựng tiếng Anh cho phỏng vấn Ruby on Rails.
+Trò chơi phiêu lưu học 500 từ vựng tiếng Anh cho phỏng vấn Ruby on Rails.
 
-- Mỗi ngày mở 10 từ mới, có phiên âm IPA, nút nghe phát âm, nghĩa tiếng Việt và câu ví dụ (có nút nghe câu).
-- Trắc nghiệm 10 câu ôn bài cũ: chọn nghĩa, chọn từ, nghe và chọn từ.
-- Lộ trình 50 ngày; tiến độ lưu trong trình duyệt (localStorage).
+- **Bản đồ phiêu lưu:** 10 vùng đất, 50 chặng; mỗi ngày mở một chặng 10 từ. Có cấp độ và XP.
+- **Học thần chú:** mỗi từ có phiên âm IPA, nút nghe phát âm, nghĩa tiếng Việt và câu ví dụ (có nút nghe câu).
+- **Kiểm tra truyền thống:** trắc nghiệm 10 câu không giới hạn thời gian (chọn nghĩa, chọn từ, nghe và chọn từ).
+- **Đấu phép:** pháp sư đối đầu Phù thủy Bug, 10 câu, mỗi câu 20 giây. Thanh phép thuật bắt đầu 50/50; đúng thì pháp sư hô thần chú (đáp án đúng) và đẩy luồng phép về phía phù thủy, sai hoặc hết giờ thì phù thủy đẩy lại.
 
-Chỉ gồm một file `index.html`, không cần build. Mở trực tiếp hoặc dùng GitHub Pages.
+Tiến độ lưu trong trình duyệt (localStorage). Chỉ gồm một file `index.html`, không cần build.
