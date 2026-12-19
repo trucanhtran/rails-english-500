@@ -225,11 +225,12 @@ body.light .panel{box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .mode .txt{padding:18px 20px 22px;display:grid;gap:8px;flex:1;align-content:start}
 .mode h3{font-size:26px}
 .mode p{margin:0;color:var(--mute)}
-.mode ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.mode ul,.mode ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.mode .beta{font:8px/1 "Press Start 2P",ui-monospace,monospace;font-style:normal;color:#1e2a55;background:#ffd84d;padding:4px 5px;vertical-align:middle;margin-left:6px}
 .mode .go{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:800}
 .mode.c .go{background:#1f7a5a;color:#fff}
 .mode.g{background:#14231f;color:#f2eee4;border-color:#14231f}
-.mode.g p,.mode.g ul{color:#a7b8ae}
+.mode.g p,.mode.g ul,.mode.g ol{color:#a7b8ae}
 .mode.g .go{background:#f2c45a;color:#2a1f05}
 .shared{margin-top:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .shared .pbar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
@@ -243,15 +244,18 @@ body.light .panel{box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .days .t{background:var(--gold);color:var(--goldInk)}.days .t span{color:inherit}
 
 /* header without brand */
-.bar1{padding-block:10px}
-nav{padding:0;align-items:center}
-.hero{margin-left:auto}
+.bar1{padding-block:10px;flex-wrap:nowrap;justify-content:space-between;gap:16px}
+.bar1 nav{padding:0;align-items:center;flex:1 1 auto;min-width:0;scrollbar-width:none}
+.bar1 nav::-webkit-scrollbar{display:none}
+.bar1 nav a{flex:none}
+.hero{flex:none;flex-wrap:nowrap;gap:10px}
+.hero .chips{flex-wrap:nowrap}
 a.btnlink{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 a.btnlink:hover{background:#2f5045}
-.pxbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:4px;padding:8px 14px;font:10px/1.6 "Press Start 2P",ui-monospace,monospace;color:#fff8dc;background:#30489e;text-decoration:none;box-shadow:0 -4px 0 0 #1e2a55,0 4px 0 0 #1e2a55,-4px 0 0 0 #1e2a55,4px 0 0 0 #1e2a55,inset 0 4px 0 0 #5470d6,inset 0 -4px 0 0 #223677;transition:transform .08s,background .15s}
+.pxbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:4px;padding:6px 10px;white-space:nowrap;font:9px/1.6 "Press Start 2P",ui-monospace,monospace;color:#fff8dc;background:#30489e;text-decoration:none;box-shadow:0 -4px 0 0 #1e2a55,0 4px 0 0 #1e2a55,-4px 0 0 0 #1e2a55,4px 0 0 0 #1e2a55,inset 0 4px 0 0 #5470d6,inset 0 -4px 0 0 #223677;transition:transform .08s,background .15s}
 .pxbtn:hover{background:#3a56b8}
 .pxbtn:active{transform:translateY(2px)}
-.pxbtn svg{width:18px;height:22px;flex:none}
+.pxbtn svg{width:14px;height:18px;flex:none}
 .pxbtn em{font-style:normal;color:#1e2a55;background:#ffd84d;padding:3px 5px;font-size:8px;line-height:1}
 .card.speaking{outline:3px solid var(--gold);outline-offset:2px}
 /* classic look v2 */
@@ -287,7 +291,7 @@ body.light .days .t{background:#2a8c82;color:#fff}
 body.light .bar{background:#ebe7df}
 body.light .score{color:#2a8c82}
 body.light a.btnlink{background:#fff}
-@media(max-width:560px){body.light .hero .chip{display:none}.hero{margin-left:0}}
+@media(max-width:760px){body.light .hero .chip{display:none}}@media(max-width:900px){.hero .chips{display:none}}@media(max-width:480px){.pxbtn span{display:none}}
 /* flashcards */
 .fcwrap{max-width:620px;margin:0 auto}
 .fcmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-weight:600;margin-bottom:8px}
@@ -1043,7 +1047,7 @@ const isGame=()=>modeOf()==='game';
 const T=(c,g)=>isGame()?g:c;
 let cur=nextDay(),hideVi=false,Q=null,qDay=null,B=null,bDay=null,raf=0;
 
-const PXBTN=()=>`<a class="pxbtn" href="#ban-do"><svg viewBox="0 0 28 35" aria-hidden="true">${sprite(WIZ,WIZP,0,0,1)}</svg><span>Adventure Game Play</span><em>BETA</em></a>`;
+const PXBTN=()=>`<a class="pxbtn" href="#ban-do"><svg viewBox="0 0 28 35" aria-hidden="true">${sprite(WIZ,WIZP,0,0,1)}</svg><span>Witch Adventure</span><em>BETA</em></a>`;
 function header(){
   const m=modeOf(),dd=doneDays().length;
   if(m==='home'){$('hero').innerHTML=`<span class="chip"><b>${dd*10}</b>/500 từ đã học</span>`;return}
@@ -1427,7 +1431,7 @@ function renderHome(){
   $('v-trang-chu').innerHTML=`<div class="homehead"><p class="kick">500 từ vựng · 50 ngày · 10 từ mỗi ngày</p><h2>Bạn muốn học theo cách nào?</h2><p>Hai chế độ có cùng nội dung và dùng chung một tiến độ: học bài ở chế độ này thì chế độ kia cũng được tính.</p></div>
   <div class="modes">
     <a class="mode c" href="#hoc"><div class="pic">${PIC_CLASSIC}</div><div class="txt"><h3>Học & kiểm tra</h3><p>Giao diện học quen thuộc, gọn gàng, tập trung vào từ vựng.</p><ul><li>10 từ mỗi ngày: phiên âm, phát âm, nghĩa, câu ví dụ</li><li>Trắc nghiệm 10 câu, không giới hạn thời gian</li><li>Lộ trình 50 ngày</li></ul><span class="go">${last==='classic'?'Tiếp tục học':'Vào học'}</span></div></a>
-    <a class="mode g" href="#ban-do"><div class="pic">${PIC_GAME}</div><div class="txt"><h3>Hành trình pháp sư</h3><p>Cùng nội dung đó, học theo kiểu game nhập vai.</p><ul><li>Bản đồ 10 vùng đất, 50 chặng tới lâu đài</li><li>Đấu phép tính giờ với Phù thủy Độc Dược</li><li>Combo, cấp độ, XP và nhạc battle</li></ul><span class="go">${last==='game'?'Tiếp tục hành trình':'Chơi ngay'}</span></div></a>
+    <a class="mode g" href="#ban-do"><div class="pic">${PIC_GAME}</div><div class="txt"><h3>The Witch Adventure <em class="beta">BETA</em></h3><p>Cùng nội dung đó, học theo kiểu game nhập vai.</p><ol><li>Bản đồ 10 vùng đất, 50 chặng</li><li>Play battle với Phù thủy Độc Dược</li><li>Combo, cấp độ, XP</li></ol><span class="go">${last==='game'?'Continue Adventure':'Start Adventure'}</span></div></a>
   </div>
   <div class="shared panel"><b>Tiến độ chung</b><div class="pbar"><i style="width:${dd*2}%"></i></div><span>${dd*10}/500 từ · ngày ${nextDay()}/${DAYS}${S.battles.won?' · '+S.battles.won+' trận đấu phép thắng':''}</span></div>`;
 }
@@ -1441,14 +1445,14 @@ function renderPath(){
 
 /* ---------- routing ---------- */
 const ROUTES={'trang-chu':['v-trang-chu','home'],'hoc':['v-hoc','classic'],'flashcard':['v-flashcard','classic'],'kiem-tra':['v-kiem-tra','classic'],'lo-trinh':['v-lo-trinh','classic'],'ban-do':['v-ban-do','game'],'than-chu':['v-hoc','game'],'dau-phep':['v-dau-phep','game']};
-const NAV={classic:[['hoc','Bài học'],['flashcard','Flashcard'],['kiem-tra','Kiểm tra'],['lo-trinh','Lộ trình']],game:[['ban-do','Bản đồ'],['than-chu','Học thần chú'],['dau-phep','Đấu phép']]};
+const NAV={classic:[['hoc','Bài học'],['flashcard','Flashcard'],['kiem-tra','Kiểm tra'],['lo-trinh','Lộ trình']],game:[['ban-do','Map'],['than-chu','Spellbook'],['dau-phep','Battle']]};
 const SECS=['v-trang-chu','v-ban-do','v-lo-trinh','v-hoc','v-flashcard','v-kiem-tra','v-dau-phep'];
 function render(){
   const v=view(),m=modeOf();
   document.body.classList.toggle('light',m!=='game');
   if(m!=='home')try{localStorage.setItem('rails-english-500-mode',m)}catch(e){}
   if(playingAll)stopAll();
-  $('nav').innerHTML=m==='home'?'':`<a href="#trang-chu">Trang chủ</a>`+NAV[m].map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('');
+  $('nav').innerHTML=m==='home'?'':`<a href="#trang-chu">${m==='game'?'Home':'Trang chủ'}</a>`+NAV[m].map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('');
   header();
   if(v!=='dau-phep'&&B&&B.state==='play'){stopTimer();Music.stop();B=null}
   SECS.forEach(id=>{$(id).hidden=id!==ROUTES[v][0]});
