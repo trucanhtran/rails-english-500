@@ -207,27 +207,58 @@ ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 .dlg.on{display:grid}.dlg>div{padding:22px;max-width:420px}
 .dlg p{margin:0 0 16px}
 @media(max-width:560px){.arena{display:flex;flex-direction:column}.hud{position:relative;order:-1;background:#0f1b18;padding:8px 10px}.combo{top:auto;bottom:8px}.bub{top:42%;max-width:56%}.bub.l{left:4%}.bub.r{right:4%}.long{display:none}.fighter svg{width:32px;height:32px}.fighter b{font-size:12px}.fighter span{display:none}.ring,.ring svg{width:46px;height:46px}.ring b{font-size:16px}.mrow span{font-size:12px}}
+
+a.brand{color:inherit;text-decoration:none}
+body.light{color-scheme:light;--bg:#f5f6f2;--bg2:#ffffff;--panel:#ffffff;--panel2:#eef1ec;--line:rgba(20,40,30,.12);--ink:#1c2521;--mute:#5b6862;--gold:#1f7a5a;--goldInk:#ffffff;--okBg:#e1f4e9;--okB:#1f7a5a;--badBg:#fbe4e7;--badB:#c4314b}
+body.light button:hover:not(:disabled){background:#e3e9e3}
+body.light button.pri:hover:not(:disabled){background:#186a4d}
+body.light .ex{background:#f3f6f1;color:#38443e}
+body.light .panel{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.modeswitch{margin-left:auto;font-size:14px}
+.homehead{margin:6px 0 22px}
+.homehead h2{font-size:clamp(30px,5vw,46px)}
+.homehead p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.modes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.mode{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.mode .pic svg{display:block;width:100%;height:auto}
+.mode .txt{padding:18px 20px 22px;display:grid;gap:8px;flex:1;align-content:start}
+.mode h3{font-size:26px}
+.mode p{margin:0;color:var(--mute)}
+.mode ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.mode .go{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:800}
+.mode.c .go{background:#1f7a5a;color:#fff}
+.mode.g{background:#14231f;color:#f2eee4;border-color:#14231f}
+.mode.g p,.mode.g ul{color:#a7b8ae}
+.mode.g .go{background:#f2c45a;color:#2a1f05}
+.shared{margin-top:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.shared .pbar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.shared .pbar i{display:block;height:100%;background:var(--gold)}
+.shared span{color:var(--mute)}
+.days{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.days button{width:100%;min-height:72px;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:var(--panel)}
+.days b{font-size:16px}
+.days span{font-size:13px;color:var(--mute)}
+.days .d{border-color:var(--gold)}
+.days .t{background:var(--gold);color:var(--goldInk)}.days .t span{color:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar1">
-    <div class="brand">
+    <a class="brand" href="#trang-chu" aria-label="Về trang chủ">
       <svg id="brandSprite" viewBox="0 0 28 35" aria-hidden="true"></svg>
-      <div><h1>Rails English 500</h1><p>Hành trình trở thành pháp sư phỏng vấn Rails</p></div>
-    </div>
+      <div><h1>Rails English 500</h1><p id="brandSub">500 từ vựng phỏng vấn Ruby on Rails</p></div>
+    </a>
     <div class="hero" id="hero"></div>
   </div>
-  <nav id="nav">
-    <a href="#ban-do">Bản đồ</a>
-    <a href="#hoc">Học thần chú</a>
-    <a href="#kiem-tra">Kiểm tra</a>
-    <a href="#dau-phep">Đấu phép</a>
-  </nav>
+  <nav id="nav"></nav>
 </header>
 <main class="wrap">
-  <section id="v-ban-do"></section>
+  <section id="v-trang-chu"></section>
+  <section id="v-ban-do" hidden></section>
+  <section id="v-lo-trinh" hidden></section>
   <section id="v-hoc" hidden></section>
   <section id="v-kiem-tra" hidden></section>
   <section id="v-dau-phep" hidden></section>
@@ -934,14 +965,20 @@ const nextDay=()=>{const u=unlocked();for(let d=1;d<=u;d++)if(!S.done[d])return 
 const TITLES=[[1,'Pháp sư tập sự'],[3,'Học đồ phép thuật'],[5,'Pháp sư'],[8,'Đại pháp sư'],[11,'Hiền giả Rails']];
 const level=()=>Math.floor(S.xp/200)+1;
 const title=l=>TITLES.filter(t=>l>=t[0]).pop()[1];
-function gainXP(n,msg){if(n<=0)return;const before=level();S.xp+=n;const after=level();toast(after>before?`Lên cấp ${after}: ${title(after)}!`:`+${n} XP${msg?' · '+msg:''}`)}
+function gainXP(n,msg){if(n<=0)return;const before=level();S.xp+=n;const after=level();if(!isGame())return;toast(after>before?`Lên cấp ${after}: ${title(after)}!`:`+${n} XP${msg?' · '+msg:''}`)}
 let tt=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 const stars=s=>!s?'':s.best>=9?'★★★':s.best>=7?'★★☆':s.best>=5?'★☆☆':'☆☆☆';
 
 /* ---------- view state ---------- */
+function view(){const h=location.hash.slice(1);return ({'trang-chu':1,'hoc':1,'kiem-tra':1,'lo-trinh':1,'ban-do':1,'than-chu':1,'dau-phep':1})[h]?h:'trang-chu'}
+const modeOf=()=>{const v=view();return v==='trang-chu'?'home':['ban-do','than-chu','dau-phep'].includes(v)?'game':'classic'};
+const isGame=()=>modeOf()==='game';
+const T=(c,g)=>isGame()?g:c;
 let cur=nextDay(),hideVi=false,Q=null,qDay=null,B=null,bDay=null,raf=0;
 
 function header(){
+  const dd=doneDays().length;
+  if(!isGame()){$('hero').innerHTML=`<div class="chips"><span class="chip"><b>${dd*10}</b>/500 từ đã học</span><span class="chip">Ngày <b>${nextDay()}</b>/${DAYS}</span></div>`;return}
   const l=level(),inLvl=S.xp%200;
   $('hero').innerHTML=`<div class="lvl"><b>${l}</b><div><strong>${title(l)}</strong><div class="xp" title="${inLvl}/200 XP"><i style="width:${inLvl/2}%"></i></div><span>${S.xp} XP</span></div></div>
   <div class="chips"><span class="chip"><b>${doneDays().length*10}</b>/500 thần chú</span><span class="chip"><b>${S.battles.won}</b> trận thắng</span></div>`;
@@ -1002,8 +1039,8 @@ function renderLearn(){
   const L=lesson(cur),done=!!S.done[cur],isLast=cur===DAYS;
   $('v-hoc').innerHTML=`
   <div class="head">
-    <div><p class="kick">Chặng ${cur} / ${DAYS} · ${REG[regionOf(cur)]}</p>
-    <h2>${done?'Ôn lại 10 thần chú':'10 thần chú mới'}</h2>
+    <div><p class="kick">${T(`Ngày ${cur} / ${DAYS}`,`Chặng ${cur} / ${DAYS} · ${REG[regionOf(cur)]}`)}</p>
+    <h2>${done?T('Ôn lại 10 từ','Ôn lại 10 thần chú'):T('10 từ mới hôm nay','10 thần chú mới')}</h2>
     <p class="g">${esc(groupsOf(L))}</p></div>
     <div class="tools">
       <button id="hideBtn" aria-pressed="${hideVi}">${hideVi?'Hiện nghĩa':'Ẩn nghĩa để tự kiểm tra'}</button>
@@ -1019,8 +1056,8 @@ function renderLearn(){
     </li>`).join('')}</ol>
   <div class="foot">
     ${done
-      ?`<span class="badge">Đã thuộc chặng ${cur}</span><button class="pri" id="toBattle">Đấu phép chặng ${cur}</button><button id="toQuiz">Kiểm tra truyền thống</button>${!isLast?(cur+1<=u?`<button id="goNext">Sang chặng ${cur+1}</button>`:`<button id="ahead">Đi vượt sang chặng ${cur+1}</button>`):''}`
-      :`<button class="pri" id="doneBtn">Đã thuộc 10 thần chú · +50 XP</button><p>Chặng mới mở mỗi ngày một lần.</p>`}
+      ?T(`<span class="badge">Đã thuộc ngày ${cur}</span><button class="pri" id="toQuiz">Làm bài kiểm tra ngày ${cur}</button>`,`<span class="badge">Đã thuộc chặng ${cur}</span><button class="pri" id="toBattle">Đấu phép chặng ${cur}</button>`)+(!isLast?(cur+1<=u?`<button id="goNext">Sang ${T('ngày','chặng')} ${cur+1}</button>`:`<button id="ahead">Học vượt sang ${T('ngày','chặng')} ${cur+1}</button>`):'')
+      :T('<button class="pri" id="doneBtn">Tôi đã thuộc 10 từ này</button><p>Bài mới mở mỗi ngày một lần.</p>','<button class="pri" id="doneBtn">Đã thuộc 10 thần chú · +50 XP</button><p>Chặng mới mở mỗi ngày một lần.</p>')}
     <div class="pager"><button id="prev" ${cur<=1?'disabled':''}>‹ Trước</button><button id="next" ${cur>=u?'disabled':''}>Sau ›</button></div>
   </div>
   ${!TTS?'<p class="note">Trình duyệt này không hỗ trợ đọc phát âm, hãy dựa vào phiên âm IPA.</p>':''}`;
@@ -1033,7 +1070,7 @@ function options(x){
   return shuffle([x,...same.concat(rest).slice(0,3)]).map(y=>y.id);
 }
 const pool=day=>day==='mix'?shuffle(doneDays().flatMap(lesson)).slice(0,10):shuffle(lesson(day));
-function dayOptions(sel){const days=doneDays();return days.map(d=>`<option value="${d}" ${sel===d?'selected':''}>Chặng ${d}${S.scores[d]?' · '+stars(S.scores[d]):''}${S.bw[d]?' · đã thắng':''}</option>`).join('')+(days.length>1?`<option value="mix" ${sel==='mix'?'selected':''}>Hỗn hợp: 10 thần chú ngẫu nhiên đã học</option>`:'')}
+function dayOptions(sel){const days=doneDays();return days.map(d=>`<option value="${d}" ${sel===d?'selected':''}>${T('Ngày','Chặng')} ${d}${S.scores[d]?T(` · tốt nhất ${S.scores[d].best}/10`,' · '+stars(S.scores[d])):''}${isGame()&&S.bw[d]?' · đã thắng':''}</option>`).join('')+(days.length>1?`<option value="mix" ${sel==='mix'?'selected':''}>${T('Ôn tổng hợp: 10 từ ngẫu nhiên đã học','Hỗn hợp: 10 thần chú ngẫu nhiên đã học')}</option>`:'')}
 function defaultDay(){const days=doneDays();return days.filter(d=>d!==cur||days.length===1).pop()??days[days.length-1]}
 
 /* ---------- classic quiz ---------- */
@@ -1046,23 +1083,23 @@ function startQuiz(day){qDay=day;Q={day,items:buildQuiz(day),i:0};renderQuiz();a
 function autoplay(){const it=Q&&Q.items[Q.i];if(it&&it.t==='ear'&&it.pick==null)say(W[it.id].w)}
 function renderQuiz(){
   const box=$('v-kiem-tra'),days=doneDays();
-  if(!days.length){box.innerHTML=emptyHtml('Kiểm tra truyền thống');return}
+  if(!days.length){box.innerHTML=emptyHtml('Kiểm tra');return}
   if(qDay==null||(qDay!=='mix'&&!S.done[qDay]))qDay=defaultDay();
-  const pick=`<div class="pick"><label for="qSel">Chọn chặng:</label><select id="qSel">${dayOptions(qDay)}</select>${Q?'':'<button class="pri" id="qStart">Bắt đầu</button>'}</div>`;
+  const pick=`<div class="pick"><label for="qSel">Chọn bài:</label><select id="qSel">${dayOptions(qDay)}</select>${Q?'':'<button class="pri" id="qStart">Bắt đầu</button>'}</div>`;
   if(!Q||Q.day!==qDay){
-    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra truyền thống</p><h2>Trắc nghiệm 10 câu, không giới hạn thời gian</h2><p class="g">Chọn nghĩa, chọn từ tiếng Anh, hoặc nghe rồi chọn từ. Mỗi câu đúng +5 XP.</p></div></div>${pick}
-    <div class="empty panel"><p>${qDay==='mix'?'10 thần chú ngẫu nhiên':esc(groupsOf(lesson(qDay)))}</p></div>`;
+    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra</p><h2>Trắc nghiệm 10 câu, không giới hạn thời gian</h2><p class="g">Chọn nghĩa, chọn từ tiếng Anh, hoặc nghe rồi chọn từ.</p></div></div>${pick}
+    <div class="empty panel"><p>${qDay==='mix'?'10 từ ngẫu nhiên đã học':esc(groupsOf(lesson(qDay)))}</p></div>`;
     Q=null;return;
   }
   const n=Q.items.length;
   if(Q.i>=n){
     const right=Q.items.filter(it=>it.pick===it.id),wrong=Q.items.filter(it=>it.pick!==it.id);
     box.innerHTML=`<div class="quizbox">${pick}
-      <p class="kick">Kết quả ${qDay==='mix'?'hỗn hợp':'chặng '+qDay}</p>
+      <p class="kick">Kết quả ${qDay==='mix'?'ôn tổng hợp':'ngày '+qDay}</p>
       <p class="score">${right.length}/${n}</p>
-      <p>${right.length===n?'Hoàn hảo, bạn đã thuộc hết chặng này.':right.length>=7?'Khá tốt. Ôn lại vài thần chú bên dưới nhé.':'Nên học lại chặng này rồi làm lại.'} <span class="xpgain">+${right.length*5} XP</span></p>
-      ${wrong.length?`<h3>Thần chú cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li class="panel"><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}${exHtml(x)}</li>`}).join('')}</ul>`:''}
-      <div class="tools"><button class="pri" id="qRetry">Làm lại</button><button data-nav="dau-phep">Thử sức đấu phép</button></div></div>`;
+      <p>${right.length===n?'Hoàn hảo, bạn đã thuộc hết bài này.':right.length>=7?'Khá tốt. Ôn lại vài từ bên dưới nhé.':'Nên học lại bài này rồi làm lại.'}</p>
+      ${wrong.length?`<h3>Từ cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li class="panel"><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}${exHtml(x)}</li>`}).join('')}</ul>`:''}
+      <div class="tools"><button class="pri" id="qRetry">Làm lại</button><button data-nav="hoc">Về bài học</button></div></div>`;
     return;
   }
   const it=Q.items[Q.i],x=W[it.id],ans=it.pick!=null;
@@ -1089,8 +1126,8 @@ function answerQuiz(o){
   }
   renderQuiz();$('qNext')?.focus({preventScroll:true});
 }
-function emptyHtml(t){return `<div class="head"><div><p class="kick">${t}</p><h2>Chưa có thần chú để thử</h2></div></div>
-  <div class="empty panel"><p>Học xong chặng 1 và bấm “Đã thuộc 10 thần chú”, phần này sẽ mở ra.</p><button class="pri" data-day="${nextDay()}">Vào chặng ${nextDay()}</button></div>`}
+function emptyHtml(t){return `<div class="head"><div><p class="kick">${t}</p><h2>${T('Chưa có bài để kiểm tra','Chưa có thần chú để thử')}</h2></div></div>
+  <div class="empty panel"><p>${T('Học xong bài ngày 1 và bấm “Tôi đã thuộc 10 từ này”, phần này sẽ mở ra.','Học xong chặng 1 và bấm “Đã thuộc 10 thần chú”, phần này sẽ mở ra.')}</p><button class="pri" data-day="${nextDay()}">${T('Vào bài ngày','Vào chặng')} ${nextDay()}</button></div>`}
 
 /* ---------- battle ---------- */
 const SEC=20,RC=150.8;
@@ -1247,16 +1284,61 @@ function renderBattleBody(){
   <button class="pri" id="bNext">${B.i>=n-1?'Xem kết quả':'Lượt tiếp'} (Enter)</button>`:''}`;
 }
 
+/* ---------- home & classic path ---------- */
+const PIC_CLASSIC=`<svg viewBox="0 0 400 200" role="img" aria-label="Thẻ từ vựng với phiên âm và nghĩa">
+<rect width="400" height="200" fill="#e4efe7"/>
+<g transform="rotate(-7 200 100)"><rect x="110" y="40" width="190" height="120" rx="14" fill="#c9ddcf"/></g>
+<g transform="rotate(4 200 100)"><rect x="112" y="38" width="190" height="120" rx="14" fill="#d8e7dc"/></g>
+<rect x="104" y="36" width="196" height="126" rx="14" fill="#fff"/>
+<text x="124" y="80" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="26" fill="#1c2521">hands-on</text>
+<text x="124" y="104" font-family="system-ui,sans-serif" font-size="14" fill="#5b6862">/ˌhændzˈɑːn/</text>
+<text x="124" y="132" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="700" font-size="15" fill="#1f7a5a">thực chiến, trực tiếp làm</text>
+<circle cx="292" cy="44" r="18" fill="#1f7a5a"/><path d="M284 44 l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#b9cfbf"><rect x="40" y="60" width="44" height="8" rx="4"/><rect x="40" y="78" width="30" height="8" rx="4"/><rect x="320" y="120" width="44" height="8" rx="4"/><rect x="320" y="138" width="30" height="8" rx="4"/></g>
+</svg>`;
+const PIC_GAME=`<svg viewBox="0 0 400 200" role="img" aria-label="Pháp sư và phù thủy đấu phép trong rừng">
+<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7b0db"/><stop offset="1" stop-color="#e7dfb6"/></linearGradient></defs>
+<rect width="400" height="200" fill="url(#hsky)"/>
+<g fill="#a49cc9" opacity=".6"><rect x="20" y="0" width="14" height="170"/><rect x="90" y="0" width="18" height="170"/><rect x="180" y="0" width="12" height="170"/><rect x="250" y="0" width="16" height="170"/><rect x="340" y="0" width="14" height="170"/></g>
+<rect x="150" y="0" width="38" height="170" fill="#ad6a4c"/><rect x="174" y="0" width="14" height="170" fill="#8c513b"/>
+<polygon points="210,0 250,0 170,170 130,170" fill="#fff6cf" opacity=".3"/>
+<rect x="0" y="160" width="400" height="40" fill="#a3c15e"/><ellipse cx="200" cy="178" rx="150" ry="14" fill="#d4dd78" opacity=".7"/>
+${sprite(WIZ,WIZP,26,52,3.9)}${sprite(WIT,WITP,250,52,3.9)}
+<line x1="118" y1="77" x2="190" y2="94" stroke="#ffd36a" stroke-width="7" stroke-linecap="round"/><line x1="190" y1="94" x2="260" y2="120" stroke="#7fdc6a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="190" cy="94" r="16" fill="#fff7da" opacity=".6"/><circle cx="190" cy="94" r="6" fill="#fff"/>
+</svg>`;
+function renderHome(){
+  const dd=doneDays().length;let last=null;try{last=localStorage.getItem('rails-english-500-mode')}catch(e){}
+  $('v-trang-chu').innerHTML=`<div class="homehead"><p class="kick">500 từ vựng · 50 ngày · 10 từ mỗi ngày</p><h2>Bạn muốn học theo cách nào?</h2><p>Hai chế độ có cùng nội dung và dùng chung một tiến độ: học bài ở chế độ này thì chế độ kia cũng được tính.</p></div>
+  <div class="modes">
+    <a class="mode c" href="#hoc"><div class="pic">${PIC_CLASSIC}</div><div class="txt"><h3>Học & kiểm tra</h3><p>Giao diện học quen thuộc, gọn gàng, tập trung vào từ vựng.</p><ul><li>10 từ mỗi ngày: phiên âm, phát âm, nghĩa, câu ví dụ</li><li>Trắc nghiệm 10 câu, không giới hạn thời gian</li><li>Lộ trình 50 ngày</li></ul><span class="go">${last==='classic'?'Tiếp tục học':'Vào học'}</span></div></a>
+    <a class="mode g" href="#ban-do"><div class="pic">${PIC_GAME}</div><div class="txt"><h3>Hành trình pháp sư</h3><p>Cùng nội dung đó, học theo kiểu game nhập vai.</p><ul><li>Bản đồ 10 vùng đất, 50 chặng tới lâu đài</li><li>Đấu phép tính giờ với Phù thủy Độc Dược</li><li>Combo, cấp độ, XP và nhạc battle</li></ul><span class="go">${last==='game'?'Tiếp tục hành trình':'Chơi ngay'}</span></div></a>
+  </div>
+  <div class="shared panel"><b>Tiến độ chung</b><div class="pbar"><i style="width:${dd*2}%"></i></div><span>${dd*10}/500 từ · ngày ${nextDay()}/${DAYS}${S.battles.won?' · '+S.battles.won+' trận đấu phép thắng':''}</span></div>`;
+}
+function renderPath(){
+  const u=unlocked(),nd=nextDay(),dd=doneDays().length,sc=Object.values(S.scores),avg=sc.length?Math.round(sc.reduce((a,x)=>a+x.best,0)/sc.length*10):null;
+  $('v-lo-trinh').innerHTML=`<div class="head"><div><p class="kick">Lộ trình</p><h2>50 ngày, 500 từ</h2><p class="g">Đã học ${dd*10}/500 từ${avg!=null?` · điểm kiểm tra tốt nhất trung bình ${avg}%`:''}. Mỗi ngày mở thêm một bài 10 từ.</p></div><div class="tools"><button id="reset">Đặt lại tiến độ</button></div></div>
+  <ul class="days">${Array.from({length:DAYS},(_,i)=>{const d=i+1,dn=S.done[d],s2=S.scores[d],lock=d>u;const cls=dn?'d':d===nd&&!lock?'t':'';
+    const sub=lock?'Chưa mở':dn?(s2?`Kiểm tra ${s2.best}/10`:'Đã học'):d===nd?'Hôm nay':'Chưa học';
+    return `<li><button class="${cls}" data-day="${d}" ${lock?'disabled':''} aria-label="Ngày ${d}, ${sub}"><b>Ngày ${d}</b><span>${sub}</span></button></li>`}).join('')}</ul>`;
+}
+
 /* ---------- routing ---------- */
-const VIEWS=['ban-do','hoc','kiem-tra','dau-phep'];
-function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'ban-do'}
+const ROUTES={'trang-chu':['v-trang-chu','home'],'hoc':['v-hoc','classic'],'kiem-tra':['v-kiem-tra','classic'],'lo-trinh':['v-lo-trinh','classic'],'ban-do':['v-ban-do','game'],'than-chu':['v-hoc','game'],'dau-phep':['v-dau-phep','game']};
+const NAV={classic:[['hoc','Bài học'],['kiem-tra','Kiểm tra'],['lo-trinh','Lộ trình']],game:[['ban-do','Bản đồ'],['than-chu','Học thần chú'],['dau-phep','Đấu phép']]};
+const SECS=['v-trang-chu','v-ban-do','v-lo-trinh','v-hoc','v-kiem-tra','v-dau-phep'];
 function render(){
+  const v=view(),m=modeOf();
+  document.body.classList.toggle('light',m!=='game');
+  if(m!=='home')try{localStorage.setItem('rails-english-500-mode',m)}catch(e){}
+  $('brandSub').textContent=m==='game'?'Hành trình trở thành pháp sư phỏng vấn Rails':m==='classic'?'Học & kiểm tra 500 từ vựng phỏng vấn Rails':'500 từ vựng phỏng vấn Ruby on Rails';
+  $('nav').hidden=m==='home';
+  $('nav').innerHTML=m==='home'?'':NAV[m].map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('')+`<a class="modeswitch" href="#${m==='game'?'hoc':'ban-do'}">${m==='game'?'Chế độ học thường':'Chơi Hành trình pháp sư'}</a>`;
   header();
-  const v=view();
   if(v!=='dau-phep'&&B&&B.state==='play'){stopTimer();Music.stop();B=null}
-  VIEWS.forEach(k=>{$('v-'+k).hidden=k!==v});
-  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='ban-do')renderMap();else if(v==='hoc')renderLearn();else if(v==='kiem-tra')renderQuiz();else renderBattle();
+  SECS.forEach(id=>{$(id).hidden=id!==ROUTES[v][0]});
+  ({'trang-chu':renderHome,'hoc':renderLearn,'than-chu':renderLearn,'kiem-tra':renderQuiz,'lo-trinh':renderPath,'ban-do':renderMap,'dau-phep':renderBattle})[v]();
 }
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h;scrollTo(0,0)};
 
@@ -1273,12 +1355,12 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('card')){if(hideVi)b.classList.toggle('show');return}
   if(b.dataset.o!=null){answerQuiz(+b.dataset.o);return}
   if(b.dataset.b!=null){resolve(+b.dataset.b);return}
-  if(b.dataset.day!=null){cur=+b.dataset.day;go('hoc');return}
+  if(b.dataset.day!=null){cur=+b.dataset.day;go(isGame()?'than-chu':'hoc');return}
   if(b.dataset.nav){go(b.dataset.nav);return}
   switch(b.id){
     case 'hideBtn':hideVi=!hideVi;renderLearn();break;
     case 'allBtn':{if(!TTS)break;speechSynthesis.cancel();lesson(cur).forEach(x=>say(x.w,.9,false));break}
-    case 'doneBtn':S.done[cur]=today();gainXP(50,'thuộc chặng '+cur);save();header();renderLearn();break;
+    case 'doneBtn':S.done[cur]=today();gainXP(50,'thuộc chặng '+cur);if(!isGame())toast('Đã lưu: bạn đã thuộc ngày '+cur);save();header();renderLearn();break;
     case 'toQuiz':qDay=cur;Q=null;go('kiem-tra');startQuiz(cur);break;
     case 'toBattle':bDay=cur;B=null;go('dau-phep');break;
     case 'goNext':cur++;renderLearn();scrollTo(0,0);break;
@@ -1293,7 +1375,7 @@ document.addEventListener('click',e=>{
     case 'bNext':nextBattle();break;
     case 'music':musicOn=!musicOn;try{localStorage.setItem('rails-english-500-music',musicOn?'1':'0')}catch(e){};if(musicOn&&B&&B.state==='play')Music.start();else Music.stop();b.textContent=musicOn?'Tắt nhạc':'Bật nhạc';b.setAttribute('aria-pressed',musicOn);break;
     case 'mute':muted=!muted;try{localStorage.setItem('rails-english-500-mute',muted?'1':'0')}catch(e){};b.textContent=muted?'Bật hiệu ứng':'Tắt hiệu ứng';b.setAttribute('aria-pressed',muted);break;
-    case 'reset':ask('Xoá toàn bộ hành trình, XP và điểm, bắt đầu lại từ chặng 1 hôm nay?',()=>{S=fresh();cur=1;Q=null;qDay=null;B=null;bDay=null;save();render()});break;
+    case 'reset':ask('Xoá toàn bộ tiến độ (dùng chung cho cả hai chế độ), XP và điểm, bắt đầu lại từ ngày 1 hôm nay?',()=>{S=fresh();cur=1;Q=null;qDay=null;B=null;bDay=null;save();render()});break;
   }
 });
 document.addEventListener('change',e=>{
