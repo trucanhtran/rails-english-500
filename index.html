@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rails English 500</title>
+<meta name="claude:search" content="Ứng dụng học 500 từ vựng tiếng Anh cho phỏng vấn lập trình viên Ruby on Rails. Mỗi ngày mở 10 từ mới, mỗi từ có phiên âm IPA, nút nghe phát âm và nghĩa tiếng Việt, kèm bài trắc nghiệm ôn lại các bài đã học. Giao diện thẻ từ trên nền trắng với dải màu đỏ ruby, giống flashcard hoặc Duolingo cho từ vựng IT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170f10);--ink:light-dark(#1d1415,#f6eded);--mute:light-dark(#6d5d5e,#b9a7a8);
+--ruby:light-dark(#b8232b,#8f1b22);--rubyInk:#fff;--soft:light-dark(#fbeceb,#2a191a);--line:light-dark(#efd9d8,#3b2627);
+--ok:light-dark(#0d7a5f,#3fc79d);--okBg:light-dark(#e2f5ee,#123128);--bad:light-dark(#b8232b,#ff7b80);--badBg:light-dark(#fde6e6,#3a1618)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-weight:600}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid light-dark(#1d1415,#fff);outline-offset:2px}
+button.pri{background:var(--ruby);color:var(--rubyInk);border-color:var(--ruby)}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--ruby);color:var(--rubyInk);padding-block:28px 0}
+header h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+header .sub{margin:8px 0 18px;opacity:.9;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:14px}
+.stats b{font:700 26px/1 Sora,sans-serif;display:block}
+.stats span{font-size:14px;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:3px;margin-bottom:18px}
+.strip i{height:10px;border-radius:2px;background:rgba(255,255,255,.18)}
+.strip i.u{background:rgba(255,255,255,.45)}.strip i.d{background:#fff}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--rubyInk);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:12px 12px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-block:28px 56px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.kick{color:var(--ruby);font-weight:600;margin:0 0 6px}
+:root[data-theme=dark] .kick{color:#ff8a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:#ff8a8f}}
+.head h2{font-size:clamp(28px,4.5vw,38px)}
+.head p.g{margin:8px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button[aria-pressed=true]{background:var(--soft);border-color:var(--ruby)}
+ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.card .n{font:700 14px/28px Sora,sans-serif;color:var(--mute);min-width:2ch}
+.card h3{font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.ipa{margin:4px 0 6px;color:var(--mute);font-family:"Lucida Sans Unicode","Segoe UI",Inter,sans-serif}
+.vi{margin:0;font-weight:500}
+.hide .vi{filter:blur(6px);user-select:none;cursor:pointer}
+.hide .card.show .vi{filter:none}
+.snd{display:flex;flex-direction:column;gap:6px}
+.ic{width:44px;padding:0;display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.slow{font-size:13px;padding:0}
+.foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot p{margin:0;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600}
+.pager{display:flex;gap:8px;margin-left:auto}
+.quizbox{max-width:680px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);margin-bottom:10px;flex-wrap:wrap}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--ruby);transition:width .3s}
+.prompt{padding:28px 20px;border-radius:16px;background:var(--soft);border:1px solid var(--line);text-align:center;margin-bottom:16px}
+.prompt small{display:block;color:var(--mute);margin-bottom:10px}
+.prompt h3{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere}
+.prompt .big{width:84px;height:84px;border-radius:50%;margin:4px auto;display:grid;place-items:center;background:var(--ruby);color:#fff;border:0}
+.prompt .big svg{width:38px;height:38px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;padding:12px 16px;min-height:56px;display:flex;gap:12px;align-items:center;font-weight:500;background:var(--bg)}
+.opts button kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute)}
+.prompt .ic{margin:6px auto 0}
+.opts button:disabled{opacity:.7}.opts button.ok:disabled,.opts button.bad:disabled{opacity:1}
+.opts button.ok{background:var(--okBg);border-color:var(--ok)}
+.opts button.bad{background:var(--badBg);border-color:var(--bad)}
+.fb{margin:16px 0;padding:14px 16px;border-radius:12px;display:none}
+.fb.on{display:block}.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}
+.fb b{font-family:Sora,sans-serif}
+.score{font:800 clamp(56px,12vw,88px)/1 Sora,sans-serif;color:var(--ruby);margin:8px 0}
+:root[data-theme=dark] .score{color:#ff8a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#ff8a8f}}
+.miss{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.miss li{padding:10px 14px;border-radius:10px;background:var(--soft)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+.days{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.days button{width:100%;min-height:78px;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:var(--bg)}
+.days b{font:700 18px Sora,sans-serif}
+.days span{font-size:13px;color:var(--mute)}
+.days .d{background:var(--soft);border-color:var(--ruby)}
+.days .t{background:var(--ruby);color:#fff;border-color:var(--ruby)}.days .t span{color:#fff}
+.days .l{opacity:.5}
+.empty{padding:32px 20px;border-radius:16px;background:var(--soft);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:14px;margin:14px 0 0}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}.dlg>div{background:var(--bg);border-radius:16px;padding:22px;max-width:420px}
+.dlg p{margin:0 0 16px}
+.note{color:var(--mute);font-size:14px;margin-top:28px}
+.link{background:none;border:0;padding:0 4px;text-decoration:underline;color:var(--mute);font-weight:500}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Rails English 500</h1>
+    <p class="sub">500 từ vựng phỏng vấn Ruby on Rails. Mỗi ngày mở 10 từ mới, nghe phát âm, rồi làm trắc nghiệm để ôn bài cũ.</p>
+    <div class="stats" id="stats"></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <nav id="nav">
+      <a href="#hoc">Bài hôm nay</a>
+      <a href="#kiem-tra">Kiểm tra bài cũ</a>
+      <a href="#lo-trinh">Lộ trình 50 ngày</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="v-hoc"></section>
+  <section id="v-kiem-tra" hidden></section>
+  <section id="v-lo-trinh" hidden></section>
+  <p class="note" id="sync">Tiến độ được lưu trên trình duyệt này.</p>
+</main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgText">
+  <div><p id="dlgText"></p><div class="tools"><button id="dlgNo">Huỷ</button><button class="pri" id="dlgYes">Đồng ý</button></div></div>
+</div>
+<script>
+{
+const RAW=`##Giới thiệu bản thân & kinh nghiệm
+background|ˈbæk.ɡraʊnd|nền tảng, xuất thân
+work experience|wɜːrk ɪkˈspɪr.i.əns|kinh nghiệm làm việc
+hands-on|ˌhændzˈɑːn|thực chiến, trực tiếp làm
+proficient|prəˈfɪʃ.ənt|thành thạo
+specialize in|ˈspeʃ.ə.laɪz ɪn|chuyên về
+years of experience|jɪrz əv ɪkˈspɪr.i.əns|số năm kinh nghiệm
+back-end developer|ˈbæk.end dɪˈvel.ə.pɚ|lập trình viên backend
+full-stack|ˈfʊl.stæk|làm cả frontend lẫn backend
+career path|kəˈrɪr pæθ|lộ trình sự nghiệp
+passionate|ˈpæʃ.ən.ət|đam mê
+self-taught|ˌselfˈtɑːt|tự học
+degree|dɪˈɡriː|bằng cấp
+major|ˈmeɪ.dʒɚ|chuyên ngành
+graduate|ˈɡrædʒ.u.eɪt|tốt nghiệp
+internship|ˈɪn.tɝːn.ʃɪp|thực tập
+freelance|ˈfriː.læns|làm tự do
+outsourcing|ˈaʊt.sɔːr.sɪŋ|gia công phần mềm
+product company|ˈprɑː.dʌkt ˈkʌm.pə.ni|công ty sản phẩm
+startup|ˈstɑːrt.ʌp|công ty khởi nghiệp
+enterprise|ˈen.t̬ɚ.praɪz|doanh nghiệp lớn
+domain|doʊˈmeɪn|lĩnh vực nghiệp vụ
+e-commerce|ˈiːˌkɑː.mɝːs|thương mại điện tử
+fintech|ˈfɪn.tek|công nghệ tài chính
+SaaS|sæs|phần mềm dạng dịch vụ
+portfolio|pɔːrtˈfoʊ.li.oʊ|hồ sơ dự án
+##Ruby core
+object-oriented|ˈɑːb.dʒekt ˈɔːr.i.en.t̬ɪd|hướng đối tượng
+dynamic typing|daɪˈnæm.ɪk ˈtaɪ.pɪŋ|kiểu động
+duck typing|dʌk ˈtaɪ.pɪŋ|định kiểu theo hành vi
+block|blɑːk|khối lệnh truyền vào method
+proc|prɑːk|khối lệnh lưu thành đối tượng
+lambda|ˈlæm.də|hàm ẩn danh
+closure|ˈkloʊ.ʒɚ|bao đóng
+yield|jiːld|chuyển quyền thực thi cho block
+module|ˈmɑː.dʒuːl|mô-đun
+mixin|ˈmɪks.ɪn|trộn module vào class
+include|ɪnˈkluːd|nhúng module làm instance method
+extend|ɪkˈstend|nhúng module làm class method
+prepend|priːˈpend|chèn module lên trước class
+singleton class|ˈsɪŋ.ɡəl.tən klæs|lớp riêng của một đối tượng
+metaprogramming|ˌmet̬.əˈproʊ.ɡræm.ɪŋ|lập trình meta (code sinh code)
+method_missing|ˈmeθ.əd ˈmɪs.ɪŋ|bắt lời gọi method không tồn tại
+define_method|dɪˈfaɪn ˈmeθ.əd|tạo method động
+monkey patching|ˈmʌŋ.ki ˈpætʃ.ɪŋ|sửa class có sẵn lúc chạy
+refinement|rɪˈfaɪn.mənt|patch có phạm vi giới hạn
+symbol|ˈsɪm.bəl|ký hiệu bất biến
+Enumerable|ɪˈnuː.mɚ.ə.bəl|module duyệt tập hợp
+iterator|ˈɪt̬.ə.reɪ.t̬ɚ|bộ lặp
+garbage collection|ˈɡɑːr.bɪdʒ kəˈlek.ʃən|thu gom rác bộ nhớ
+gem|dʒem|thư viện Ruby
+Bundler|ˈbʌnd.lɚ|công cụ quản lý gem
+##Rails core
+convention over configuration|kənˈven.ʃən ˈoʊ.vɚ kənˌfɪɡ.jəˈreɪ.ʃən|quy ước hơn cấu hình
+DRY|draɪ|không lặp lại code (Don't Repeat Yourself)
+MVC|ˌem.viːˈsiː|kiến trúc Model-View-Controller
+model|ˈmɑː.dəl|tầng dữ liệu và nghiệp vụ
+view|vjuː|tầng giao diện
+controller|kənˈtroʊ.lɚ|tầng điều khiển request
+routing|ˈruː.t̬ɪŋ|định tuyến
+RESTful|ˈrest.fəl|theo chuẩn REST
+resource|ˈriː.sɔːrs|tài nguyên
+nested routes|ˈnes.tɪd ruːts|route lồng nhau
+helper|ˈhel.pɚ|hàm hỗ trợ cho view
+partial|ˈpɑːr.ʃəl|view con dùng lại
+layout|ˈleɪ.aʊt|khung giao diện chung
+asset pipeline|ˈæs.et ˈpaɪp.laɪn|xử lý tài nguyên tĩnh
+Hotwire|ˈhɑːt.waɪɚ|bộ công cụ HTML-over-the-wire
+Turbo|ˈtɝː.boʊ|tăng tốc điều hướng trang
+Stimulus|ˈstɪm.jə.ləs|framework JS nhẹ của Rails
+Action Cable|ˈæk.ʃən ˈkeɪ.bəl|WebSocket của Rails
+Active Job|ˈæk.tɪv dʒɑːb|khung xử lý job nền
+Action Mailer|ˈæk.ʃən ˈmeɪ.lɚ|gửi email
+Active Storage|ˈæk.tɪv ˈstɔːr.ɪdʒ|lưu trữ file
+concern|kənˈsɝːn|module dùng chung
+initializer|ɪˈnɪʃ.əl.aɪ.zɚ|file khởi tạo
+environment|ɪnˈvaɪ.rən.mənt|môi trường chạy
+credentials|krəˈden.ʃəlz|thông tin bí mật được mã hóa
+##Active Record & Database
+ORM|ˌoʊ.ɑːrˈem|ánh xạ đối tượng sang bảng
+migration|maɪˈɡreɪ.ʃən|thay đổi cấu trúc DB
+schema|ˈskiː.mə|cấu trúc DB
+association|əˌsoʊ.siˈeɪ.ʃən|quan hệ giữa các model
+has_many|hæz ˈmen.i|quan hệ một-nhiều
+belongs_to|bɪˈlɑːŋz tuː|quan hệ thuộc về
+polymorphic association|ˌpɑː.liˈmɔːr.fɪk əˌsoʊ.siˈeɪ.ʃən|quan hệ đa hình
+validation|ˌvæl.əˈdeɪ.ʃən|kiểm tra dữ liệu
+callback|ˈkɑːl.bæk|hook vòng đời
+scope|skoʊp|truy vấn được đặt tên
+query interface|ˈkwɪr.i ˈɪn.t̬ɚ.feɪs|giao diện truy vấn
+eager loading|ˈiː.ɡɚ ˈloʊ.dɪŋ|tải trước dữ liệu liên quan
+includes|ɪnˈkluːdz|method tải kèm quan hệ
+preload|ˌpriːˈloʊd|tải trước bằng truy vấn riêng
+N+1 query|en plʌs wʌn ˈkwɪr.i|lỗi truy vấn lặp
+index|ˈɪn.deks|chỉ mục
+composite index|kəmˈpɑː.zɪt ˈɪn.deks|chỉ mục nhiều cột
+foreign key|ˈfɔːr.ən kiː|khóa ngoại
+transaction|trænˈzæk.ʃən|giao dịch
+rollback|ˈroʊl.bæk|hoàn tác
+constraint|kənˈstreɪnt|ràng buộc
+normalization|ˌnɔːr.mə.ləˈzeɪ.ʃən|chuẩn hóa
+denormalization|diːˌnɔːr.mə.ləˈzeɪ.ʃən|phi chuẩn hóa
+PostgreSQL|ˈpoʊst.ɡres.kjuːˈel|hệ quản trị CSDL PostgreSQL
+MySQL|ˌmaɪ.es.kjuːˈel|hệ quản trị CSDL MySQL
+##Hiệu năng & mở rộng
+performance|pɚˈfɔːr.məns|hiệu năng
+bottleneck|ˈbɑː.t̬əl.nek|điểm nghẽn
+latency|ˈleɪ.tən.si|độ trễ
+throughput|ˈθruː.pʊt|thông lượng
+response time|rɪˈspɑːns taɪm|thời gian phản hồi
+caching|ˈkæʃ.ɪŋ|bộ nhớ đệm
+fragment caching|ˈfræɡ.mənt ˈkæʃ.ɪŋ|cache từng phần view
+Russian doll caching|ˈrʌʃ.ən dɑːl ˈkæʃ.ɪŋ|cache lồng nhau
+Redis|ˈred.ɪs|kho dữ liệu trong bộ nhớ
+Memcached|ˈmem.kæʃt|hệ thống cache bộ nhớ
+background job|ˈbæk.ɡraʊnd dʒɑːb|tác vụ nền
+Sidekiq|ˈsaɪd.kɪk|thư viện xử lý job nền
+queue|kjuː|hàng đợi
+concurrency|kənˈkɝː.ən.si|xử lý đồng thời
+thread-safe|ˈθred.seɪf|an toàn đa luồng
+Puma|ˈpjuː.mə|web server cho Rails
+load balancer|loʊd ˈbæl.ən.sɚ|cân bằng tải
+horizontal scaling|ˌhɔːr.ɪˈzɑːn.t̬əl ˈskeɪ.lɪŋ|mở rộng ngang
+vertical scaling|ˈvɝː.t̬ɪ.kəl ˈskeɪ.lɪŋ|mở rộng dọc
+sharding|ˈʃɑːr.dɪŋ|phân mảnh DB
+replication|ˌrep.ləˈkeɪ.ʃən|nhân bản DB
+read replica|riːd ˈrep.lɪ.kə|bản sao chỉ đọc
+pagination|ˌpædʒ.əˈneɪ.ʃən|phân trang
+profiling|ˈproʊ.faɪ.lɪŋ|phân tích hiệu năng
+benchmark|ˈbentʃ.mɑːrk|đo hiệu năng
+##Testing & chất lượng code
+RSpec|ˈɑːr.spek|framework test RSpec
+Minitest|ˈmɪn.i.test|framework test mặc định của Rails
+unit test|ˈjuː.nɪt test|kiểm thử đơn vị
+integration test|ˌɪn.t̬əˈɡreɪ.ʃən test|kiểm thử tích hợp
+system test|ˈsɪs.təm test|kiểm thử hệ thống
+end-to-end|ˌend.təˈend|kiểm thử toàn luồng
+test coverage|test ˈkʌv.ɚ.ɪdʒ|độ phủ test
+TDD|ˌtiː.diːˈdiː|viết test trước code
+BDD|ˌbiː.diːˈdiː|phát triển theo hành vi
+FactoryBot|ˈfæk.tɚ.i bɑːt|thư viện tạo dữ liệu test
+fixture|ˈfɪks.tʃɚ|dữ liệu mẫu cố định
+mock|mɑːk|đối tượng giả
+stub|stʌb|giả lập kết quả trả về
+test double|test ˈdʌb.əl|đối tượng thay thế khi test
+regression|rɪˈɡreʃ.ən|lỗi tái phát
+edge case|edʒ keɪs|trường hợp biên
+assertion|əˈsɝː.ʃən|khẳng định trong test
+Capybara|ˌkæp.ɪˈbɑːr.ə|thư viện mô phỏng trình duyệt
+flaky test|ˈfleɪ.ki test|test lúc pass lúc fail
+linting|ˈlɪn.tɪŋ|kiểm tra style code
+RuboCop|ˈruː.boʊ.kɑːp|công cụ lint cho Ruby
+code review|koʊd rɪˈvjuː|review code
+static analysis|ˈstæt̬.ɪk əˈnæl.ə.sɪs|phân tích tĩnh
+refactor|riːˈfæk.tɚ|tái cấu trúc code
+technical debt|ˈtek.nɪ.kəl det|nợ kỹ thuật
+##Kiến trúc & thiết kế
+architecture|ˈɑːr.kə.tek.tʃɚ|kiến trúc
+monolith|ˈmɑː.nə.lɪθ|ứng dụng nguyên khối
+modular monolith|ˈmɑː.dʒə.lɚ ˈmɑː.nə.lɪθ|nguyên khối chia module
+microservices|ˈmaɪ.kroʊˌsɝː.vɪ.sɪz|vi dịch vụ
+service object|ˈsɝː.vɪs ˈɑːb.dʒekt|đối tượng chứa nghiệp vụ
+form object|fɔːrm ˈɑːb.dʒekt|đối tượng xử lý form
+query object|ˈkwɪr.i ˈɑːb.dʒekt|đối tượng đóng gói truy vấn
+presenter|prɪˈzen.t̬ɚ|lớp trình bày dữ liệu
+decorator|ˈdek.ə.reɪ.t̬ɚ|lớp bổ sung hành vi
+design pattern|dɪˈzaɪn ˈpæt̬.ɚn|mẫu thiết kế
+SOLID|ˈsɑː.lɪd|5 nguyên tắc thiết kế hướng đối tượng
+single responsibility|ˈsɪŋ.ɡəl rɪˌspɑːn.səˈbɪl.ə.t̬i|đơn trách nhiệm
+separation of concerns|ˌsep.əˈreɪ.ʃən əv kənˈsɝːnz|tách biệt trách nhiệm
+dependency injection|dɪˈpen.dən.si ɪnˈdʒek.ʃən|tiêm phụ thuộc
+coupling|ˈkʌp.lɪŋ|độ phụ thuộc giữa các phần
+cohesion|koʊˈhiː.ʒən|độ gắn kết
+abstraction|æbˈstræk.ʃən|trừu tượng hóa
+encapsulation|ɪnˌkæp.səˈleɪ.ʃən|đóng gói
+inheritance|ɪnˈher.ɪ.t̬əns|kế thừa
+composition|ˌkɑːm.pəˈzɪʃ.ən|kết hợp đối tượng
+domain-driven design|doʊˈmeɪn ˈdrɪv.ən dɪˈzaɪn|thiết kế hướng nghiệp vụ
+event-driven|ɪˈvent ˈdrɪv.ən|hướng sự kiện
+maintainable|meɪnˈteɪ.nə.bəl|dễ bảo trì
+scalable|ˈskeɪ.lə.bəl|dễ mở rộng
+extensible|ɪkˈsten.sə.bəl|dễ thêm tính năng
+##API & tích hợp
+API|ˌeɪ.piːˈaɪ|giao diện lập trình ứng dụng
+REST|rest|kiến trúc API REST
+GraphQL|ˈɡræf.kjuːˌel|ngôn ngữ truy vấn API
+endpoint|ˈend.pɔɪnt|điểm truy cập API
+JSON|ˈdʒeɪ.sən|định dạng dữ liệu JSON
+serializer|ˈsɪr.i.ə.laɪ.zɚ|bộ chuyển đổi dữ liệu trả về
+versioning|ˈvɝː.ʒən.ɪŋ|quản lý phiên bản API
+authentication|ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực
+authorization|ˌɑː.θɚ.əˈzeɪ.ʃən|phân quyền
+JWT|ˌdʒeɪ.dʌb.əl.juːˈtiː|token JSON Web Token
+OAuth|ˈoʊ.ɑːθ|chuẩn ủy quyền OAuth
+token|ˈtoʊ.kən|mã thông báo
+webhook|ˈweb.hʊk|gọi ngược khi có sự kiện
+third-party|ˌθɝːdˈpɑːr.t̬i|bên thứ ba
+payment gateway|ˈpeɪ.mənt ˈɡeɪt.weɪ|cổng thanh toán
+rate limiting|reɪt ˈlɪm.ɪ.t̬ɪŋ|giới hạn số request
+throttling|ˈθrɑː.t̬əl.ɪŋ|điều tiết lưu lượng
+idempotent|ˌaɪ.dəmˈpoʊ.tənt|gọi nhiều lần vẫn cho cùng kết quả
+status code|ˈsteɪ.t̬əs koʊd|mã trạng thái HTTP
+payload|ˈpeɪ.loʊd|dữ liệu gửi đi
+request|rɪˈkwest|yêu cầu
+response|rɪˈspɑːns|phản hồi
+API documentation|ˌeɪ.piːˈaɪ ˌdɑː.kjə.menˈteɪ.ʃən|tài liệu API
+Swagger|ˈswæɡ.ɚ|bộ công cụ mô tả API (OpenAPI)
+API-only mode|ˌeɪ.piːˈaɪ ˈoʊn.li moʊd|chế độ Rails chỉ làm API
+##Bảo mật
+security|sɪˈkjʊr.ə.t̬i|bảo mật
+vulnerability|ˌvʌl.nɚ.əˈbɪl.ə.t̬i|lỗ hổng
+SQL injection|ˌes.kjuːˈel ɪnˈdʒek.ʃən|tấn công chèn câu lệnh SQL
+XSS|ˌeks.esˈes|tấn công chèn script (cross-site scripting)
+CSRF|ˌsiː.es.ɑːrˈef|giả mạo request (cross-site request forgery)
+mass assignment|mæs əˈsaɪn.mənt|gán thuộc tính hàng loạt
+strong parameters|strɑːŋ pəˈræm.ə.t̬ɚz|lọc tham số được phép
+encryption|ɪnˈkrɪp.ʃən|mã hóa
+hashing|ˈhæʃ.ɪŋ|băm
+bcrypt|ˈbiː.krɪpt|thuật toán băm mật khẩu
+Devise|dɪˈvaɪz|gem xác thực người dùng
+Pundit|ˈpʌn.dɪt|gem phân quyền theo policy
+CanCanCan|ˌkæn.kænˈkæn|gem phân quyền theo ability
+sanitize|ˈsæn.ə.taɪz|làm sạch dữ liệu đầu vào
+sensitive data|ˈsen.sə.t̬ɪv ˈdeɪ.t̬ə|dữ liệu nhạy cảm
+compliance|kəmˈplaɪ.əns|tuân thủ quy định
+GDPR|ˌdʒiː.diː.piːˈɑːr|quy định bảo vệ dữ liệu của EU
+audit log|ˈɑː.dɪt lɑːɡ|nhật ký kiểm toán
+penetration testing|ˌpen.əˈtreɪ.ʃən ˈtes.tɪŋ|kiểm thử xâm nhập
+Brakeman|ˈbreɪk.mən|công cụ quét bảo mật Rails
+patch|pætʃ|bản vá
+HTTPS|ˌeɪtʃ.tiː.tiː.piːˈes|giao thức web bảo mật
+access control|ˈæk.ses kənˈtroʊl|kiểm soát truy cập
+two-factor authentication|ˈtuː.fæk.tɚ ɑːˌθen.t̬əˈkeɪ.ʃən|xác thực hai lớp
+OWASP|ˈoʊ.wɑːsp|tổ chức về bảo mật ứng dụng web
+##DevOps & triển khai
+deployment|dɪˈplɔɪ.mənt|triển khai
+Docker|ˈdɑː.kɚ|nền tảng container Docker
+container|kənˈteɪ.nɚ|môi trường đóng gói ứng dụng
+Kubernetes|ˌkuː.bɚˈnet̬.iːz|hệ thống điều phối container
+CI/CD pipeline|ˌsiːˈaɪ ˌsiːˈdiː ˈpaɪp.laɪn|quy trình tích hợp và triển khai liên tục
+GitHub Actions|ˈɡɪt.hʌb ˈæk.ʃənz|CI/CD của GitHub
+AWS|ˌeɪ.dʌb.əl.juːˈes|nền tảng đám mây Amazon
+Heroku|həˈroʊ.kuː|nền tảng hosting Heroku
+Capistrano|ˌkæp.ɪˈstrɑː.noʊ|công cụ deploy cho Ruby
+Kamal|kəˈmɑːl|công cụ deploy container của Rails
+staging|ˈsteɪ.dʒɪŋ|môi trường thử nghiệm
+production|prəˈdʌk.ʃən|môi trường thật
+environment variable|ɪnˈvaɪ.rən.mənt ˈver.i.ə.bəl|biến môi trường
+zero-downtime|ˈzɪr.oʊ ˈdaʊn.taɪm|triển khai không gián đoạn
+release|rɪˈliːs|phát hành
+monitoring|ˈmɑː.nə.t̬ɚ.ɪŋ|giám sát
+logging|ˈlɑː.ɡɪŋ|ghi log
+alerting|əˈlɝː.t̬ɪŋ|cảnh báo
+Sentry|ˈsen.tri|công cụ theo dõi lỗi
+New Relic|nuː ˈrel.ɪk|công cụ giám sát hiệu năng
+Datadog|ˈdeɪ.t̬ə.dɑːɡ|nền tảng giám sát hệ thống
+uptime|ˈʌp.taɪm|thời gian hoạt động
+incident|ˈɪn.sɪ.dənt|sự cố
+infrastructure|ˈɪn.frəˌstrʌk.tʃɚ|hạ tầng
+auto-scaling|ˈɑː.t̬oʊ ˈskeɪ.lɪŋ|tự động mở rộng
+##Frontend & liên quan
+JavaScript|ˈdʒɑː.vəˌskrɪpt|ngôn ngữ JavaScript
+TypeScript|ˈtaɪp.skrɪpt|JavaScript có kiểu tĩnh
+React|riˈækt|thư viện giao diện React
+Vue|vjuː|framework giao diện Vue
+ERB|ˌiː.ɑːrˈbiː|template Ruby nhúng trong HTML
+HAML|ˈhæm.əl|ngôn ngữ template HAML
+Slim|slɪm|ngôn ngữ template Slim
+HTML|ˌeɪtʃ.tiː.emˈel|ngôn ngữ đánh dấu trang web
+CSS|ˌsiː.esˈes|ngôn ngữ định kiểu
+Tailwind|ˈteɪl.wɪnd|framework CSS tiện ích
+responsive|rɪˈspɑːn.sɪv|tương thích nhiều màn hình
+SPA|ˌes.piːˈeɪ|ứng dụng một trang
+importmap|ˈɪm.pɔːrt.mæp|nạp JS không cần bundler
+esbuild|ˈiː.es.bɪld|công cụ đóng gói JS tốc độ cao
+Webpacker|ˈwebˌpæk.ɚ|gem tích hợp webpack (cũ)
+ViewComponent|vjuː kəmˈpoʊ.nənt|thành phần view dạng class
+AJAX|ˈeɪ.dʒæks|gọi server không tải lại trang
+WebSocket|ˈwebˌsɑː.kɪt|kết nối hai chiều liên tục
+real-time|ˈriːl.taɪm|thời gian thực
+UI|ˌjuːˈaɪ|giao diện người dùng
+UX|ˌjuːˈeks|trải nghiệm người dùng
+accessibility|əkˌses.əˈbɪl.ə.t̬i|khả năng truy cập cho mọi người
+SEO|ˌes.iːˈoʊ|tối ưu công cụ tìm kiếm
+browser compatibility|ˈbraʊ.zɚ kəmˌpæt̬.əˈbɪl.ə.t̬i|tương thích trình duyệt
+server-side rendering|ˈsɝː.vɚ saɪd ˈren.dɚ.ɪŋ|render phía server
+##Quy trình & công cụ
+Git|ɡɪt|hệ thống quản lý mã nguồn Git
+branch|bræntʃ|nhánh
+merge|mɝːdʒ|gộp nhánh
+rebase|ˌriːˈbeɪs|đặt lại gốc nhánh
+pull request|pʊl rɪˈkwest|yêu cầu gộp code
+conflict|ˈkɑːn.flɪkt|xung đột code
+commit|kəˈmɪt|lưu thay đổi
+version control|ˈvɝː.ʒən kənˈtroʊl|quản lý phiên bản
+Agile|ˈædʒ.əl|phương pháp phát triển linh hoạt
+Scrum|skrʌm|khung làm việc Scrum
+sprint|sprɪnt|chu kỳ phát triển ngắn
+daily stand-up|ˈdeɪ.li ˈstænd.ʌp|họp ngắn hằng ngày
+retrospective|ˌret.roʊˈspek.tɪv|họp rút kinh nghiệm
+backlog|ˈbæk.lɑːɡ|danh sách việc tồn đọng
+user story|ˈjuː.zɚ ˈstɔːr.i|yêu cầu từ góc nhìn người dùng
+estimation|ˌes.təˈmeɪ.ʃən|ước lượng
+story point|ˈstɔːr.i pɔɪnt|điểm độ phức tạp
+Kanban|ˈkɑːn.bɑːn|bảng quản lý công việc Kanban
+Jira|ˈdʒɪr.ə|công cụ quản lý dự án Jira
+ticket|ˈtɪk.ɪt|đầu việc
+requirement|rɪˈkwaɪɚ.mənt|yêu cầu
+specification|ˌspes.ə.fəˈkeɪ.ʃən|đặc tả
+deadline|ˈded.laɪn|hạn chót
+milestone|ˈmaɪl.stoʊn|cột mốc
+deliverable|dɪˈlɪv.ɚ.ə.bəl|sản phẩm bàn giao
+##Động từ kể thành tích (1)
+develop|dɪˈvel.əp|phát triển
+build|bɪld|xây dựng
+design|dɪˈzaɪn|thiết kế
+implement|ˈɪm.plə.ment|triển khai, hiện thực
+architect|ˈɑːr.kə.tekt|thiết kế kiến trúc
+lead|liːd|dẫn dắt
+launch|lɑːntʃ|ra mắt
+deliver|dɪˈlɪv.ɚ|bàn giao
+optimize|ˈɑːp.tə.maɪz|tối ưu
+improve|ɪmˈpruːv|cải thiện
+reduce|rɪˈduːs|giảm
+increase|ɪnˈkriːs|tăng
+migrate|ˈmaɪ.ɡreɪt|chuyển đổi hệ thống
+upgrade|ʌpˈɡreɪd|nâng cấp
+automate|ˈɑː.t̬ə.meɪt|tự động hóa
+streamline|ˈstriːm.laɪn|tinh gọn
+integrate|ˈɪn.t̬ə.ɡreɪt|tích hợp
+maintain|meɪnˈteɪn|bảo trì
+troubleshoot|ˈtrʌb.əl.ʃuːt|xử lý sự cố
+debug|diːˈbʌɡ|gỡ lỗi
+resolve|rɪˈzɑːlv|giải quyết
+mentor|ˈmen.tɔːr|kèm cặp
+collaborate|kəˈlæb.ə.reɪt|hợp tác
+contribute|kənˈtrɪb.juːt|đóng góp
+initiate|ɪˈnɪʃ.i.eɪt|khởi xướng
+##Động từ kể thành tích (2)
+spearhead|ˈspɪr.hed|đi đầu
+drive|draɪv|thúc đẩy
+own|oʊn|chịu trách nhiệm chính
+revamp|ˌriːˈvæmp|làm mới
+restructure|ˌriːˈstrʌk.tʃɚ|tái cấu trúc
+accelerate|əkˈsel.ə.reɪt|tăng tốc
+enhance|ɪnˈhæns|nâng cao
+ship|ʃɪp|đưa lên production
+coordinate|koʊˈɔːr.dən.eɪt|điều phối
+facilitate|fəˈsɪl.ə.teɪt|hỗ trợ, tạo điều kiện
+oversee|ˌoʊ.vɚˈsiː|giám sát
+analyze|ˈæn.əl.aɪz|phân tích
+evaluate|ɪˈvæl.ju.eɪt|đánh giá
+identify|aɪˈden.t̬ə.faɪ|xác định
+propose|prəˈpoʊz|đề xuất
+negotiate|nəˈɡoʊ.ʃi.eɪt|đàm phán
+prioritize|praɪˈɔːr.ə.taɪz|ưu tiên
+document|ˈdɑː.kjə.ment|viết tài liệu
+standardize|ˈstæn.dɚ.daɪz|chuẩn hóa
+simplify|ˈsɪm.plə.faɪ|đơn giản hóa
+transform|trænsˈfɔːrm|chuyển đổi
+achieve|əˈtʃiːv|đạt được
+exceed|ɪkˈsiːd|vượt
+consolidate|kənˈsɑː.lə.deɪt|hợp nhất
+adopt|əˈdɑːpt|áp dụng
+##Tính từ mô tả bản thân
+reliable|rɪˈlaɪ.ə.bəl|đáng tin cậy
+detail-oriented|ˈdiː.teɪl ˈɔːr.i.en.t̬ɪd|chú ý chi tiết
+proactive|ˌproʊˈæk.tɪv|chủ động
+adaptable|əˈdæp.tə.bəl|thích nghi tốt
+fast learner|fæst ˈlɝː.nɚ|người học nhanh
+self-motivated|ˌselfˈmoʊ.t̬ə.veɪ.t̬ɪd|tự tạo động lực
+result-driven|rɪˈzʌlt ˈdrɪv.ən|hướng kết quả
+analytical|ˌæn.əˈlɪt̬.ɪ.kəl|có tư duy phân tích
+team player|tiːm ˈpleɪ.ɚ|người làm việc nhóm tốt
+dedicated|ˈded.ə.keɪ.t̬ɪd|tận tâm
+resourceful|rɪˈsɔːrs.fəl|tháo vát
+organized|ˈɔːr.ɡən.aɪzd|ngăn nắp
+curious|ˈkjʊr.i.əs|ham học hỏi
+open-minded|ˌoʊ.pənˈmaɪn.dɪd|cởi mở
+accountable|əˈkaʊn.t̬ə.bəl|có trách nhiệm giải trình
+responsible|rɪˈspɑːn.sə.bəl|có trách nhiệm
+persistent|pɚˈsɪs.tənt|kiên trì
+creative|kriˈeɪ.t̬ɪv|sáng tạo
+articulate|ɑːrˈtɪk.jə.lət|diễn đạt rõ ràng
+independent|ˌɪn.dɪˈpen.dənt|độc lập
+versatile|ˈvɝː.sə.t̬əl|đa năng
+pragmatic|præɡˈmæt̬.ɪk|thực tế
+humble|ˈhʌm.bəl|khiêm tốn
+ambitious|æmˈbɪʃ.əs|có hoài bão
+solution-oriented|səˈluː.ʃən ˈɔːr.i.en.t̬ɪd|hướng giải pháp
+##Kỹ năng mềm
+communication|kəˌmjuː.nəˈkeɪ.ʃən|giao tiếp
+teamwork|ˈtiːm.wɝːk|làm việc nhóm
+leadership|ˈliː.dɚ.ʃɪp|lãnh đạo
+problem-solving|ˈprɑː.bləm ˌsɑːl.vɪŋ|giải quyết vấn đề
+critical thinking|ˈkrɪt̬.ɪ.kəl ˈθɪŋ.kɪŋ|tư duy phản biện
+time management|taɪm ˈmæn.ɪdʒ.mənt|quản lý thời gian
+ownership|ˈoʊ.nɚ.ʃɪp|tinh thần làm chủ
+mentorship|ˈmen.tɔːr.ʃɪp|sự kèm cặp
+empathy|ˈem.pə.θi|sự đồng cảm
+conflict resolution|ˈkɑːn.flɪkt ˌrez.əˈluː.ʃən|giải quyết mâu thuẫn
+decision-making|dɪˈsɪʒ.ən ˌmeɪ.kɪŋ|ra quyết định
+stakeholder|ˈsteɪkˌhoʊl.dɚ|các bên liên quan
+cross-functional|ˌkrɑːsˈfʌŋk.ʃən.əl|liên phòng ban
+feedback|ˈfiːd.bæk|phản hồi
+constructive|kənˈstrʌk.tɪv|mang tính xây dựng
+growth mindset|ɡroʊθ ˈmaɪnd.set|tư duy phát triển
+work ethic|wɝːk ˈeθ.ɪk|đạo đức nghề nghiệp
+initiative|ɪˈnɪʃ.ə.t̬ɪv|sự chủ động
+transparency|trænˈsper.ən.si|sự minh bạch
+trust|trʌst|sự tin tưởng
+active listening|ˈæk.tɪv ˈlɪs.ən.ɪŋ|lắng nghe chủ động
+multitasking|ˌmʌl.t̬iˈtæs.kɪŋ|làm nhiều việc cùng lúc
+presentation skills|ˌprez.ənˈteɪ.ʃən skɪlz|kỹ năng thuyết trình
+emotional intelligence|ɪˈmoʊ.ʃən.əl ɪnˈtel.ə.dʒəns|trí tuệ cảm xúc
+continuous learning|kənˈtɪn.ju.əs ˈlɝː.nɪŋ|học hỏi liên tục
+##Kết quả & số liệu
+impact|ˈɪm.pækt|tác động
+outcome|ˈaʊt.kʌm|kết quả
+achievement|əˈtʃiːv.mənt|thành tựu
+metric|ˈmet.rɪk|chỉ số
+KPI|ˌkeɪ.piːˈaɪ|chỉ số hiệu suất chính
+measurable|ˈmeʒ.ɚ.ə.bəl|đo lường được
+significantly|sɪɡˈnɪf.ə.kənt.li|một cách đáng kể
+by X percent|baɪ eks pɚˈsent|(tăng hoặc giảm) X phần trăm
+revenue|ˈrev.ə.nuː|doanh thu
+conversion rate|kənˈvɝː.ʒən reɪt|tỷ lệ chuyển đổi
+user retention|ˈjuː.zɚ rɪˈten.ʃən|giữ chân người dùng
+downtime|ˈdaʊn.taɪm|thời gian ngừng hoạt động
+cost saving|kɑːst ˈseɪ.vɪŋ|tiết kiệm chi phí
+efficiency|ɪˈfɪʃ.ən.si|hiệu suất
+productivity|ˌproʊ.dʌkˈtɪv.ə.t̬i|năng suất
+availability|əˌveɪ.ləˈbɪl.ə.t̬i|độ sẵn sàng của hệ thống
+reduction|rɪˈdʌk.ʃən|sự cắt giảm
+growth|ɡroʊθ|tăng trưởng
+turnaround time|ˈtɝːn.ə.raʊnd taɪm|thời gian xử lý xong việc
+quality|ˈkwɑː.lə.t̬i|chất lượng
+stability|stəˈbɪl.ə.t̬i|độ ổn định
+customer satisfaction|ˈkʌs.tə.mɚ ˌsæt̬.ɪsˈfæk.ʃən|sự hài lòng của khách hàng
+error rate|ˈer.ɚ reɪt|tỷ lệ lỗi
+load time|loʊd taɪm|thời gian tải trang
+ROI|ˌɑːr.oʊˈaɪ|lợi tức đầu tư
+##Kể chuyện theo STAR
+situation|ˌsɪtʃ.uˈeɪ.ʃən|tình huống
+task|tæsk|nhiệm vụ
+action|ˈæk.ʃən|hành động
+result|rɪˈzʌlt|kết quả
+challenge|ˈtʃæl.ɪndʒ|thử thách
+obstacle|ˈɑːb.stə.kəl|trở ngại
+root cause|ruːt kɑːz|nguyên nhân gốc
+trade-off|ˈtreɪd.ɑːf|sự đánh đổi
+solution|səˈluː.ʃən|giải pháp
+approach|əˈproʊtʃ|cách tiếp cận
+lesson learned|ˈles.ən lɝːnd|bài học rút ra
+in retrospect|ɪn ˈret.rə.spekt|khi nhìn lại
+as a result|æz ə rɪˈzʌlt|kết quả là
+consequently|ˈkɑːn.sə.kwent.li|do đó
+initially|ɪˈnɪʃ.əl.i|ban đầu
+eventually|ɪˈven.tʃu.ə.li|cuối cùng
+to tackle this|tə ˈtæk.əl ðɪs|để giải quyết việc này
+I was responsible for|aɪ wəz rɪˈspɑːn.sə.bəl fɔːr|tôi phụ trách
+I took the initiative to|aɪ tʊk ði ɪˈnɪʃ.ə.t̬ɪv tuː|tôi đã chủ động
+we managed to|wi ˈmæn.ɪdʒd tuː|chúng tôi đã làm được
+it turned out that|ɪt tɝːnd aʊt ðæt|hóa ra là
+the key takeaway|ðə kiː ˈteɪk.ə.weɪ|điều rút ra quan trọng nhất
+under pressure|ˈʌn.dɚ ˈpreʃ.ɚ|dưới áp lực
+tight deadline|taɪt ˈded.laɪn|deadline gấp
+post-mortem|ˌpoʊstˈmɔːr.t̬əm|phân tích sau sự cố
+##Cụm từ thuyết phục
+align with|əˈlaɪn wɪð|phù hợp với
+a good fit|ə ɡʊd fɪt|người phù hợp
+bring value|brɪŋ ˈvæl.juː|mang lại giá trị
+hit the ground running|hɪt ðə ɡraʊnd ˈrʌn.ɪŋ|bắt tay vào việc ngay
+long-term commitment|ˈlɑːŋ.tɝːm kəˈmɪt.mənt|gắn bó lâu dài
+culture fit|ˈkʌl.tʃɚ fɪt|hợp văn hóa công ty
+mission|ˈmɪʃ.ən|sứ mệnh
+vision|ˈvɪʒ.ən|tầm nhìn
+core values|kɔːr ˈvæl.juːz|giá trị cốt lõi
+eager to|ˈiː.ɡɚ tuː|háo hức muốn
+excited about|ɪkˈsaɪ.t̬ɪd əˈbaʊt|hào hứng với
+I'm confident that|aɪm ˈkɑːn.fə.dənt ðæt|tôi tự tin rằng
+strength|streŋθ|điểm mạnh
+area for improvement|ˈer.i.ə fɚ ɪmˈpruːv.mənt|điểm cần cải thiện
+career goal|kəˈrɪr ɡoʊl|mục tiêu nghề nghiệp
+growth opportunity|ɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i|cơ hội phát triển
+challenge myself|ˈtʃæl.ɪndʒ maɪˈself|thử thách bản thân
+make a difference|meɪk ə ˈdɪf.ɚ.əns|tạo ra khác biệt
+track record|ˈtræk ˌrek.ɚd|thành tích đã có
+proven|ˈpruː.vən|đã được chứng minh
+transferable skills|trænsˈfɝː.ə.bəl skɪlz|kỹ năng dùng được ở nhiều nơi
+stand out|stænd aʊt|nổi bật
+ramp up|ræmp ʌp|bắt nhịp nhanh
+motivated by|ˈmoʊ.t̬ə.veɪ.t̬ɪd baɪ|có động lực từ
+keen on|kiːn ɑːn|rất thích
+##Hỏi ngược & đàm phán
+tech stack|tek stæk|bộ công nghệ sử dụng
+team structure|tiːm ˈstrʌk.tʃɚ|cơ cấu team
+onboarding|ˈɑːnˌbɔːr.dɪŋ|hội nhập nhân viên mới
+engineering culture|ˌen.dʒɪˈnɪr.ɪŋ ˈkʌl.tʃɚ|văn hóa kỹ thuật
+career development|kəˈrɪr dɪˈvel.əp.mənt|phát triển sự nghiệp
+promotion|prəˈmoʊ.ʃən|thăng chức
+performance review|pɚˈfɔːr.məns rɪˈvjuː|đánh giá hiệu suất
+salary expectation|ˈsæl.ɚ.i ˌek.spekˈteɪ.ʃən|mức lương mong muốn
+compensation|ˌkɑːm.pənˈseɪ.ʃən|đãi ngộ
+benefits|ˈben.ə.fɪts|phúc lợi
+package|ˈpæk.ɪdʒ|gói đãi ngộ
+bonus|ˈboʊ.nəs|thưởng
+negotiable|nəˈɡoʊ.ʃi.ə.bəl|có thể thương lượng
+notice period|ˈnoʊ.t̬ɪs ˈpɪr.i.əd|thời gian báo nghỉ việc
+probation|proʊˈbeɪ.ʃən|thử việc
+remote|rɪˈmoʊt|làm từ xa
+hybrid|ˈhaɪ.brɪd|kết hợp tại nhà và văn phòng
+on-site|ˌɑːnˈsaɪt|làm tại văn phòng
+working hours|ˈwɝː.kɪŋ aʊrz|giờ làm việc
+overtime|ˈoʊ.vɚ.taɪm|làm thêm giờ
+work-life balance|ˌwɝːkˈlaɪf ˈbæl.əns|cân bằng công việc và cuộc sống
+training budget|ˈtreɪ.nɪŋ ˈbʌdʒ.ɪt|ngân sách đào tạo
+next steps|nekst steps|các bước tiếp theo
+timeline|ˈtaɪm.laɪn|lộ trình tuyển dụng
+offer letter|ˈɑː.fɚ ˈlet̬.ɚ|thư mời nhận việc`;
+
+const G=[],W=[];
+RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##')){G.push(l.slice(2));return}const [w,ipa,vi]=l.split('|');W.push({id:W.length,w,ipa,vi,g:G.length-1})});
+const DAYS=Math.ceil(W.length/10);
+const lesson=d=>W.slice((d-1)*10,d*10);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>ymd(new Date());
+const diff=(a,b)=>Math.round((P(b)-P(a))/864e5);
+
+/* ---------- speech ---------- */
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^en[-_]US/i.test(x.lang)&&/Samantha|Google US|Natural|Aria|Jenny/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+const SAY={SaaS:'sass',PostgreSQL:'postgres Q L',MySQL:'my S Q L',DRY:'dry',SOLID:'solid',OWASP:'oh wasp',JSON:'jay son',AJAX:'ay jax',OAuth:'oh auth',GraphQL:'graph Q L',bcrypt:'B crypt',importmap:'import map',esbuild:'E S build','by X percent':'by ten percent','CI/CD pipeline':'C I C D pipeline',CanCanCan:'can can can',ROI:'R O I'};
+const spoken=w=>SAY[w]||w.replace(/_/g,' ').replace(/\+/g,' plus ').replace(/\//g,' ');
+function say(text,rate=.92,cancel=true){if(!TTS)return;try{if(cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken(text));u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- state ---------- */
+const KEY='rails-english-500';
+const fresh=()=>({v:1,start:today(),extra:0,done:{},scores:{}});
+const norm=x=>({v:1,start:typeof x?.start==='string'?x.start:today(),extra:+x?.extra||0,done:{...(x?.done||{})},scores:{...(x?.scores||{})}});
+let S=(()=>{try{const s=localStorage.getItem(KEY);return s?norm(JSON.parse(s)):fresh()}catch(e){return fresh()}})();
+let ref=null,saving=false,again=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!ref)return;
+  if(saving){again=true;return}
+  saving=true;
+  ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>{saving=false;if(again){again=false;save()}});
+}
+function merge(a,b){
+  const m=norm(a);
+  if(b.start<m.start)m.start=b.start;
+  m.extra=Math.max(m.extra,b.extra);
+  for(const k in b.done)if(!m.done[k])m.done[k]=b.done[k];
+  for(const k in b.scores){const x=m.scores[k],y=b.scores[k];if(!x)m.scores[k]=y;else m.scores[k]={best:Math.max(x.best,y.best),last:(y.at||'')>(x.at||'')?y.last:x.last,at:(y.at||'')>(x.at||'')?y.at:x.at}}
+  return m;
+}
+const unlocked=()=>Math.min(DAYS,Math.max(1,diff(S.start,today())+1+S.extra));
+const doneDays=()=>Object.keys(S.done).map(Number).filter(d=>d>=1&&d<=DAYS).sort((a,b)=>a-b);
+const nextDay=()=>{const u=unlocked();for(let d=1;d<=u;d++)if(!S.done[d])return d;return u};
+
+/* ---------- view state ---------- */
+let cur=nextDay(),hideVi=false,Q=null,qDay=null;
+
+function header(){
+  const u=unlocked(),dd=doneDays(),sc=Object.values(S.scores);
+  const avg=sc.length?Math.round(sc.reduce((s,x)=>s+x.last,0)/sc.length*10):null;
+  $('stats').innerHTML=[
+    [dd.length*10+' / '+W.length,'từ đã học'],
+    ['Ngày '+u+' / '+DAYS,'bài đã mở'],
+    [avg==null?'–':avg+'%','điểm trắc nghiệm gần nhất (TB)']
+  ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('strip').innerHTML=Array.from({length:DAYS},(_,i)=>`<i class="${S.done[i+1]?'d':i<u?'u':''}"></i>`).join('');
+}
+
+function groupsOf(list){return [...new Set(list.map(x=>G[x.g]))].join(' · ')}
+
+function renderLearn(){
+  const u=unlocked();if(cur>u)cur=u;
+  const L=lesson(cur),done=!!S.done[cur],isLast=cur===DAYS;
+  $('v-hoc').innerHTML=`
+  <div class="head">
+    <div><p class="kick">Ngày ${cur} / ${DAYS}${cur===nextDay()&&!done?' · bài hôm nay':''}</p>
+    <h2>${done?'Ôn lại 10 từ của ngày '+cur:'10 từ mới hôm nay'}</h2>
+    <p class="g">${esc(groupsOf(L))}</p></div>
+    <div class="tools">
+      <button id="hideBtn" aria-pressed="${hideVi}">${hideVi?'Hiện nghĩa':'Ẩn nghĩa để tự kiểm tra'}</button>
+      ${TTS?'<button id="allBtn">Nghe cả bài</button>':''}
+    </div>
+  </div>
+  <ol class="cards${hideVi?' hide':''}" id="cards">${L.map(x=>`
+    <li class="card" data-id="${x.id}">
+      <span class="n">${x.id+1}</span>
+      <div><h3 lang="en">${esc(x.w)}</h3><p class="ipa">/${esc(x.ipa)}/</p><p class="vi">${esc(x.vi)}</p></div>
+      ${TTS?`<div class="snd"><button class="ic" data-say="${x.id}" aria-label="Nghe ${esc(x.w)}">${ICON}</button><button class="ic slow" data-slow="${x.id}" aria-label="Nghe chậm ${esc(x.w)}">0.6×</button></div>`:'<span></span>'}
+    </li>`).join('')}</ol>
+  <div class="foot">
+    ${done
+      ?`<span class="badge">Đã học xong ngày ${cur}</span><button class="pri" id="toQuiz">Làm trắc nghiệm ngày ${cur}</button>${!isLast?(cur+1<=u?`<button id="goNext">Sang ngày ${cur+1}</button>`:`<button id="ahead">Học vượt sang ngày ${cur+1}</button>`):''}`
+      :`<button class="pri" id="doneBtn">Tôi đã thuộc 10 từ này</button><p>Bài mới tiếp theo sẽ mở vào ngày mai.</p>`}
+    <div class="pager"><button id="prev" ${cur<=1?'disabled':''} aria-label="Ngày trước">‹ Trước</button><button id="next" ${cur>=u?'disabled':''} aria-label="Ngày sau">Sau ›</button></div>
+  </div>
+  ${!TTS?'<p class="note">Trình duyệt này không hỗ trợ đọc phát âm, hãy dựa vào phiên âm IPA.</p>':''}`;
+}
+
+function buildQuiz(day){
+  const pool=day==='mix'?shuffle(doneDays().flatMap(lesson)).slice(0,10):lesson(day);
+  const types=shuffle(Array.from({length:pool.length},(_,i)=>['en','vi',TTS?'ear':'en'][i%3]));
+  return shuffle(pool).map((x,i)=>{
+    const t=types[i];
+    const same=shuffle(W.filter(y=>y.id!==x.id&&y.g===x.g&&y.vi!==x.vi));
+    const rest=shuffle(W.filter(y=>y.id!==x.id&&y.g!==x.g&&y.vi!==x.vi));
+    const opts=shuffle([x,...same.concat(rest).slice(0,3)]).map(y=>y.id);
+    return {id:x.id,t,opts,pick:null};
+  });
+}
+function quizDays(){return doneDays()}
+function startQuiz(day){qDay=day;Q={day,items:buildQuiz(day),i:0};renderQuiz();autoplay()}
+function autoplay(){const it=Q&&Q.items[Q.i];if(it&&it.t==='ear'&&it.pick==null)say(W[it.id].w)}
+
+function renderQuiz(){
+  const box=$('v-kiem-tra'),days=quizDays();
+  if(!days.length){
+    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra bài cũ</p><h2>Chưa có bài để kiểm tra</h2></div></div>
+    <div class="empty"><p>Học xong bài ngày 1 và bấm “Tôi đã thuộc 10 từ này”, phần trắc nghiệm sẽ mở ra.</p><button class="pri" id="goLearn">Vào bài hôm nay</button></div>`;return;
+  }
+  if(qDay==null||(qDay!=='mix'&&!S.done[qDay]))qDay=days.filter(d=>d!==cur||days.length===1).pop()??days[days.length-1];
+  const opt=days.map(d=>`<option value="${d}" ${qDay===d?'selected':''}>Ngày ${d}${S.scores[d]?` · tốt nhất ${S.scores[d].best}/10`:''}</option>`).join('')+(days.length>1?`<option value="mix" ${qDay==='mix'?'selected':''}>Ôn tổng hợp: 10 từ ngẫu nhiên đã học</option>`:'');
+  const pick=`<div class="pick"><label for="qSel">Chọn bài:</label><select id="qSel">${opt}</select>${Q?'':'<button class="pri" id="qStart">Bắt đầu</button>'}</div>`;
+  if(!Q||Q.day!==qDay){
+    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra bài cũ</p><h2>Trắc nghiệm 10 câu</h2><p class="g">Mỗi câu một kiểu: chọn nghĩa, chọn từ tiếng Anh, hoặc nghe rồi chọn từ.</p></div></div>${pick}
+    <div class="empty"><p>Bài ${qDay==='mix'?'ôn tổng hợp':'ngày '+qDay}: ${qDay==='mix'?'10 từ ngẫu nhiên':esc(groupsOf(lesson(qDay)))}</p></div>`;
+    Q=null;return;
+  }
+  const n=Q.items.length;
+  if(Q.i>=n){
+    const right=Q.items.filter(it=>it.pick===it.id),wrong=Q.items.filter(it=>it.pick!==it.id);
+    box.innerHTML=`<div class="quizbox">${pick}
+      <p class="kick">Kết quả ${qDay==='mix'?'ôn tổng hợp':'ngày '+qDay}</p>
+      <p class="score">${right.length}/${n}</p>
+      <p>${right.length===n?'Tuyệt vời, bạn đã thuộc hết bài này.':right.length>=7?'Khá tốt. Ôn lại vài từ bên dưới nhé.':'Nên học lại bài này rồi làm lại.'}</p>
+      ${wrong.length?`<h3>Từ cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}</li>`}).join('')}</ul>`:''}
+      <div class="tools"><button class="pri" id="qRetry">Làm lại</button>${qDay!=='mix'?`<button id="qLearn">Xem lại bài ngày ${qDay}</button>`:''}</div></div>`;
+    return;
+  }
+  const it=Q.items[Q.i],x=W[it.id],ans=it.pick!=null;
+  const promptHtml=it.t==='en'
+    ?`<small>Từ này nghĩa là gì?</small><h3 lang="en">${esc(x.w)}</h3><p class="ipa">/${esc(x.ipa)}/</p>${TTS?`<button class="ic" data-say="${x.id}" aria-label="Nghe">${ICON}</button>`:''}`
+    :it.t==='vi'
+    ?`<small>Từ tiếng Anh nào có nghĩa là</small><h3>${esc(x.vi)}</h3>`
+    :`<small>Nghe và chọn từ đúng</small><button class="big" data-say="${x.id}" aria-label="Nghe lại">${ICON}</button><button class="link" data-slow="${x.id}">Nghe chậm</button>`;
+  const label=y=>it.t==='en'?esc(y.vi):`<span lang="en">${esc(y.w)}</span>`;
+  box.innerHTML=`<div class="quizbox">${pick}
+    <div class="qtop"><span>Câu ${Q.i+1} / ${n}</span><span>Đúng ${Q.items.filter(q=>q.pick===q.id).length}</span></div>
+    <div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+    <div class="prompt">${promptHtml}</div>
+    <div class="opts" id="opts">${it.opts.map((o,k)=>{const y=W[o];const c=ans?(o===it.id?'ok':o===it.pick?'bad':''):'';return `<button data-o="${o}" class="${c}" ${ans?'disabled':''}><kbd>${k+1}</kbd>${label(y)}</button>`}).join('')}</div>
+    <div class="fb on ${ans?(it.pick===it.id?'ok':'bad'):''}" ${ans?'':'hidden'}>${ans?`${it.pick===it.id?'Chính xác.':'Chưa đúng.'} <b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}`:''}</div>
+    ${ans?`<button class="pri" id="qNext">${Q.i+1<n?'Câu tiếp':'Xem kết quả'} (Enter)</button>`:''}
+  </div>`;
+}
+function answer(o){
+  const it=Q.items[Q.i];if(it.pick!=null)return;
+  it.pick=o;say(W[it.id].w);
+  if(Q.i===Q.items.length-1)finish();
+  renderQuiz();$('qNext')?.focus();
+}
+function finish(){
+  const right=Q.items.filter(it=>it.pick===it.id).length;
+  if(Q.day!=='mix'){const p=S.scores[Q.day];S.scores[Q.day]={best:Math.max(p?.best||0,right),last:right,at:today()}}
+  save();header();
+}
+function nextQ(){Q.i++;renderQuiz();autoplay()}
+
+function renderPath(){
+  const u=unlocked(),nd=nextDay();
+  $('v-lo-trinh').innerHTML=`<div class="head"><div><p class="kick">Lộ trình</p><h2>50 ngày, 500 từ</h2><p class="g">Bắt đầu từ ${P(S.start).toLocaleDateString('vi-VN')}. Mỗi ngày mở thêm một bài 10 từ.</p></div>
+    <div class="tools"><button id="reset">Đặt lại tiến độ</button></div></div>
+  <ul class="days">${Array.from({length:DAYS},(_,i)=>{const d=i+1,dn=S.done[d],sc=S.scores[d],lock=d>u;
+    const cls=dn?'d':d===nd&&!lock?'t':lock?'l':'';
+    const sub=lock?'Chưa mở':dn?(sc?`Trắc nghiệm ${sc.best}/10`:'Đã học'):d===nd?'Hôm nay':'Chưa học';
+    return `<li><button class="${cls}" data-day="${d}" ${lock?'disabled':''} aria-label="Ngày ${d}, ${sub}"><b>${d}</b><span>${sub}</span></button></li>`}).join('')}</ul>
+  <div class="legend"><span>Nền đỏ: bài hôm nay</span><span>Viền đỏ: đã học</span><span>Mờ: chưa mở</span></div>`;
+}
+
+const VIEWS=['hoc','kiem-tra','lo-trinh'];
+function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'hoc'}
+function render(){
+  header();
+  const v=view();
+  VIEWS.forEach(k=>{$('v-'+k).hidden=k!==v});
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='hoc')renderLearn();else if(v==='kiem-tra')renderQuiz();else renderPath();
+}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+
+let dlgYes=null;
+function ask(text,fn){$('dlgText').textContent=text;dlgYes=fn;$('dlg').classList.add('on');$('dlgNo').focus()}
+$('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('dlgYes').addEventListener('click',()=>{$('dlg').classList.remove('on');dlgYes&&dlgYes()});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,.card');if(!b)return;
+  if(b.dataset.say!=null){say(W[+b.dataset.say].w);return}
+  if(b.dataset.slow!=null){say(W[+b.dataset.slow].w,.6);return}
+  if(b.classList.contains('card')){if(hideVi)b.classList.toggle('show');return}
+  if(b.dataset.o!=null){answer(+b.dataset.o);return}
+  if(b.dataset.day!=null){cur=+b.dataset.day;go('hoc');return}
+  switch(b.id){
+    case 'hideBtn':hideVi=!hideVi;renderLearn();break;
+    case 'allBtn':{const L=lesson(cur);if(!TTS)break;speechSynthesis.cancel();L.forEach(x=>say(x.w,.9,false));break}
+    case 'doneBtn':S.done[cur]=today();save();header();renderLearn();break;
+    case 'toQuiz':qDay=cur;Q=null;go('kiem-tra');startQuiz(cur);break;
+    case 'goNext':cur++;renderLearn();scrollTo(0,0);break;
+    case 'ahead':S.extra++;save();cur++;render();scrollTo(0,0);break;
+    case 'prev':cur--;renderLearn();break;
+    case 'next':cur++;renderLearn();break;
+    case 'goLearn':go('hoc');break;
+    case 'qStart':startQuiz(qDay);break;
+    case 'qRetry':startQuiz(qDay);break;
+    case 'qNext':nextQ();break;
+    case 'qLearn':cur=qDay;go('hoc');break;
+    case 'reset':ask('Xoá toàn bộ tiến độ và điểm, bắt đầu lại từ ngày 1 hôm nay?',()=>{S=fresh();cur=1;Q=null;qDay=null;save();render()});break;
+  }
+});
+document.addEventListener('change',e=>{if(e.target.id==='qSel'){const v=e.target.value;qDay=v==='mix'?'mix':+v;Q=null;renderQuiz()}});
+document.addEventListener('keydown',e=>{
+  if(view()!=='kiem-tra'||!Q||$('dlg').classList.contains('on'))return;
+  if(e.target.tagName==='SELECT')return;
+  const it=Q.items[Q.i];if(!it)return;
+  if(it.pick==null&&/^[1-4]$/.test(e.key)){e.preventDefault();answer(it.opts[+e.key-1])}
+  else if(it.pick!=null&&e.key==='Enter'&&e.target.id!=='qNext'){e.preventDefault();nextQ()}
+});
+addEventListener('hashchange',render);
+addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Ngày':String(Math.floor(x.id/10)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
+
+/* ---------- restore across republish ---------- */
+function start(d){
+  if(d&&typeof d==='object'){if(d.cur)cur=d.cur;if(d.qDay!=null)qDay=d.qDay;if(d.Q&&d.Q.items)Q=d.Q;hideVi=!!d.hideVi}
+  render();
+}
+const H=window.claude?.hot;
+try{H?.snapshot?.(()=>({cur,qDay,Q,hideVi}))}catch(e){}
+H?.ready?H.ready(start):start(H?.data??{});
+
+/* ---------- sync progress to the account ---------- */
+(async()=>{
+  try{
+    const c=window.claude;if(!c?.use)return;
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const r=db.doc('data/users/'+id+'/progress');
+    const snap=await r.get();
+    if(snap.exists){
+      const m=merge(snap.data(),S),changed=JSON.stringify(m)!==JSON.stringify(norm(snap.data()));
+      S=m;ref=r;if(changed)save();else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      cur=Math.min(cur,unlocked());render();
+    }else if(!snap.metadata?.fromCache){ref=r;save()}
+    else return;
+    $('sync').textContent='Tiến độ được lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn còn.';
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
