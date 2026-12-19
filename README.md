@@ -5,6 +5,6 @@ Trò chơi phiêu lưu học 500 từ vựng tiếng Anh cho phỏng vấn Ruby 
 - **Bản đồ phiêu lưu:** 10 vùng đất, 50 chặng; mỗi ngày mở một chặng 10 từ. Có cấp độ và XP.
 - **Học thần chú:** mỗi từ có phiên âm IPA, nút nghe phát âm, nghĩa tiếng Việt và câu ví dụ (có nút nghe câu).
 - **Kiểm tra truyền thống:** trắc nghiệm 10 câu không giới hạn thời gian (chọn nghĩa, chọn từ, nghe và chọn từ).
-- **Đấu phép:** pháp sư đối đầu Phù thủy Bug, 10 câu, mỗi câu 20 giây. Thanh phép thuật bắt đầu 50/50; đúng thì pháp sư hô thần chú (đáp án đúng) và đẩy luồng phép về phía phù thủy, sai hoặc hết giờ thì phù thủy đẩy lại.
+- **Đấu phép:** pháp sư pixel art đối đầu Phù thủy Độc Dược, 10 câu, mỗi câu 20 giây, có nhạc nền battle. Thanh phép thuật bắt đầu 50/50; đúng thì thần chú (đáp án đúng) hiện trong bong bóng và luồng phép tiến về phía phù thủy, sai hoặc hết giờ thì phù thủy đẩy lại.
 
 Tiến độ lưu trong trình duyệt (localStorage). Chỉ gồm một file `index.html`, không cần build.
