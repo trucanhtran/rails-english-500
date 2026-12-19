@@ -258,6 +258,42 @@ a.btnlink:hover{background:#2f5045}
 .pxbtn svg{width:14px;height:18px;flex:none}
 .pxbtn em{font-style:normal;color:#1e2a55;background:#ffd84d;padding:3px 5px;font-size:8px;line-height:1}
 .card.speaking{outline:3px solid var(--gold);outline-offset:2px}
+/* vocabulary manager */
+.vstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.vstats button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding:14px 16px;border-radius:18px;text-align:left;background:var(--panel);border:1px solid var(--line)}
+.vstats button b{font-size:26px;line-height:1.1}
+.vstats button span{font-size:13px;color:var(--mute);font-weight:600}
+.vstats button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-2px}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;margin-bottom:12px}
+.vbar input{flex:1 1 220px;min-height:44px;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:0 16px}
+.vbar select{flex:0 1 auto;max-width:100%}
+.vcount{color:var(--mute);font-size:14px;margin:0 4px 10px}
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vrow{display:grid;grid-template-columns:44px minmax(150px,1.1fr) minmax(0,2fr) auto;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:16px}
+.vrow .n{color:var(--mute);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.vrow h3{font-size:17px;font-weight:800}
+.vrow .ipa{margin:2px 0 0;color:var(--mute);font-size:13px}
+.vrow .vi{margin:0;font-weight:600}
+.vrow .vx{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.vrow .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--mute)}
+.tag.ok{background:#e2f3ef;color:#1d6b62}.tag.km{background:#efecfb;color:#5a4fa3}.tag.ed{background:#fdeee3;color:#a2582a}
+.vact{display:flex;gap:4px}
+.vact button{width:40px;min-height:40px;padding:0;display:grid;place-items:center;font-size:17px}
+.vact button svg{width:18px;height:18px}
+.vact button[aria-pressed=true].st{color:#d39a10;background:#fbf3d9}
+.vact button[aria-pressed=true].kn{color:#fff;background:#2a8c82;border-color:#2a8c82}
+.vrow mark{background:#fbe7a6;color:inherit;border-radius:3px}
+.vmore{display:flex;justify-content:center;margin-top:14px}
+.edf{width:min(520px,100%);padding:22px;display:grid;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+.edf h3{font-size:20px}
+.edf label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.edf input,.edf textarea{font:inherit;font-size:16px;font-weight:500;color:var(--ink);border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;resize:vertical}
+.edf input:focus-visible,.edf textarea:focus-visible,.vbar input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.edo{margin:0;font-size:13px;color:var(--mute)}
+.edf .tools{margin-top:4px}
+#edDlg .sp{flex:1}
+@media(max-width:700px){.vstats{grid-template-columns:repeat(3,1fr);gap:8px}.vstats button{padding:10px 12px;border-radius:14px}.vstats button b{font-size:20px}.vstats button span{font-size:12px}.vrow{grid-template-columns:34px 1fr;align-items:start}.vrow>.vm{grid-column:2}.vrow>.vact{grid-column:2;justify-content:flex-start}}
 /* classic look v2 */
 body.light{--bg:#f6f4ef;--bg2:#ffffff;--panel:#ffffff;--panel2:#f1eee7;--line:rgba(60,48,30,.1);--ink:#2a2724;--mute:#736c63;--gold:#2a8c82;--goldInk:#ffffff;--okBg:#e2f3ef;--okB:#2a8c82;--badBg:#fce9ec;--badB:#d0607a}
 body.light .top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
@@ -333,9 +369,21 @@ body.light a.btnlink{background:#fff}
   <section id="v-flashcard" hidden></section>
   <section id="v-kiem-tra" hidden></section>
   <section id="v-dau-phep" hidden></section>
+  <section id="v-tu-vung" hidden></section>
   <p class="note" id="sync">Tiến độ được lưu trên trình duyệt này.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlg" id="edDlg" role="dialog" aria-modal="true" aria-labelledby="edT">
+  <form class="panel edf" id="edForm" autocomplete="off"><h3 id="edT">Sửa từ</h3>
+    <label>Từ vựng<input name="w" required lang="en"></label>
+    <label>Phiên âm IPA<input name="ipa"></label>
+    <label>Nghĩa tiếng Việt<input name="vi" required></label>
+    <label>Câu ví dụ<textarea name="ex" rows="3" lang="en"></textarea></label>
+    <p class="edo" id="edOrig"></p>
+    <div class="tools"><button type="button" id="edReset">Khôi phục bản gốc</button><span class="sp"></span><button type="button" id="edCancel">Huỷ</button><button class="pri" type="submit">Lưu</button></div>
+  </form>
+</div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgText">
   <div class="panel"><p id="dlgText"></p><div class="tools"><button id="dlgNo">Huỷ</button><button class="pri" id="dlgYes">Đồng ý</button></div></div>
 </div>
@@ -1008,9 +1056,9 @@ function exHtml(x){if(!x.ex)return '';return `<p class="ex"><span lang="en">${hl
 
 /* ---------- state ---------- */
 const KEY='rails-english-500';
-const fresh=()=>({v:2,start:today(),extra:0,done:{},scores:{},xp:0,battles:{played:0,won:0},bw:{}});
+const fresh=()=>({v:2,start:today(),extra:0,done:{},scores:{},xp:0,battles:{played:0,won:0},bw:{},ed:{},star:{},known:{}});
 const norm=x=>({v:2,start:typeof x?.start==='string'?x.start:today(),extra:+x?.extra||0,done:{...(x?.done||{})},scores:{...(x?.scores||{})},
-  xp:+x?.xp||0,battles:{played:+x?.battles?.played||0,won:+x?.battles?.won||0},bw:{...(x?.bw||{})}});
+  xp:+x?.xp||0,battles:{played:+x?.battles?.played||0,won:+x?.battles?.won||0},bw:{...(x?.bw||{})},ed:{...(x?.ed||{})},star:{...(x?.star||{})},known:{...(x?.known||{})}});
 let S=(()=>{try{const s=localStorage.getItem(KEY);if(!s)return fresh();const n=norm(JSON.parse(s));if(!JSON.parse(s).xp)n.xp=Object.keys(n.done).length*50;return n}catch(e){return fresh()}})();
 let ref=null,saving=false,again=false;
 function save(){
@@ -1027,6 +1075,7 @@ function merge(a,b){
   m.battles={played:Math.max(m.battles.played,b.battles.played),won:Math.max(m.battles.won,b.battles.won)};
   for(const k in b.done)if(!m.done[k])m.done[k]=b.done[k];
   for(const k in b.bw)m.bw[k]=1;
+  for(const f of ['ed','star','known'])for(const k in b[f])if(!m[f][k]||(+b[f][k].at||0)>(+m[f][k].at||0))m[f][k]=b[f][k];
   for(const k in b.scores){const x=m.scores[k],y=b.scores[k];if(!x)m.scores[k]=y;else m.scores[k]={best:Math.max(x.best,y.best),last:(y.at||'')>(x.at||'')?y.last:x.last,at:(y.at||'')>(x.at||'')?y.at:x.at}}
   return m;
 }
@@ -1041,7 +1090,7 @@ let tt=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('o
 const stars=s=>!s?'':s.best>=9?'★★★':s.best>=7?'★★☆':s.best>=5?'★☆☆':'☆☆☆';
 
 /* ---------- view state ---------- */
-function view(){const h=location.hash.slice(1);return ({'trang-chu':1,'hoc':1,'flashcard':1,'kiem-tra':1,'lo-trinh':1,'ban-do':1,'than-chu':1,'dau-phep':1})[h]?h:'trang-chu'}
+function view(){const h=location.hash.slice(1);return ({'trang-chu':1,'hoc':1,'flashcard':1,'kiem-tra':1,'lo-trinh':1,'tu-vung':1,'ban-do':1,'than-chu':1,'dau-phep':1})[h]?h:'trang-chu'}
 const modeOf=()=>{const v=view();return v==='trang-chu'?'home':['ban-do','than-chu','dau-phep'].includes(v)?'game':'classic'};
 const isGame=()=>modeOf()==='game';
 const T=(c,g)=>isGame()?g:c;
@@ -1373,7 +1422,7 @@ let F=null,fDay=null;
 const FT=['#e6f4ef','#fdeee3','#efecfb','#e6f1fb','#fbf3d9'],FK=['#1f6f5c','#a2582a','#5a4fa3','#2f6797','#86670f'];
 function startFlash(day,ids){fDay=day;const base=ids&&ids.length?ids:(day==='mix'?shuffle(doneDays().flatMap(lesson)).slice(0,20).map(x=>x.id):lesson(day).map(x=>x.id));F={day,ids:base,i:0,flip:false,known:[],unknown:[]};renderFlash()}
 function flipCard(){if(!F||F.i>=F.ids.length)return;F.flip=!F.flip;const c=$('fcCard');if(c){c.classList.toggle('flip',F.flip);c.setAttribute('aria-pressed',F.flip)}}
-function markCard(ok){const id=F.ids[F.i];F.known=F.known.filter(k=>k!==id);F.unknown=F.unknown.filter(k=>k!==id);(ok?F.known:F.unknown).push(id);F.i++;F.flip=false;renderFlash()}
+function markCard(ok){const id=F.ids[F.i];setFlag('known',id,ok);save();F.known=F.known.filter(k=>k!==id);F.unknown=F.unknown.filter(k=>k!==id);(ok?F.known:F.unknown).push(id);F.i++;F.flip=false;renderFlash()}
 function renderFlash(){
   const box=$('v-flashcard'),u=unlocked();
   if(fDay==null||(fDay!=='mix'&&fDay>u))fDay=Math.min(cur,u);
@@ -1443,12 +1492,109 @@ function renderPath(){
     return `<li><button class="${cls}" data-day="${d}" ${lock?'disabled':''} aria-label="Ngày ${d}, ${sub}"><b>Ngày ${d}</b><span>${sub}</span></button></li>`}).join('')}</ul>`;
 }
 
+/* ---------- vocabulary manager ---------- */
+const ORIG=W.map(x=>({...x}));
+function applyEdits(){ORIG.forEach((o,i)=>{const e=S.ed[i]?.f;Object.assign(W[i],o,e||{})})}
+const dayOf=x=>Math.floor(x.id/10)+1;
+const isStar=id=>S.star[id]?.v===1,isKnown=id=>S.known[id]?.v===1,isEdited=id=>!!S.ed[id]?.f;
+function setFlag(k,id,v){S[k][id]={v:v?1:0,at:Date.now()}}
+const VST=[['all','Tất cả'],['new','Chưa học'],['learned','Đã học'],['known','Đã thuộc'],['review','Đã học, chưa thuộc'],['star','Gắn sao'],['edited','Đã sửa']];
+let V={q:'',g:'all',st:'all',sort:'id',limit:60},edId=null;
+const norm1=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function vMatch(x){
+  const d=dayOf(x);
+  if(V.g!=='all'&&x.g!==+V.g)return false;
+  switch(V.st){case 'new':if(S.done[d])return false;break;case 'learned':if(!S.done[d])return false;break;case 'known':if(!isKnown(x.id))return false;break;
+    case 'review':if(!S.done[d]||isKnown(x.id))return false;break;case 'star':if(!isStar(x.id))return false;break;case 'edited':if(!isEdited(x.id))return false;break}
+  if(V.q){const q=norm1(V.q.trim());if(q&&!norm1(x.w+' '+x.vi+' '+x.ex+' '+x.ipa).includes(q))return false}
+  return true;
+}
+function vList(){
+  const L=W.filter(vMatch);
+  if(V.sort==='az')L.sort((a,b)=>a.w.localeCompare(b.w,'en',{sensitivity:'base'}));
+  else if(V.sort==='za')L.sort((a,b)=>b.w.localeCompare(a.w,'en',{sensitivity:'base'}));
+  else if(V.sort==='star')L.sort((a,b)=>isStar(b.id)-isStar(a.id)||a.id-b.id);
+  return L;
+}
+const mk=(s,q)=>{if(!q)return esc(s);const i=norm1(s).indexOf(norm1(q));return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
+function vRow(x,q){
+  const d=dayOf(x),lr=!!S.done[d],st=isStar(x.id),kn=isKnown(x.id),ed=isEdited(x.id);
+  return `<li class="vrow panel" data-v="${x.id}">
+    <span class="n">#${x.id+1}</span>
+    <div><h3 lang="en">${mk(x.w,q)}</h3><p class="ipa">/${esc(x.ipa)}/</p></div>
+    <div class="vm"><p class="vi">${mk(x.vi,q)}</p>${x.ex?`<p class="vx" lang="en">${mk(x.ex,q)}</p>`:''}
+      <div class="tags"><span class="tag">${esc(G[x.g])}</span><span class="tag">Ngày ${d}</span>${lr?'<span class="tag ok">Đã học</span>':''}${kn?'<span class="tag km">Đã thuộc</span>':''}${ed?'<span class="tag ed">Đã sửa</span>':''}</div></div>
+    <div class="vact">${TTS?`<button data-say="${x.id}" aria-label="Nghe ${esc(x.w)}" title="Nghe">${ICON}</button>`:''}
+      <button class="st" data-star="${x.id}" aria-pressed="${st}" aria-label="Gắn sao ${esc(x.w)}" title="Gắn sao">${st?'★':'☆'}</button>
+      <button class="kn" data-known="${x.id}" aria-pressed="${kn}" aria-label="Đã thuộc ${esc(x.w)}" title="Đánh dấu đã thuộc">✓</button>
+      <button data-edit="${x.id}" aria-label="Sửa ${esc(x.w)}" title="Sửa">${PEN}</button></div>
+  </li>`;
+}
+function vStats(){
+  const learned=W.filter(x=>S.done[dayOf(x)]).length,known=W.filter(x=>isKnown(x.id)).length,star=W.filter(x=>isStar(x.id)).length,ed=W.filter(x=>isEdited(x.id)).length;
+  return [['all',W.length,'Tổng số từ'],['learned',learned,'Đã học'],['known',known,'Đã thuộc'],['star',star,'Gắn sao'],['edited',ed,'Đã sửa']]
+    .map(([k,n,t])=>`<button data-vst="${k}" aria-pressed="${V.st===k}"><b>${n}</b><span>${t}</span></button>`).join('');
+}
+function renderVocabList(){
+  const L=vList(),q=V.q.trim(),shown=L.slice(0,V.limit);
+  $('vStats').innerHTML=vStats();
+  $('vCount').textContent=L.length===W.length?`Hiển thị ${shown.length}/${L.length} từ`:`Tìm thấy ${L.length} từ${L.length>shown.length?`, đang hiện ${shown.length}`:''}`;
+  $('vList').innerHTML=L.length?shown.map(x=>vRow(x,q)).join(''):'<li class="empty panel">Không có từ nào khớp bộ lọc.</li>';
+  $('vMore').innerHTML=L.length>shown.length?`<button id="vMoreBtn">Xem thêm ${Math.min(60,L.length-shown.length)} từ</button><button id="vAllBtn">Hiện tất cả</button>`:'';
+}
+function renderVocab(){
+  $('v-tu-vung').innerHTML=`<div class="head"><div><p class="kick">Quản lí từ vựng</p><h2>500 từ phỏng vấn Rails</h2><p class="g">Tìm, lọc, gắn sao, đánh dấu đã thuộc và sửa nghĩa hay câu ví dụ theo ý bạn. Thay đổi được dùng luôn trong bài học, flashcard và kiểm tra.</p></div>
+    <div class="tools"><button id="vCsv">Xuất CSV</button><button data-fcstar="1">Flashcard từ gắn sao</button></div></div>
+  <div class="vstats" id="vStats"></div>
+  <div class="vbar panel">
+    <input id="vQ" type="search" placeholder="Tìm từ, nghĩa hoặc câu ví dụ…" value="${esc(V.q)}" aria-label="Tìm từ vựng">
+    <select id="vG" aria-label="Lọc theo nhóm"><option value="all">Tất cả nhóm</option>${G.map((g,i)=>`<option value="${i}" ${String(V.g)===String(i)?'selected':''}>${i+1}. ${esc(g)}</option>`).join('')}</select>
+    <select id="vSt" aria-label="Lọc theo trạng thái">${VST.map(([k,t])=>`<option value="${k}" ${V.st===k?'selected':''}>${t}</option>`).join('')}</select>
+    <select id="vSort" aria-label="Sắp xếp">${[['id','Theo thứ tự bài'],['az','A → Z'],['za','Z → A'],['star','Gắn sao trước']].map(([k,t])=>`<option value="${k}" ${V.sort===k?'selected':''}>${t}</option>`).join('')}</select>
+  </div>
+  <p class="vcount" id="vCount" aria-live="polite"></p>
+  <ul class="vlist" id="vList"></ul>
+  <div class="vmore" id="vMore"></div>`;
+  renderVocabList();
+}
+function openEdit(id){
+  edId=id;const x=W[id],o=ORIG[id],f=$('edForm');
+  $('edT').textContent='Sửa từ #'+(id+1);
+  f.w.value=x.w;f.ipa.value=x.ipa;f.vi.value=x.vi;f.ex.value=x.ex;
+  $('edOrig').textContent=isEdited(id)?`Bản gốc: ${o.w} · ${o.vi}`:'';
+  $('edReset').hidden=!isEdited(id);
+  $('edDlg').classList.add('on');f.vi.focus();
+}
+const closeEdit=()=>{$('edDlg').classList.remove('on');edId=null};
+$('edForm').addEventListener('submit',e=>{
+  e.preventDefault();if(edId==null)return;const f=e.target,o=ORIG[edId];
+  const v={w:f.w.value.trim(),ipa:f.ipa.value.trim().replace(/^\/|\/$/g,''),vi:f.vi.value.trim(),ex:f.ex.value.trim()};
+  if(!v.w||!v.vi)return;
+  const diffF={};for(const k in v)if(v[k]!==o[k])diffF[k]=v[k];
+  S.ed[edId]={f:Object.keys(diffF).length?diffF:null,at:Date.now()};
+  applyEdits();save();closeEdit();renderVocabList();toast('Đã lưu thay đổi');
+});
+$('edCancel').addEventListener('click',closeEdit);
+$('edReset').addEventListener('click',()=>{if(edId==null)return;S.ed[edId]={f:null,at:Date.now()};applyEdits();save();closeEdit();renderVocabList();toast('Đã khôi phục bản gốc')});
+$('edDlg').addEventListener('click',e=>{if(e.target.id==='edDlg')closeEdit()});
+document.addEventListener('input',e=>{if(e.target.id==='vQ'){V.q=e.target.value;V.limit=60;renderVocabList()}});
+async function csvOut(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const rows=[['STT','Ngày','Nhóm','Từ vựng','Phiên âm','Nghĩa','Ví dụ','Đã học','Đã thuộc','Gắn sao']].concat(vList().map(x=>[x.id+1,dayOf(x),G[x.g],x.w,'/'+x.ipa+'/',x.vi,x.ex,S.done[dayOf(x)]?'Có':'',isKnown(x.id)?'Có':'',isStar(x.id)?'Có':'']));
+  const text='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+  try{const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:'rails-english-500.csv',data:text});return}}catch(e){if(window.claude?.use){toast('Chưa tải được file CSV');return}}
+  const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rails-english-500.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
 /* ---------- routing ---------- */
-const ROUTES={'trang-chu':['v-trang-chu','home'],'hoc':['v-hoc','classic'],'flashcard':['v-flashcard','classic'],'kiem-tra':['v-kiem-tra','classic'],'lo-trinh':['v-lo-trinh','classic'],'ban-do':['v-ban-do','game'],'than-chu':['v-hoc','game'],'dau-phep':['v-dau-phep','game']};
-const NAV={classic:[['hoc','Bài học'],['flashcard','Flashcard'],['kiem-tra','Kiểm tra'],['lo-trinh','Lộ trình']],game:[['ban-do','Map'],['than-chu','Spellbook'],['dau-phep','Battle']]};
-const SECS=['v-trang-chu','v-ban-do','v-lo-trinh','v-hoc','v-flashcard','v-kiem-tra','v-dau-phep'];
+const ROUTES={'trang-chu':['v-trang-chu','home'],'hoc':['v-hoc','classic'],'flashcard':['v-flashcard','classic'],'kiem-tra':['v-kiem-tra','classic'],'lo-trinh':['v-lo-trinh','classic'],'tu-vung':['v-tu-vung','classic'],'ban-do':['v-ban-do','game'],'than-chu':['v-hoc','game'],'dau-phep':['v-dau-phep','game']};
+const NAV={classic:[['hoc','Bài học'],['flashcard','Flashcard'],['kiem-tra','Kiểm tra'],['lo-trinh','Lộ trình'],['tu-vung','Từ vựng']],game:[['ban-do','Map'],['than-chu','Spellbook'],['dau-phep','Battle']]};
+const SECS=['v-trang-chu','v-ban-do','v-lo-trinh','v-hoc','v-flashcard','v-kiem-tra','v-dau-phep','v-tu-vung'];
 function render(){
   const v=view(),m=modeOf();
+  applyEdits();
   document.body.classList.toggle('light',m!=='game');
   if(m!=='home')try{localStorage.setItem('rails-english-500-mode',m)}catch(e){}
   if(playingAll)stopAll();
@@ -1456,7 +1602,7 @@ function render(){
   header();
   if(v!=='dau-phep'&&B&&B.state==='play'){stopTimer();Music.stop();B=null}
   SECS.forEach(id=>{$(id).hidden=id!==ROUTES[v][0]});
-  ({'trang-chu':renderHome,'hoc':renderLearn,'than-chu':renderLearn,'flashcard':renderFlash,'kiem-tra':renderQuiz,'lo-trinh':renderPath,'ban-do':renderMap,'dau-phep':renderBattle})[v]();
+  ({'trang-chu':renderHome,'hoc':renderLearn,'than-chu':renderLearn,'flashcard':renderFlash,'kiem-tra':renderQuiz,'lo-trinh':renderPath,'tu-vung':renderVocab,'ban-do':renderMap,'dau-phep':renderBattle})[v]();
 }
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h;scrollTo(0,0)};
 
@@ -1468,6 +1614,11 @@ $('dlgYes').addEventListener('click',()=>{$('dlg').classList.remove('on');dlgYes
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,.card,#fcCard');if(!b)return;
   if(b.dataset.fc){fDay=cur;F=null;go('flashcard');return}
+  if(b.dataset.star!=null){const id=+b.dataset.star;setFlag('star',id,!isStar(id));save();renderVocabList();return}
+  if(b.dataset.known!=null){const id=+b.dataset.known;setFlag('known',id,!isKnown(id));save();renderVocabList();return}
+  if(b.dataset.edit!=null){openEdit(+b.dataset.edit);return}
+  if(b.dataset.vst){V.st=V.st===b.dataset.vst&&b.dataset.vst!=='all'?'all':b.dataset.vst;V.limit=60;renderVocab();return}
+  if(b.dataset.fcstar){const ids=W.filter(x=>isStar(x.id)).map(x=>x.id);if(!ids.length){toast('Chưa có từ nào được gắn sao');return}go('flashcard');startFlash('mix',shuffle(ids));return}
   if(b.dataset.say!=null){say(W[+b.dataset.say].w);return}
   if(b.dataset.slow!=null){say(W[+b.dataset.slow].w,.6);return}
   if(b.dataset.ex!=null){say(W[+b.dataset.ex].ex,.88);return}
@@ -1477,6 +1628,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.day!=null){cur=+b.dataset.day;go(isGame()?'than-chu':'hoc');return}
   if(b.dataset.nav){go(b.dataset.nav);return}
   switch(b.id){
+    case 'vMoreBtn':V.limit+=60;renderVocabList();break;
+    case 'vAllBtn':V.limit=W.length;renderVocabList();break;
+    case 'vCsv':csvOut();break;
     case 'hideBtn':hideVi=!hideVi;renderLearn();break;
     case 'allBtn':if(playingAll)stopAll();else playAll();break;
     case 'fcCard':case 'fFlip':flipCard();break;
@@ -1509,10 +1663,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='qSel'){const v=e.target.value;qDay=v==='mix'?'mix':+v;Q=null;renderQuiz()}
   if(e.target.id==='bSel'){const v=e.target.value;bDay=v==='mix'?'mix':+v}
+  if(e.target.id==='vG'){V.g=e.target.value;V.limit=60;renderVocabList()}
+  if(e.target.id==='vSt'){V.st=e.target.value;V.limit=60;renderVocabList()}
+  if(e.target.id==='vSort'){V.sort=e.target.value;renderVocabList()}
   if(e.target.id==='fSel'){const v=e.target.value;fDay=v==='mix'?'mix':+v;startFlash(fDay)}
 });
 document.addEventListener('keydown',e=>{
-  if($('dlg').classList.contains('on')||e.target.tagName==='SELECT')return;
+  if($('edDlg').classList.contains('on')){if(e.key==='Escape')closeEdit();return}
+  if($('dlg').classList.contains('on')||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   const v=view();
   if(v==='kiem-tra'&&Q){const it=Q.items[Q.i];if(!it)return;
     if(it.pick==null&&/^[1-4]$/.test(e.key)){e.preventDefault();answerQuiz(it.opts[+e.key-1])}
