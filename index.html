@@ -85,16 +85,17 @@ main{padding-block:24px 56px}
 @media(max-width:700px){.region{grid-template-columns:auto minmax(0,1fr)}.nodes{grid-column:1/-1}}
 
 /* lesson */
-main.wrap{max-width:1360px}
+main.wrap{max-width:1840px}
 main>section:not(#v-hoc):not(#v-tu-vung){max-width:1080px;margin-inline:auto}
-ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:480px){ol.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:740px){ol.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:980px){ol.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1200px){ol.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:8px;align-items:start;padding:14px}
+#sync{max-width:1080px;margin-inline:auto}main:has(#v-hoc:not([hidden])) #sync,main:has(#v-tu-vung:not([hidden])) #sync{max-width:none}
+ol.cards{list-style:none;margin:0;padding:0;display:grid;--cols:1;--gap:12px;container-type:inline-size;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap)}
+@media(min-width:600px){ol.cards{--cols:2}}@media(min-width:1100px){ol.cards{--cols:3}}@media(min-width:1440px){ol.cards{--cols:4}}@media(min-width:1720px){ol.cards{--cols:5}}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:12px;align-items:start;padding:25px;min-height:calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols))}
 .card>.n{grid-column:1;grid-row:1}.card>.snd{grid-column:2;grid-row:1;flex-direction:row}.card>div:not(.snd){grid-column:1/-1}
 .ex .exv{flex-basis:100%;font-style:normal;font-size:14px;opacity:.85}
 .vrow .vxv{font-style:normal;opacity:.9}
 .card .n{font-weight:800;font-size:13px;color:var(--gold);min-width:2ch;line-height:30px}
-.card h3{font-size:21px;overflow-wrap:anywhere}
+.card h3{font-size:24px;line-height:1.2;overflow-wrap:anywhere}
 .ipa{margin:2px 0 6px;color:var(--mute);font-family:"Lucida Sans Unicode","Segoe UI","Be Vietnam Pro",sans-serif}
 .vi{margin:0;font-weight:700}
 .hide .vi{filter:blur(6px);user-select:none;cursor:pointer}
@@ -107,6 +108,7 @@ ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1
 .ex mark{background:none;color:var(--gold);font-style:normal;font-weight:700}
 .exb{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px}
 .exb svg{width:16px;height:16px}
+.card .ex{position:relative;padding:12px 48px 12px 14px}.card .exb{position:absolute;top:8px;right:8px;width:32px;min-height:32px;height:32px;padding:0;justify-content:center;border-radius:50%}.card .exb span{display:none}
 .foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .foot p{margin:0;color:var(--mute)}
 .badge{color:var(--okB);font-weight:700}
@@ -251,7 +253,7 @@ body.light .panel{box-shadow:0 1px 2px rgba(0,0,0,.04)}
 
 /* header without brand */
 .bar1{padding-block:10px;flex-wrap:nowrap;justify-content:space-between;gap:16px}
-.top .wrap{max-width:1360px}
+.top .wrap{max-width:1840px}
 .bar1 nav{padding:0;align-items:center;flex:0 1 auto;min-width:0;scrollbar-width:none;gap:2px}
 .bar1 nav::-webkit-scrollbar{display:none}
 .bar1 nav a{flex:none}
@@ -315,8 +317,8 @@ body.light select{border-radius:999px;background:#fff}
 body.light .panel{border:1px solid rgba(60,48,30,.06);border-radius:22px;box-shadow:0 1px 2px rgba(40,30,10,.04),0 10px 28px rgba(40,30,10,.06)}
 body.light .chip{background:#fff;border-radius:999px;padding:8px 14px}
 body.light .kick{color:#2a8c82}
-body.light ol.cards{gap:16px}
-body.light .card{--tint:#e6f4ef;--tk:#1f6f5c;background:var(--tint);border:0;box-shadow:none;border-radius:22px;padding:18px}
+body.light ol.cards{--gap:20px}
+body.light .card{--tint:#e6f4ef;--tk:#1f6f5c;background:var(--tint);border:0;box-shadow:none;border-radius:24px;padding:25px}
 body.light .cards li:nth-child(5n+2){--tint:#fdeee3;--tk:#a2582a}
 body.light .cards li:nth-child(5n+3){--tint:#efecfb;--tk:#5a4fa3}
 body.light .cards li:nth-child(5n+4){--tint:#e6f1fb;--tk:#2f6797}
@@ -1697,7 +1699,7 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('hashchange',render);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Music.stop();else if(B&&B.state==='play')Music.start()});
-addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Bài':String(Math.floor(x.id/PER)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Ví dụ':x.ex,'Nghĩa ví dụ':x.exv,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Bài':String(Math.floor(x.id/PER)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Ví dụ':x.ex,'Nghĩa ví dụ':x.exv,'Đã học':S.done[Math.floor(x.id/PER)+1]?'Có':'Chưa'}))));
 
 /* ---------- restore across republish ---------- */
 function start(d){
