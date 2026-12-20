@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rails English 500</title>
-<meta name="claude:search" content="Trò chơi phiêu lưu học 500 từ vựng tiếng Anh phỏng vấn Ruby on Rails. Người chơi đi theo con đường tới lâu đài cổ tích qua 50 chặng, học 10 từ mỗi chặng với phiên âm, phát âm, nghĩa và câu ví dụ, làm trắc nghiệm truyền thống, và đấu phép tính giờ giữa pháp sư pixel art và phù thủy độc dược trong khu rừng nắng. Giao diện kiểu game đối kháng với thanh phép, đồng hồ vòng tròn, combo và nhạc nền battle, tông màu truyện tranh trầm không viền đen.">
+<meta name="claude:search" content="Trò chơi phiêu lưu học 500 từ vựng tiếng Anh phỏng vấn Ruby on Rails. Người chơi đi theo con đường tới lâu đài cổ tích qua 20 chặng, học 25 từ mỗi chặng với phiên âm, phát âm, nghĩa và câu ví dụ, làm trắc nghiệm truyền thống, và đấu phép tính giờ giữa pháp sư pixel art và phù thủy độc dược trong khu rừng nắng. Giao diện kiểu game đối kháng với thanh phép, đồng hồ vòng tròn, combo và nhạc nền battle, tông màu truyện tranh trầm không viền đen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -85,10 +85,16 @@ main{padding-block:24px 56px}
 @media(max-width:700px){.region{grid-template-columns:auto minmax(0,1fr)}.nodes{grid-column:1/-1}}
 
 /* lesson */
-ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px}
+main.wrap{max-width:1360px}
+main>section:not(#v-hoc):not(#v-tu-vung){max-width:1080px;margin-inline:auto}
+ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:480px){ol.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:740px){ol.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:980px){ol.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1200px){ol.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:8px;align-items:start;padding:14px}
+.card>.n{grid-column:1;grid-row:1}.card>.snd{grid-column:2;grid-row:1;flex-direction:row}.card>div:not(.snd){grid-column:1/-1}
+.ex .exv{flex-basis:100%;font-style:normal;font-size:14px;opacity:.85}
+.vrow .vxv{font-style:normal;opacity:.9}
 .card .n{font-weight:800;font-size:13px;color:var(--gold);min-width:2ch;line-height:30px}
-.card h3{font-size:24px;overflow-wrap:anywhere}
+.card h3{font-size:21px;overflow-wrap:anywhere}
 .ipa{margin:2px 0 6px;color:var(--mute);font-family:"Lucida Sans Unicode","Segoe UI","Be Vietnam Pro",sans-serif}
 .vi{margin:0;font-weight:700}
 .hide .vi{filter:blur(6px);user-select:none;cursor:pointer}
@@ -97,7 +103,7 @@ ol.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 .ic{width:44px;padding:0;display:grid;place-items:center}
 .ic svg{width:20px;height:20px}
 .slow{font-size:13px}
-.ex{grid-column:1/-1;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-style:italic;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#dcd8cc}
+.ex{grid-column:1/-1;align-self:end;margin:4px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-style:italic;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#dcd8cc}
 .ex mark{background:none;color:var(--gold);font-style:normal;font-weight:700}
 .exb{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px}
 .exb svg{width:16px;height:16px}
@@ -381,6 +387,7 @@ body.light a.btnlink{background:#fff}
     <label>Phiên âm IPA<input name="ipa"></label>
     <label>Nghĩa tiếng Việt<input name="vi" required></label>
     <label>Câu ví dụ<textarea name="ex" rows="3" lang="en"></textarea></label>
+    <label>Nghĩa câu ví dụ<textarea name="exv" rows="2"></textarea></label>
     <p class="edo" id="edOrig"></p>
     <div class="tools"><button type="button" id="edReset">Khôi phục bản gốc</button><span class="sp"></span><button type="button" id="edCancel">Huỷ</button><button class="pri" type="submit">Lưu</button></div>
   </form>
@@ -392,534 +399,534 @@ body.light a.btnlink{background:#fff}
 {
 const RAW=`
 ##Mở đầu & làm quen
-Thank you for having me|ˈθæŋk juː fɚ ˈhæv.ɪŋ miː|cảm ơn vì đã mời tôi|Thank you for having me today, I'm happy to be here.
-nice to meet you|naɪs tə ˈmiːt juː|rất vui được gặp bạn|Nice to meet you, and thank you for your time.
-introduce myself|ˌɪn.trəˈduːs maɪˈself|giới thiệu bản thân|Let me briefly introduce myself.
-briefly|ˈbriːf.li|một cách ngắn gọn|I'll briefly explain what I did in my last job.
-walk you through|wɔːk juː ˈθruː|trình bày lần lượt cho bạn|Let me walk you through my last project.
-currently|ˈkɝː.ənt.li|hiện tại|I'm currently working as a software engineer.
-previously|ˈpriː.vi.əs.li|trước đây|Previously, I worked at a small agency for two years.
-based in|ˈbeɪst ɪn|sống, làm việc tại|I'm based in Ho Chi Minh City.
-position|pəˈzɪʃ.ən|vị trí công việc|I'm applying for the senior developer position.
-apply for|əˈplaɪ fɔːr|ứng tuyển vào|I decided to apply for this role after reading about your team.
-job description|ˈdʒɑːb dɪˌskrɪp.ʃən|mô tả công việc|The job description matches my experience very well.
-recruiter|rɪˈkruː.t̬ɚ|người tuyển dụng|The recruiter told me a little about your team.
-hiring manager|ˈhaɪ.rɪŋ ˌmæn.ɪ.dʒɚ|quản lý tuyển dụng|I'd love to know what the hiring manager expects from this role.
-interviewer|ˈɪn.t̬ɚ.vjuː.ɚ|người phỏng vấn|The interviewer asked me about my biggest challenge.
-candidate|ˈkæn.dɪ.dət|ứng viên|I believe I'm a strong candidate for this position.
-resume|ˈrez.ə.meɪ|hồ sơ xin việc (CV)|As you can see on my resume, I've worked on three large projects.
-cover letter|ˈkʌv.ɚ ˌlet̬.ɚ|thư xin việc|In my cover letter, I explained why I want to join your company.
-to be honest|tə bi ˈɑː.nɪst|thành thật mà nói|To be honest, I was a little nervous before this interview.
-nervous|ˈnɝː.vəs|lo lắng, hồi hộp|I feel a bit nervous, but I'm excited too.
-could you repeat that|kʊd juː rɪˈpiːt ðæt|bạn có thể nhắc lại không|Sorry, could you repeat that, please?
-clarify|ˈkler.ə.faɪ|làm rõ|Could you clarify what you mean by ownership?
-that's a great question|ðæts ə ˌɡreɪt ˈkwes.tʃən|câu hỏi rất hay|That's a great question, let me take a moment.
-let me think|let mi ˈθɪŋk|để tôi suy nghĩ|Let me think about the best example.
-in short|ɪn ˈʃɔːrt|tóm lại, nói ngắn gọn|In short, I enjoy building products that people use.
-appreciate|əˈpriː.ʃi.eɪt|trân trọng, cảm kích|I really appreciate the opportunity to talk with you.
+Thank you for having me|ˈθæŋk juː fɚ ˈhæv.ɪŋ miː|cảm ơn vì đã mời tôi|Thank you for having me today, I'm happy to be here.|Cảm ơn vì đã mời tôi hôm nay, tôi rất vui khi được ở đây.
+nice to meet you|naɪs tə ˈmiːt juː|rất vui được gặp bạn|Nice to meet you, and thank you for your time.|Rất vui được gặp anh chị, và cảm ơn anh chị đã dành thời gian.
+introduce myself|ˌɪn.trəˈduːs maɪˈself|giới thiệu bản thân|Let me briefly introduce myself.|Để tôi giới thiệu ngắn gọn về bản thân.
+briefly|ˈbriːf.li|một cách ngắn gọn|I'll briefly explain what I did in my last job.|Tôi sẽ giải thích ngắn gọn những gì tôi đã làm ở công việc trước.
+walk you through|wɔːk juː ˈθruː|trình bày lần lượt cho bạn|Let me walk you through my last project.|Để tôi trình bày lần lượt về dự án gần nhất của tôi.
+currently|ˈkɝː.ənt.li|hiện tại|I'm currently working as a software engineer.|Hiện tại tôi đang làm kỹ sư phần mềm.
+previously|ˈpriː.vi.əs.li|trước đây|Previously, I worked at a small agency for two years.|Trước đây, tôi từng làm ở một agency nhỏ trong hai năm.
+based in|ˈbeɪst ɪn|sống, làm việc tại|I'm based in Ho Chi Minh City.|Tôi sống và làm việc tại TP. Hồ Chí Minh.
+position|pəˈzɪʃ.ən|vị trí công việc|I'm applying for the senior developer position.|Tôi đang ứng tuyển vào vị trí senior developer.
+apply for|əˈplaɪ fɔːr|ứng tuyển vào|I decided to apply for this role after reading about your team.|Tôi quyết định ứng tuyển vào vai trò này sau khi tìm hiểu về đội ngũ của anh chị.
+job description|ˈdʒɑːb dɪˌskrɪp.ʃən|mô tả công việc|The job description matches my experience very well.|Mô tả công việc rất phù hợp với kinh nghiệm của tôi.
+recruiter|rɪˈkruː.t̬ɚ|người tuyển dụng|The recruiter told me a little about your team.|Nhà tuyển dụng đã chia sẻ với tôi đôi chút về đội của anh chị.
+hiring manager|ˈhaɪ.rɪŋ ˌmæn.ɪ.dʒɚ|quản lý tuyển dụng|I'd love to know what the hiring manager expects from this role.|Tôi muốn biết quản lý tuyển dụng kỳ vọng điều gì ở vai trò này.
+interviewer|ˈɪn.t̬ɚ.vjuː.ɚ|người phỏng vấn|The interviewer asked me about my biggest challenge.|Người phỏng vấn đã hỏi tôi về thử thách lớn nhất của tôi.
+candidate|ˈkæn.dɪ.dət|ứng viên|I believe I'm a strong candidate for this position.|Tôi tin mình là một ứng viên mạnh cho vị trí này.
+resume|ˈrez.ə.meɪ|hồ sơ xin việc (CV)|As you can see on my resume, I've worked on three large projects.|Như anh chị thấy trong CV của tôi, tôi đã tham gia ba dự án lớn.
+cover letter|ˈkʌv.ɚ ˌlet̬.ɚ|thư xin việc|In my cover letter, I explained why I want to join your company.|Trong thư xin việc, tôi đã giải thích lý do tôi muốn gia nhập công ty của anh chị.
+to be honest|tə bi ˈɑː.nɪst|thành thật mà nói|To be honest, I was a little nervous before this interview.|Thành thật mà nói, tôi hơi lo lắng trước buổi phỏng vấn này.
+nervous|ˈnɝː.vəs|lo lắng, hồi hộp|I feel a bit nervous, but I'm excited too.|Tôi hơi hồi hộp, nhưng cũng rất hào hứng.
+could you repeat that|kʊd juː rɪˈpiːt ðæt|bạn có thể nhắc lại không|Sorry, could you repeat that, please?|Xin lỗi, anh chị có thể nhắc lại giúp tôi được không?
+clarify|ˈkler.ə.faɪ|làm rõ|Could you clarify what you mean by ownership?|Anh chị có thể làm rõ ý của anh chị về "ownership" không?
+that's a great question|ðæts ə ˌɡreɪt ˈkwes.tʃən|câu hỏi rất hay|That's a great question, let me take a moment.|Câu hỏi rất hay, cho tôi một chút thời gian nhé.
+let me think|let mi ˈθɪŋk|để tôi suy nghĩ|Let me think about the best example.|Để tôi nghĩ xem ví dụ nào là tốt nhất.
+in short|ɪn ˈʃɔːrt|tóm lại, nói ngắn gọn|In short, I enjoy building products that people use.|Tóm lại, tôi thích xây dựng những sản phẩm mà mọi người thực sự sử dụng.
+appreciate|əˈpriː.ʃi.eɪt|trân trọng, cảm kích|I really appreciate the opportunity to talk with you.|Tôi thực sự trân trọng cơ hội được trao đổi với anh chị.
 ##Giới thiệu bản thân & kinh nghiệm
-background|ˈbæk.ɡraʊnd|nền tảng, xuất thân|My background is in back-end development with Ruby on Rails.
-work experience|wɜːrk ɪkˈspɪr.i.əns|kinh nghiệm làm việc|I have four years of work experience building web applications.
-hands-on|ˌhændzˈɑːn|thực chiến, trực tiếp làm|I have hands-on experience building products for real customers.
-proficient|prəˈfɪʃ.ənt|thành thạo|I'm proficient in Ruby on Rails and comfortable speaking English at work.
-specialize in|ˈspeʃ.ə.laɪz ɪn|chuyên về|I specialize in building online shopping platforms.
-years of experience|jɪrz əv ɪkˈspɪr.i.əns|số năm kinh nghiệm|I have five years of experience with Ruby on Rails.
-current role|ˈkɝː.ənt roʊl|vai trò hiện tại|In my current role, I lead a team of four people.
-previous company|ˈpriː.vi.əs ˈkʌm.pə.ni|công ty trước|At my previous company, I worked with clients from Europe.
-career path|kəˈrɪr pæθ|lộ trình sự nghiệp|My career path has always focused on web development.
-passionate|ˈpæʃ.ən.ət|đam mê|I'm passionate about writing clean, maintainable code.
-self-taught|ˌselfˈtɑːt|tự học|I'm a self-taught developer who started with online Ruby courses.
-degree|dɪˈɡriː|bằng cấp|I have a degree in Computer Science.
-major|ˈmeɪ.dʒɚ|chuyên ngành|My major at university was Software Engineering.
-graduate|ˈɡrædʒ.u.eɪt|tốt nghiệp|I graduated from university in 2020.
-internship|ˈɪn.tɝːn.ʃɪp|thực tập|I started my career with an internship at a local startup.
-freelance|ˈfriː.læns|làm tự do|I did freelance Rails projects for overseas clients for two years.
-outsourcing|ˈaʊt.sɔːr.sɪŋ|gia công phần mềm|I worked at an outsourcing company serving Japanese clients.
-product company|ˈprɑː.dʌkt ˈkʌm.pə.ni|công ty sản phẩm|I want to join a product company and grow with one product long term.
-startup|ˈstɑːrt.ʌp|công ty khởi nghiệp|At a startup, I learned to wear many hats.
-enterprise|ˈen.t̬ɚ.praɪz|doanh nghiệp lớn|I've also worked on enterprise systems with millions of records.
-domain|doʊˈmeɪn|lĩnh vực nghiệp vụ|I have strong knowledge of the logistics domain.
-e-commerce|ˈiːˌkɑː.mɝːs|thương mại điện tử|I built the checkout flow for an e-commerce platform.
-qualification|ˌkwɑː.lə.fɪˈkeɪ.ʃən|trình độ, bằng cấp chuyên môn|My qualifications include a degree in computer science.
-industry|ˈɪn.də.stri|ngành nghề|I have worked in the banking industry for three years.
-portfolio|pɔːrtˈfoʊ.li.oʊ|hồ sơ dự án|You can find my side projects in my portfolio on GitHub.
+background|ˈbæk.ɡraʊnd|nền tảng, xuất thân|My background is in back-end development with Ruby on Rails.|Nền tảng của tôi là phát triển back-end với Ruby on Rails.
+work experience|wɜːrk ɪkˈspɪr.i.əns|kinh nghiệm làm việc|I have four years of work experience building web applications.|Tôi có bốn năm kinh nghiệm làm việc xây dựng các ứng dụng web.
+hands-on|ˌhændzˈɑːn|thực chiến, trực tiếp làm|I have hands-on experience building products for real customers.|Tôi có kinh nghiệm thực chiến khi xây dựng sản phẩm cho khách hàng thật.
+proficient|prəˈfɪʃ.ənt|thành thạo|I'm proficient in Ruby on Rails and comfortable speaking English at work.|Tôi thành thạo Ruby on Rails và thoải mái giao tiếp bằng tiếng Anh trong công việc.
+specialize in|ˈspeʃ.ə.laɪz ɪn|chuyên về|I specialize in building online shopping platforms.|Tôi chuyên xây dựng các nền tảng mua sắm trực tuyến.
+years of experience|jɪrz əv ɪkˈspɪr.i.əns|số năm kinh nghiệm|I have five years of experience with Ruby on Rails.|Tôi có năm năm kinh nghiệm với Ruby on Rails.
+current role|ˈkɝː.ənt roʊl|vai trò hiện tại|In my current role, I lead a team of four people.|Ở vai trò hiện tại, tôi dẫn dắt một nhóm bốn người.
+previous company|ˈpriː.vi.əs ˈkʌm.pə.ni|công ty trước|At my previous company, I worked with clients from Europe.|Ở công ty trước, tôi làm việc với khách hàng đến từ châu Âu.
+career path|kəˈrɪr pæθ|lộ trình sự nghiệp|My career path has always focused on web development.|Lộ trình sự nghiệp của tôi luôn tập trung vào phát triển web.
+passionate|ˈpæʃ.ən.ət|đam mê|I'm passionate about writing clean, maintainable code.|Tôi đam mê viết code sạch và dễ bảo trì.
+self-taught|ˌselfˈtɑːt|tự học|I'm a self-taught developer who started with online Ruby courses.|Tôi là lập trình viên tự học, bắt đầu từ các khóa học Ruby trực tuyến.
+degree|dɪˈɡriː|bằng cấp|I have a degree in Computer Science.|Tôi có bằng cử nhân ngành Khoa học Máy tính.
+major|ˈmeɪ.dʒɚ|chuyên ngành|My major at university was Software Engineering.|Chuyên ngành của tôi ở đại học là Kỹ thuật Phần mềm.
+graduate|ˈɡrædʒ.u.eɪt|tốt nghiệp|I graduated from university in 2020.|Tôi tốt nghiệp đại học năm 2020.
+internship|ˈɪn.tɝːn.ʃɪp|thực tập|I started my career with an internship at a local startup.|Tôi bắt đầu sự nghiệp bằng kỳ thực tập tại một startup địa phương.
+freelance|ˈfriː.læns|làm tự do|I did freelance Rails projects for overseas clients for two years.|Tôi đã làm freelance các dự án Rails cho khách hàng nước ngoài trong hai năm.
+outsourcing|ˈaʊt.sɔːr.sɪŋ|gia công phần mềm|I worked at an outsourcing company serving Japanese clients.|Tôi từng làm ở một công ty gia công phần mềm phục vụ khách hàng Nhật Bản.
+product company|ˈprɑː.dʌkt ˈkʌm.pə.ni|công ty sản phẩm|I want to join a product company and grow with one product long term.|Tôi muốn gia nhập một công ty sản phẩm và gắn bó lâu dài để phát triển cùng một sản phẩm.
+startup|ˈstɑːrt.ʌp|công ty khởi nghiệp|At a startup, I learned to wear many hats.|Ở startup, tôi học được cách đảm nhận nhiều vai trò cùng lúc.
+enterprise|ˈen.t̬ɚ.praɪz|doanh nghiệp lớn|I've also worked on enterprise systems with millions of records.|Tôi cũng từng làm việc với các hệ thống doanh nghiệp lớn có hàng triệu bản ghi.
+domain|doʊˈmeɪn|lĩnh vực nghiệp vụ|I have strong knowledge of the logistics domain.|Tôi có kiến thức vững về lĩnh vực logistics.
+e-commerce|ˈiːˌkɑː.mɝːs|thương mại điện tử|I built the checkout flow for an e-commerce platform.|Tôi đã xây dựng luồng thanh toán cho một nền tảng thương mại điện tử.
+qualification|ˌkwɑː.lə.fɪˈkeɪ.ʃən|trình độ, bằng cấp chuyên môn|My qualifications include a degree in computer science.|Trình độ chuyên môn của tôi bao gồm bằng cử nhân khoa học máy tính.
+industry|ˈɪn.də.stri|ngành nghề|I have worked in the banking industry for three years.|Tôi đã làm việc trong ngành ngân hàng ba năm.
+portfolio|pɔːrtˈfoʊ.li.oʊ|hồ sơ dự án|You can find my side projects in my portfolio on GitHub.|Anh chị có thể xem các side project của tôi trong portfolio trên GitHub.
 ##Công việc hằng ngày
-responsibility|rɪˌspɑːn.səˈbɪl.ə.t̬i|trách nhiệm|My main responsibility was building new features for our mobile app.
-day-to-day|ˌdeɪ.təˈdeɪ|hằng ngày|My day-to-day work includes coding, reviewing and planning.
-routine|ruːˈtiːn|công việc thường lệ|My routine starts with a short team meeting.
-workload|ˈwɝːk.loʊd|khối lượng công việc|I can handle a heavy workload without losing focus.
-handle|ˈhæn.dəl|xử lý, đảm nhận|I handle most of the customer requests in our team.
-manage|ˈmæn.ɪdʒ|quản lý|I manage a small team of three developers.
-in charge of|ɪn ˈtʃɑːrdʒ əv|phụ trách|I was in charge of the payment feature.
-report to|rɪˈpɔːrt tuː|báo cáo cho (cấp trên)|I report to the head of engineering.
-work closely with|wɝːk ˈkloʊs.li wɪð|làm việc chặt chẽ với|I work closely with designers and product managers.
-client|ˈklaɪ.ənt|khách hàng (doanh nghiệp)|I often join calls with our clients in Japan.
-colleague|ˈkɑː.liːɡ|đồng nghiệp|My colleagues often ask me to look over their work.
-supervisor|ˈsuː.pɚ.vaɪ.zɚ|người giám sát, sếp trực tiếp|My supervisor gave me more responsibility after six months.
-department|dɪˈpɑːrt.mənt|phòng ban|I worked with the finance department on a reporting tool.
-duty|ˈduː.t̬i|nhiệm vụ|Training new team members was part of my duty.
-assignment|əˈsaɪn.mənt|việc được giao|Each assignment came with a clear goal.
-involve|ɪnˈvɑːlv|bao gồm, liên quan đến|The job involves a lot of communication with clients.
-take care of|teɪk ˈker əv|lo liệu, đảm đương|I take care of our releases every two weeks.
-deal with|ˈdiːl wɪð|giải quyết, xử lý|I deal with urgent problems reported by users.
-support|səˈpɔːrt|hỗ trợ|I support the sales team with technical questions.
-on a daily basis|ɑːn ə ˈdeɪ.li ˌbeɪ.sɪs|hằng ngày|I use English on a daily basis with my team.
-attend|əˈtend|tham dự|I attend weekly meetings with the product team.
-prepare|prɪˈper|chuẩn bị|I prepare a demo for our clients at the end of each month.
-update|ʌpˈdeɪt|cập nhật|I update the team on my work every morning.
-check in with|ˈtʃek ɪn wɪð|trao đổi định kỳ với|I check in with my manager once a week.
-workflow|ˈwɝːk.floʊ|quy trình làm việc|We changed our workflow to reduce waiting time.
+responsibility|rɪˌspɑːn.səˈbɪl.ə.t̬i|trách nhiệm|My main responsibility was building new features for our mobile app.|Trách nhiệm chính của tôi là xây dựng các tính năng mới cho ứng dụng di động của chúng tôi.
+day-to-day|ˌdeɪ.təˈdeɪ|hằng ngày|My day-to-day work includes coding, reviewing and planning.|Công việc hằng ngày của tôi gồm viết code, review và lên kế hoạch.
+routine|ruːˈtiːn|công việc thường lệ|My routine starts with a short team meeting.|Công việc thường lệ của tôi bắt đầu bằng một buổi họp nhóm ngắn.
+workload|ˈwɝːk.loʊd|khối lượng công việc|I can handle a heavy workload without losing focus.|Tôi có thể xử lý khối lượng công việc lớn mà không mất tập trung.
+handle|ˈhæn.dəl|xử lý, đảm nhận|I handle most of the customer requests in our team.|Tôi xử lý phần lớn các yêu cầu của khách hàng trong nhóm.
+manage|ˈmæn.ɪdʒ|quản lý|I manage a small team of three developers.|Tôi quản lý một nhóm nhỏ gồm ba lập trình viên.
+in charge of|ɪn ˈtʃɑːrdʒ əv|phụ trách|I was in charge of the payment feature.|Tôi phụ trách tính năng thanh toán.
+report to|rɪˈpɔːrt tuː|báo cáo cho (cấp trên)|I report to the head of engineering.|Tôi báo cáo cho trưởng bộ phận kỹ thuật.
+work closely with|wɝːk ˈkloʊs.li wɪð|làm việc chặt chẽ với|I work closely with designers and product managers.|Tôi làm việc chặt chẽ với designer và product manager.
+client|ˈklaɪ.ənt|khách hàng (doanh nghiệp)|I often join calls with our clients in Japan.|Tôi thường tham gia các cuộc gọi với khách hàng của chúng tôi ở Nhật.
+colleague|ˈkɑː.liːɡ|đồng nghiệp|My colleagues often ask me to look over their work.|Các đồng nghiệp thường nhờ tôi xem lại công việc của họ.
+supervisor|ˈsuː.pɚ.vaɪ.zɚ|người giám sát, sếp trực tiếp|My supervisor gave me more responsibility after six months.|Sếp trực tiếp của tôi đã giao thêm trách nhiệm cho tôi sau sáu tháng.
+department|dɪˈpɑːrt.mənt|phòng ban|I worked with the finance department on a reporting tool.|Tôi đã làm việc với phòng tài chính để xây dựng một công cụ báo cáo.
+duty|ˈduː.t̬i|nhiệm vụ|Training new team members was part of my duty.|Đào tạo các thành viên mới là một phần nhiệm vụ của tôi.
+assignment|əˈsaɪn.mənt|việc được giao|Each assignment came with a clear goal.|Mỗi việc được giao đều có một mục tiêu rõ ràng.
+involve|ɪnˈvɑːlv|bao gồm, liên quan đến|The job involves a lot of communication with clients.|Công việc này bao gồm rất nhiều giao tiếp với khách hàng.
+take care of|teɪk ˈker əv|lo liệu, đảm đương|I take care of our releases every two weeks.|Tôi lo liệu việc phát hành phiên bản mới của chúng tôi mỗi hai tuần.
+deal with|ˈdiːl wɪð|giải quyết, xử lý|I deal with urgent problems reported by users.|Tôi xử lý các vấn đề khẩn cấp do người dùng báo lại.
+support|səˈpɔːrt|hỗ trợ|I support the sales team with technical questions.|Tôi hỗ trợ đội kinh doanh các câu hỏi về kỹ thuật.
+on a daily basis|ɑːn ə ˈdeɪ.li ˌbeɪ.sɪs|hằng ngày|I use English on a daily basis with my team.|Tôi dùng tiếng Anh hằng ngày với nhóm của mình.
+attend|əˈtend|tham dự|I attend weekly meetings with the product team.|Tôi tham dự các buổi họp hằng tuần với nhóm sản phẩm.
+prepare|prɪˈper|chuẩn bị|I prepare a demo for our clients at the end of each month.|Tôi chuẩn bị bản demo cho khách hàng vào cuối mỗi tháng.
+update|ʌpˈdeɪt|cập nhật|I update the team on my work every morning.|Mỗi sáng tôi cập nhật cho nhóm về công việc của mình.
+check in with|ˈtʃek ɪn wɪð|trao đổi định kỳ với|I check in with my manager once a week.|Tôi trao đổi định kỳ với quản lý của mình mỗi tuần một lần.
+workflow|ˈwɝːk.floʊ|quy trình làm việc|We changed our workflow to reduce waiting time.|Chúng tôi đã thay đổi quy trình làm việc để giảm thời gian chờ đợi.
 ##Động từ kể thành tích (1)
-develop|dɪˈvel.əp|phát triển|I helped develop a booking system from scratch.
-build|bɪld|xây dựng|I like to build internal tools that save the team hours every week.
-design|dɪˈzaɪn|thiết kế|I helped design the new booking flow for our customers.
-implement|ˈɪm.plə.ment|triển khai, hiện thực|I implemented a new search feature that users loved.
-establish|ɪˈstæb.lɪʃ|thiết lập, xây dựng|I established a weekly knowledge-sharing session in our team.
-lead|liːd|dẫn dắt|I lead a team of three developers.
-launch|lɑːntʃ|ra mắt|We launched the new mobile app in three months.
-deliver|dɪˈlɪv.ɚ|bàn giao|I always deliver features on time.
-optimize|ˈɑːp.tə.maɪz|tối ưu|I optimized the reports page so it loads in one second.
-improve|ɪmˈpruːv|cải thiện|I improved page load time by 50 percent.
-reduce|rɪˈduːs|giảm|We managed to reduce server costs by 30 percent.
-increase|ɪnˈkriːs|tăng|The new checkout helped increase conversion by 15 percent.
-migrate|ˈmaɪ.ɡreɪt|chuyển đổi hệ thống|I helped migrate our old system to a new platform.
-upgrade|ʌpˈɡreɪd|nâng cấp|I upgraded our main application without any downtime.
-automate|ˈɑː.t̬ə.meɪt|tự động hóa|I automated the weekly report generation.
-streamline|ˈstriːm.laɪn|tinh gọn|We streamlined the onboarding process for new developers.
-integrate|ˈɪn.t̬ə.ɡreɪt|tích hợp|I integrated an online payment service into our app.
-maintain|meɪnˈteɪn|bảo trì|I maintain several older applications for our clients.
-troubleshoot|ˈtrʌb.əl.ʃuːt|xử lý sự cố|I troubleshoot problems quickly by checking the data step by step.
-accomplish|əˈkɑːm.plɪʃ|hoàn thành, đạt được|We accomplished our goal two weeks early.
-resolve|rɪˈzɑːlv|giải quyết|I resolved more than one hundred customer issues last quarter.
-mentor|ˈmen.tɔːr|kèm cặp|I mentor junior developers on testing and code quality.
-collaborate|kəˈlæb.ə.reɪt|hợp tác|I collaborate closely with designers and product managers.
-contribute|kənˈtrɪb.juːt|đóng góp|I contribute to open-source projects in my free time.
-initiate|ɪˈnɪʃ.i.eɪt|khởi xướng|I helped initiate the move to automated testing.
+develop|dɪˈvel.əp|phát triển|I helped develop a booking system from scratch.|Tôi đã giúp phát triển một hệ thống đặt chỗ từ đầu.
+build|bɪld|xây dựng|I like to build internal tools that save the team hours every week.|Tôi thích xây dựng các công cụ nội bộ giúp cả nhóm tiết kiệm hàng giờ mỗi tuần.
+design|dɪˈzaɪn|thiết kế|I helped design the new booking flow for our customers.|Tôi đã giúp thiết kế luồng đặt chỗ mới cho khách hàng của chúng tôi.
+implement|ˈɪm.plə.ment|triển khai, hiện thực|I implemented a new search feature that users loved.|Tôi đã triển khai một tính năng tìm kiếm mới được người dùng rất yêu thích.
+establish|ɪˈstæb.lɪʃ|thiết lập, xây dựng|I established a weekly knowledge-sharing session in our team.|Tôi đã thiết lập một buổi chia sẻ kiến thức hằng tuần trong nhóm.
+lead|liːd|dẫn dắt|I lead a team of three developers.|Tôi dẫn dắt một nhóm ba lập trình viên.
+launch|lɑːntʃ|ra mắt|We launched the new mobile app in three months.|Chúng tôi đã ra mắt ứng dụng di động mới trong ba tháng.
+deliver|dɪˈlɪv.ɚ|bàn giao|I always deliver features on time.|Tôi luôn bàn giao tính năng đúng hạn.
+optimize|ˈɑːp.tə.maɪz|tối ưu|I optimized the reports page so it loads in one second.|Tôi đã tối ưu trang báo cáo để nó tải trong một giây.
+improve|ɪmˈpruːv|cải thiện|I improved page load time by 50 percent.|Tôi đã cải thiện thời gian tải trang lên 50 phần trăm.
+reduce|rɪˈduːs|giảm|We managed to reduce operating costs by 30 percent.|Chúng tôi đã giảm được 30% chi phí vận hành.
+increase|ɪnˈkriːs|tăng|The new checkout helped increase conversion by 15 percent.|Quy trình thanh toán mới đã giúp tăng tỷ lệ chuyển đổi thêm 15 phần trăm.
+migrate|ˈmaɪ.ɡreɪt|chuyển đổi hệ thống|I helped migrate our old system to a new platform.|Tôi đã giúp chuyển hệ thống cũ của chúng tôi sang một nền tảng mới.
+upgrade|ʌpˈɡreɪd|nâng cấp|I upgraded our main application without any downtime.|Tôi đã nâng cấp ứng dụng chính của chúng tôi mà không có thời gian ngừng hoạt động nào.
+automate|ˈɑː.t̬ə.meɪt|tự động hóa|I automated the weekly report generation.|Tôi đã tự động hóa việc tạo báo cáo hằng tuần.
+streamline|ˈstriːm.laɪn|tinh gọn|We streamlined the onboarding process for new developers.|Chúng tôi đã tinh gọn quy trình onboarding cho lập trình viên mới.
+integrate|ˈɪn.t̬ə.ɡreɪt|tích hợp|I integrated an online payment service into our app.|Tôi đã tích hợp một dịch vụ thanh toán trực tuyến vào ứng dụng của chúng tôi.
+maintain|meɪnˈteɪn|bảo trì|I maintain several older applications for our clients.|Tôi bảo trì một số ứng dụng cũ cho khách hàng của chúng tôi.
+troubleshoot|ˈtrʌb.əl.ʃuːt|xử lý sự cố|I troubleshoot problems quickly by checking the data step by step.|Tôi xử lý sự cố nhanh chóng bằng cách kiểm tra dữ liệu từng bước một.
+accomplish|əˈkɑːm.plɪʃ|hoàn thành, đạt được|We accomplished our goal two weeks early.|Chúng tôi đã hoàn thành mục tiêu sớm hai tuần.
+resolve|rɪˈzɑːlv|giải quyết|I resolved more than one hundred customer issues last quarter.|Quý trước tôi đã giải quyết hơn một trăm vấn đề của khách hàng.
+mentor|ˈmen.tɔːr|kèm cặp|I mentor junior developers on testing and code quality.|Tôi kèm cặp các lập trình viên junior về testing và chất lượng code.
+collaborate|kəˈlæb.ə.reɪt|hợp tác|I collaborate closely with designers and product managers.|Tôi hợp tác chặt chẽ với designer và product manager.
+contribute|kənˈtrɪb.juːt|đóng góp|I contribute to open-source projects in my free time.|Tôi đóng góp cho các dự án mã nguồn mở vào thời gian rảnh.
+initiate|ɪˈnɪʃ.i.eɪt|khởi xướng|I helped initiate the move to automated testing.|Tôi đã giúp khởi xướng việc chuyển sang kiểm thử tự động.
 ##Động từ kể thành tích (2)
-spearhead|ˈspɪr.hed|đi đầu|I spearheaded the adoption of Hotwire in our team.
-drive|draɪv|thúc đẩy|I helped drive the effort to improve product quality.
-own|oʊn|chịu trách nhiệm chính|I own the payment feature from planning to launch.
-revamp|ˌriːˈvæmp|làm mới|We decided to revamp the admin dashboard.
-restructure|ˌriːˈstrʌk.tʃɚ|tái cấu trúc|I restructured our team's work into clear areas of ownership.
-accelerate|əkˈsel.ə.reɪt|tăng tốc|Automated tests helped accelerate our release cycle.
-enhance|ɪnˈhæns|nâng cao|I enhanced the search with filters and sorting.
-complete|kəmˈpliːt|hoàn tất|I completed the project before the deadline.
-coordinate|koʊˈɔːr.dən.eɪt|điều phối|I coordinate with the mobile team on every release.
-facilitate|fəˈsɪl.ə.teɪt|hỗ trợ, tạo điều kiện|I facilitate our weekly tech-sharing sessions.
-oversee|ˌoʊ.vɚˈsiː|giám sát|I oversee the database migration project.
-analyze|ˈæn.əl.aɪz|phân tích|I analyze user data to find out why people leave the app.
-evaluate|ɪˈvæl.ju.eɪt|đánh giá|We had to evaluate three different tools before choosing one.
-identify|aɪˈden.t̬ə.faɪ|xác định|I was the first to identify the root cause of the outage.
-propose|prəˈpoʊz|đề xuất|I proposed a caching strategy that cut response time in half.
-negotiate|nəˈɡoʊ.ʃi.eɪt|đàm phán|I had to negotiate the scope with stakeholders to meet the deadline.
-prioritize|praɪˈɔːr.ə.taɪz|ưu tiên|I prioritize tasks based on business impact.
-document|ˈdɑː.kjə.ment|viết tài liệu|I document our release process for the whole team.
-standardize|ˈstæn.dɚ.daɪz|chuẩn hóa|We decided to standardize the way we report problems.
-simplify|ˈsɪm.plə.faɪ|đơn giản hóa|I worked to simplify a complicated pricing system.
-transform|trænsˈfɔːrm|chuyển đổi|We transformed a manual process into an automated workflow.
-achieve|əˈtʃiːv|đạt được|We were able to achieve 99.9 percent uptime.
-exceed|ɪkˈsiːd|vượt|Our new release managed to exceed the performance targets.
-consolidate|kənˈsɑː.lə.deɪt|hợp nhất|I helped consolidate three similar services into one.
-adopt|əˈdɑːpt|áp dụng|The team decided to adopt a new code style guide after my proposal.
+spearhead|ˈspɪr.hed|đi đầu|I spearheaded a new mentoring program in our team.|Tôi đã đi đầu trong việc xây dựng chương trình kèm cặp mới ở nhóm mình.
+drive|draɪv|thúc đẩy|I helped drive the effort to improve product quality.|Tôi đã giúp thúc đẩy nỗ lực cải thiện chất lượng sản phẩm.
+own|oʊn|chịu trách nhiệm chính|I own the payment feature from planning to launch.|Tôi chịu trách nhiệm chính cho tính năng thanh toán, từ lên kế hoạch đến ra mắt.
+revamp|ˌriːˈvæmp|làm mới|We decided to revamp the admin dashboard.|Chúng tôi quyết định làm mới trang quản trị.
+restructure|ˌriːˈstrʌk.tʃɚ|tái cấu trúc|I restructured our team's work into clear areas of ownership.|Tôi đã tái cấu trúc công việc của nhóm thành các mảng trách nhiệm rõ ràng.
+accelerate|əkˈsel.ə.reɪt|tăng tốc|Automated tests helped accelerate our release cycle.|Các bài kiểm thử tự động đã giúp tăng tốc chu kỳ phát hành của chúng tôi.
+enhance|ɪnˈhæns|nâng cao|I enhanced the search with filters and sorting.|Tôi đã nâng cao tính năng tìm kiếm bằng bộ lọc và sắp xếp.
+complete|kəmˈpliːt|hoàn tất|I completed the project before the deadline.|Tôi đã hoàn tất dự án trước hạn chót.
+coordinate|koʊˈɔːr.dən.eɪt|điều phối|I coordinate with the mobile team on every release.|Tôi điều phối với nhóm mobile trong mỗi lần phát hành.
+facilitate|fəˈsɪl.ə.teɪt|hỗ trợ, tạo điều kiện|I facilitate our weekly tech-sharing sessions.|Tôi hỗ trợ tổ chức các buổi chia sẻ kỹ thuật hằng tuần của chúng tôi.
+oversee|ˌoʊ.vɚˈsiː|giám sát|I oversee the move to our new office system.|Tôi giám sát việc chuyển sang hệ thống văn phòng mới của công ty.
+analyze|ˈæn.əl.aɪz|phân tích|I analyze user data to find out why people leave the app.|Tôi phân tích dữ liệu người dùng để tìm hiểu lý do mọi người rời bỏ ứng dụng.
+evaluate|ɪˈvæl.ju.eɪt|đánh giá|We had to evaluate three different tools before choosing one.|Chúng tôi phải đánh giá ba công cụ khác nhau trước khi chọn một công cụ.
+identify|aɪˈden.t̬ə.faɪ|xác định|I was the first to identify the root cause of the problem.|Tôi là người đầu tiên xác định được nguyên nhân gốc của vấn đề.
+propose|prəˈpoʊz|đề xuất|I proposed a caching strategy that cut response time in half.|Tôi đã đề xuất một chiến lược caching giúp giảm một nửa thời gian phản hồi.
+negotiate|nəˈɡoʊ.ʃi.eɪt|đàm phán|I had to negotiate the scope with stakeholders to meet the deadline.|Tôi phải đàm phán phạm vi công việc với các bên liên quan để kịp hạn chót.
+prioritize|praɪˈɔːr.ə.taɪz|ưu tiên|I prioritize tasks based on business impact.|Tôi ưu tiên các công việc dựa trên tác động đến kinh doanh.
+document|ˈdɑː.kjə.ment|viết tài liệu|I document our release process for the whole team.|Tôi viết tài liệu về quy trình phát hành cho cả nhóm.
+standardize|ˈstæn.dɚ.daɪz|chuẩn hóa|We decided to standardize the way we report problems.|Chúng tôi quyết định chuẩn hóa cách báo cáo vấn đề.
+simplify|ˈsɪm.plə.faɪ|đơn giản hóa|I worked to simplify a complicated pricing system.|Tôi đã nỗ lực đơn giản hóa một hệ thống giá phức tạp.
+transform|trænsˈfɔːrm|chuyển đổi|We transformed a manual process into an automated workflow.|Chúng tôi đã chuyển một quy trình thủ công thành một workflow tự động.
+achieve|əˈtʃiːv|đạt được|We were able to achieve 99.9 percent uptime.|Chúng tôi đã đạt được 99,9 phần trăm thời gian hoạt động.
+exceed|ɪkˈsiːd|vượt|Our new release managed to exceed the performance targets.|Bản phát hành mới của chúng tôi đã vượt các mục tiêu về hiệu năng.
+consolidate|kənˈsɑː.lə.deɪt|hợp nhất|I helped consolidate three similar services into one.|Tôi đã giúp hợp nhất ba dịch vụ tương tự thành một.
+adopt|əˈdɑːpt|áp dụng|The team decided to adopt a new code style guide after my proposal.|Sau đề xuất của tôi, nhóm đã quyết định áp dụng một bộ quy chuẩn code mới.
 ##Tính từ mô tả bản thân
-reliable|rɪˈlaɪ.ə.bəl|đáng tin cậy|My manager describes me as reliable under pressure.
-detail-oriented|ˈdiː.teɪl ˈɔːr.i.en.t̬ɪd|chú ý chi tiết|I'm detail-oriented, especially when reviewing code.
-proactive|ˌproʊˈæk.tɪv|chủ động|I'm proactive about fixing problems before they grow.
-adaptable|əˈdæp.tə.bəl|thích nghi tốt|I'm adaptable and can learn new tools quickly.
-fast learner|fæst ˈlɝː.nɚ|người học nhanh|I'm a fast learner; I picked up GraphQL in two weeks.
-self-motivated|ˌselfˈmoʊ.t̬ə.veɪ.t̬ɪd|tự tạo động lực|I'm self-motivated and enjoy working remotely.
-result-driven|rɪˈzʌlt ˈdrɪv.ən|hướng kết quả|I'm result-driven and focus on business impact.
-analytical|ˌæn.əˈlɪt̬.ɪ.kəl|có tư duy phân tích|My analytical skills help me find the real cause of a problem.
-team player|tiːm ˈpleɪ.ɚ|người làm việc nhóm tốt|I'm a team player who enjoys helping others.
-dedicated|ˈded.ə.keɪ.t̬ɪd|tận tâm|I'm dedicated to delivering high-quality work.
-resourceful|rɪˈsɔːrs.fəl|tháo vát|I'm resourceful when solving problems with limited time.
-organized|ˈɔːr.ɡən.aɪzd|ngăn nắp|I stay organized by breaking big tasks into small ones.
-curious|ˈkjʊr.i.əs|ham học hỏi|I'm curious about how things work under the hood.
-open-minded|ˌoʊ.pənˈmaɪn.dɪd|cởi mở|I'm open-minded about other people's ideas in code reviews.
-accountable|əˈkaʊn.t̬ə.bəl|có trách nhiệm giải trình|I hold myself accountable for the code I ship.
-responsible|rɪˈspɑːn.sə.bəl|có trách nhiệm|I was responsible for the entire checkout flow.
-persistent|pɚˈsɪs.tənt|kiên trì|I'm persistent when a problem is hard to solve.
-creative|kriˈeɪ.t̬ɪv|sáng tạo|I found a creative way to cut our costs in half.
-articulate|ɑːrˈtɪk.jə.lət|diễn đạt rõ ràng|I'm articulate when explaining technical ideas to non-technical people.
-independent|ˌɪn.dɪˈpen.dənt|độc lập|I'm independent and can work with little supervision.
-versatile|ˈvɝː.sə.t̬əl|đa năng|I'm versatile and can work on both backend and frontend.
-pragmatic|præɡˈmæt̬.ɪk|thực tế|I take a pragmatic approach and avoid over-engineering.
-humble|ˈhʌm.bəl|khiêm tốn|I stay humble and keep learning from my teammates.
-ambitious|æmˈbɪʃ.əs|có hoài bão|I'm ambitious and want to become a tech lead.
-solution-oriented|səˈluː.ʃən ˈɔːr.i.en.t̬ɪd|hướng giải pháp|I'm solution-oriented, not just focused on problems.
+reliable|rɪˈlaɪ.ə.bəl|đáng tin cậy|My manager describes me as reliable under pressure.|Quản lý của tôi nhận xét rằng tôi là người đáng tin cậy ngay cả khi chịu áp lực.
+detail-oriented|ˈdiː.teɪl ˈɔːr.i.en.t̬ɪd|chú ý chi tiết|I'm detail-oriented, especially when reviewing code.|Tôi là người chú ý chi tiết, đặc biệt là khi review code.
+proactive|ˌproʊˈæk.tɪv|chủ động|I'm proactive about fixing problems before they grow.|Tôi chủ động xử lý vấn đề trước khi chúng trở nên nghiêm trọng hơn.
+adaptable|əˈdæp.tə.bəl|thích nghi tốt|I'm adaptable and can learn new tools quickly.|Tôi thích nghi tốt và có thể học các công cụ mới rất nhanh.
+fast learner|fæst ˈlɝː.nɚ|người học nhanh|I'm a fast learner; I picked up a new language in two weeks.|Tôi là người học nhanh, tôi đã nắm được một ngôn ngữ lập trình mới chỉ trong hai tuần.
+self-motivated|ˌselfˈmoʊ.t̬ə.veɪ.t̬ɪd|tự tạo động lực|I'm self-motivated and enjoy working remotely.|Tôi tự tạo động lực cho bản thân và thích làm việc từ xa.
+result-driven|rɪˈzʌlt ˈdrɪv.ən|hướng kết quả|I'm result-driven and focus on business impact.|Tôi hướng đến kết quả và luôn tập trung vào tác động đối với doanh nghiệp.
+analytical|ˌæn.əˈlɪt̬.ɪ.kəl|có tư duy phân tích|My analytical skills help me find the real cause of a problem.|Kỹ năng phân tích giúp tôi tìm ra nguyên nhân thực sự của vấn đề.
+team player|tiːm ˈpleɪ.ɚ|người làm việc nhóm tốt|I'm a team player who enjoys helping others.|Tôi là người làm việc nhóm tốt và thích giúp đỡ người khác.
+dedicated|ˈded.ə.keɪ.t̬ɪd|tận tâm|I'm dedicated to delivering high-quality work.|Tôi tận tâm với việc tạo ra sản phẩm chất lượng cao.
+resourceful|rɪˈsɔːrs.fəl|tháo vát|I'm resourceful when solving problems with limited time.|Tôi khá tháo vát khi giải quyết vấn đề trong thời gian hạn hẹp.
+organized|ˈɔːr.ɡən.aɪzd|ngăn nắp|I stay organized by breaking big tasks into small ones.|Tôi giữ mọi thứ ngăn nắp bằng cách chia các việc lớn thành những việc nhỏ.
+curious|ˈkjʊr.i.əs|ham học hỏi|I'm curious about how things work under the hood.|Tôi luôn ham học hỏi về cách mọi thứ vận hành bên dưới.
+open-minded|ˌoʊ.pənˈmaɪn.dɪd|cởi mở|I'm open-minded about other people's ideas in code reviews.|Tôi cởi mở với ý tưởng của người khác trong các buổi code review.
+accountable|əˈkaʊn.t̬ə.bəl|có trách nhiệm giải trình|I hold myself accountable for the code I ship.|Tôi tự chịu trách nhiệm giải trình về đoạn code mà mình release.
+responsible|rɪˈspɑːn.sə.bəl|có trách nhiệm|I was responsible for the entire checkout flow.|Tôi chịu trách nhiệm toàn bộ luồng thanh toán (checkout).
+persistent|pɚˈsɪs.tənt|kiên trì|I'm persistent when a problem is hard to solve.|Tôi kiên trì khi gặp một vấn đề khó giải quyết.
+creative|kriˈeɪ.t̬ɪv|sáng tạo|I found a creative way to cut our costs in half.|Tôi đã tìm ra một cách sáng tạo để cắt giảm một nửa chi phí của chúng tôi.
+articulate|ɑːrˈtɪk.jə.lət|diễn đạt rõ ràng|I'm articulate when explaining technical ideas to non-technical people.|Tôi diễn đạt rõ ràng khi giải thích các ý tưởng kỹ thuật cho người không chuyên.
+independent|ˌɪn.dɪˈpen.dənt|độc lập|I'm independent and can work with little supervision.|Tôi làm việc độc lập và có thể làm với rất ít sự giám sát.
+versatile|ˈvɝː.sə.t̬əl|đa năng|I'm versatile and can switch between different kinds of tasks easily.|Tôi khá đa năng và có thể chuyển đổi giữa nhiều loại công việc khác nhau một cách dễ dàng.
+pragmatic|præɡˈmæt̬.ɪk|thực tế|I take a pragmatic approach and avoid over-engineering.|Tôi tiếp cận vấn đề một cách thực tế và tránh over-engineering.
+humble|ˈhʌm.bəl|khiêm tốn|I stay humble and keep learning from my teammates.|Tôi luôn khiêm tốn và tiếp tục học hỏi từ các đồng nghiệp.
+ambitious|æmˈbɪʃ.əs|có hoài bão|I'm ambitious and want to become a tech lead.|Tôi có hoài bão và muốn trở thành tech lead.
+solution-oriented|səˈluː.ʃən ˈɔːr.i.en.t̬ɪd|hướng giải pháp|I'm solution-oriented, not just focused on problems.|Tôi hướng đến giải pháp chứ không chỉ tập trung vào vấn đề.
 ##Kỹ năng mềm
-communication|kəˌmjuː.nəˈkeɪ.ʃən|giao tiếp|Clear communication helps avoid misunderstandings in remote teams.
-teamwork|ˈtiːm.wɝːk|làm việc nhóm|Good teamwork helped us deliver the project on time.
-leadership|ˈliː.dɚ.ʃɪp|lãnh đạo|I showed leadership by guiding the team through a difficult release.
-problem-solving|ˈprɑː.bləm ˌsɑːl.vɪŋ|giải quyết vấn đề|Problem-solving is the part of the job I enjoy most.
-critical thinking|ˈkrɪt̬.ɪ.kəl ˈθɪŋ.kɪŋ|tư duy phản biện|Critical thinking helps me question requirements when needed.
-time management|taɪm ˈmæn.ɪdʒ.mənt|quản lý thời gian|Good time management lets me balance new work and urgent fixes.
-ownership|ˈoʊ.nɚ.ʃɪp|tinh thần làm chủ|I take ownership of my features after they are released.
-mentorship|ˈmen.tɔːr.ʃɪp|sự kèm cặp|Mentorship from senior developers helped me grow quickly.
-empathy|ˈem.pə.θi|sự đồng cảm|Empathy helps me understand users' problems.
-conflict resolution|ˈkɑːn.flɪkt ˌrez.əˈluː.ʃən|giải quyết mâu thuẫn|For conflict resolution, I focus on facts, not people.
-decision-making|dɪˈsɪʒ.ən ˌmeɪ.kɪŋ|ra quyết định|I base my decision-making on data, not assumptions.
-stakeholder|ˈsteɪkˌhoʊl.dɚ|các bên liên quan|I update every stakeholder regularly on project progress.
-cross-functional|ˌkrɑːsˈfʌŋk.ʃən.əl|liên phòng ban|I worked in a cross-functional team with designers and QA.
-feedback|ˈfiːd.bæk|phản hồi|I welcome feedback and use it to improve.
-constructive|kənˈstrʌk.tɪv|mang tính xây dựng|I try to give constructive comments in code reviews.
-growth mindset|ɡroʊθ ˈmaɪnd.set|tư duy phát triển|A growth mindset helps me treat mistakes as lessons.
-work ethic|wɝːk ˈeθ.ɪk|đạo đức nghề nghiệp|I have a strong work ethic and always keep my commitments.
-initiative|ɪˈnɪʃ.ə.t̬ɪv|sự chủ động|I took the initiative to write documentation for new members.
-transparency|trænˈsper.ən.si|sự minh bạch|I value transparency, so I report risks early.
-trust|trʌst|sự tin tưởng|Building trust with the team takes time and consistency.
-active listening|ˈæk.tɪv ˈlɪs.ən.ɪŋ|lắng nghe chủ động|Active listening helps me understand what clients really need.
-multitasking|ˌmʌl.t̬iˈtæs.kɪŋ|làm nhiều việc cùng lúc|I avoid too much multitasking and focus on one task at a time.
-presentation skills|ˌprez.ənˈteɪ.ʃən skɪlz|kỹ năng thuyết trình|I improved my presentation skills by giving tech talks.
-emotional intelligence|ɪˈmoʊ.ʃən.əl ɪnˈtel.ə.dʒəns|trí tuệ cảm xúc|Emotional intelligence helps me work well under stress.
-continuous learning|kənˈtɪn.ju.əs ˈlɝː.nɪŋ|học hỏi liên tục|I believe in continuous learning, so I read something new every week.
+communication|kəˌmjuː.nəˈkeɪ.ʃən|giao tiếp|Clear communication helps avoid misunderstandings in remote teams.|Giao tiếp rõ ràng giúp tránh hiểu lầm trong các nhóm làm việc từ xa.
+teamwork|ˈtiːm.wɝːk|làm việc nhóm|Good teamwork helped us deliver the project on time.|Làm việc nhóm tốt đã giúp chúng tôi giao dự án đúng hạn.
+leadership|ˈliː.dɚ.ʃɪp|lãnh đạo|I showed leadership by guiding the team through a difficult release.|Tôi đã thể hiện khả năng lãnh đạo khi dẫn dắt cả nhóm vượt qua một đợt release khó khăn.
+problem-solving|ˈprɑː.bləm ˌsɑːl.vɪŋ|giải quyết vấn đề|Problem-solving is the part of the job I enjoy most.|Giải quyết vấn đề là phần công việc mà tôi thích nhất.
+critical thinking|ˈkrɪt̬.ɪ.kəl ˈθɪŋ.kɪŋ|tư duy phản biện|Critical thinking helps me question requirements when needed.|Tư duy phản biện giúp tôi đặt câu hỏi về các yêu cầu khi cần thiết.
+time management|taɪm ˈmæn.ɪdʒ.mənt|quản lý thời gian|Good time management lets me balance new work and urgent fixes.|Quản lý thời gian tốt giúp tôi cân bằng giữa việc mới và các bản sửa lỗi khẩn cấp.
+ownership|ˈoʊ.nɚ.ʃɪp|tinh thần làm chủ|I take ownership of my features after they are released.|Tôi có tinh thần làm chủ đối với các tính năng của mình ngay cả sau khi chúng được release.
+mentorship|ˈmen.tɔːr.ʃɪp|sự kèm cặp|Mentorship from senior developers helped me grow quickly.|Sự kèm cặp từ các lập trình viên senior đã giúp tôi trưởng thành nhanh chóng.
+empathy|ˈem.pə.θi|sự đồng cảm|Empathy helps me understand users' problems.|Sự đồng cảm giúp tôi hiểu được vấn đề của người dùng.
+conflict resolution|ˈkɑːn.flɪkt ˌrez.əˈluː.ʃən|giải quyết mâu thuẫn|For conflict resolution, I focus on facts, not people.|Khi giải quyết mâu thuẫn, tôi tập trung vào sự việc chứ không nhắm vào con người.
+decision-making|dɪˈsɪʒ.ən ˌmeɪ.kɪŋ|ra quyết định|I base my decision-making on data, not assumptions.|Tôi ra quyết định dựa trên dữ liệu chứ không dựa trên giả định.
+stakeholder|ˈsteɪkˌhoʊl.dɚ|các bên liên quan|I update every stakeholder regularly on project progress.|Tôi thường xuyên cập nhật tiến độ dự án cho tất cả các bên liên quan.
+cross-functional|ˌkrɑːsˈfʌŋk.ʃən.əl|liên phòng ban|I worked in a cross-functional team with designers and QA.|Tôi đã làm việc trong một nhóm liên phòng ban gồm designer và QA.
+feedback|ˈfiːd.bæk|phản hồi|I welcome feedback and use it to improve.|Tôi đón nhận phản hồi và dùng nó để cải thiện bản thân.
+constructive|kənˈstrʌk.tɪv|mang tính xây dựng|I try to give constructive comments in code reviews.|Tôi cố gắng đưa ra những nhận xét mang tính xây dựng trong các buổi code review.
+growth mindset|ɡroʊθ ˈmaɪnd.set|tư duy phát triển|A growth mindset helps me treat mistakes as lessons.|Tư duy phát triển giúp tôi xem sai lầm là những bài học.
+work ethic|wɝːk ˈeθ.ɪk|đạo đức nghề nghiệp|I have a strong work ethic and always keep my commitments.|Tôi có đạo đức nghề nghiệp cao và luôn giữ lời cam kết.
+initiative|ɪˈnɪʃ.ə.t̬ɪv|sự chủ động|I took the initiative to write documentation for new members.|Tôi đã chủ động viết tài liệu hướng dẫn cho các thành viên mới.
+transparency|trænˈsper.ən.si|sự minh bạch|I value transparency, so I report risks early.|Tôi coi trọng sự minh bạch nên luôn báo cáo rủi ro từ sớm.
+trust|trʌst|sự tin tưởng|Building trust with the team takes time and consistency.|Xây dựng sự tin tưởng với cả nhóm cần thời gian và sự nhất quán.
+active listening|ˈæk.tɪv ˈlɪs.ən.ɪŋ|lắng nghe chủ động|Active listening helps me understand what clients really need.|Lắng nghe chủ động giúp tôi hiểu khách hàng thực sự cần gì.
+multitasking|ˌmʌl.t̬iˈtæs.kɪŋ|làm nhiều việc cùng lúc|I avoid too much multitasking and focus on one task at a time.|Tôi tránh làm nhiều việc cùng lúc quá mức và tập trung vào từng việc một.
+presentation skills|ˌprez.ənˈteɪ.ʃən skɪlz|kỹ năng thuyết trình|I improved my presentation skills by giving tech talks.|Tôi đã cải thiện kỹ năng thuyết trình bằng cách trình bày các buổi tech talk.
+emotional intelligence|ɪˈmoʊ.ʃən.əl ɪnˈtel.ə.dʒəns|trí tuệ cảm xúc|Emotional intelligence helps me work well under stress.|Trí tuệ cảm xúc giúp tôi làm việc tốt dưới áp lực.
+continuous learning|kənˈtɪn.ju.əs ˈlɝː.nɪŋ|học hỏi liên tục|I believe in continuous learning, so I read something new every week.|Tôi tin vào việc học hỏi liên tục, nên tuần nào tôi cũng đọc một điều gì đó mới.
 ##Làm việc nhóm & giao tiếp
-meeting|ˈmiː.t̬ɪŋ|cuộc họp|In the meeting, I presented two options to the team.
-discuss|dɪˈskʌs|thảo luận|We discussed the plan before starting the work.
-share|ʃer|chia sẻ|I like to share what I learn with my team.
-suggest|səɡˈdʒest|gợi ý, đề nghị|I suggested a simpler way to handle the problem.
-agree|əˈɡriː|đồng ý|We didn't always agree, but we respected each other.
-disagree|ˌdɪs.əˈɡriː|không đồng ý|When I disagree, I explain my reasons politely.
-compromise|ˈkɑːm.prə.maɪz|sự thỏa hiệp|We reached a compromise that worked for both teams.
-consensus|kənˈsen.səs|sự đồng thuận|We talked it through until we reached a consensus.
-brainstorm|ˈbreɪn.stɔːrm|cùng động não tìm ý tưởng|We brainstorm ideas together before each project.
-on the same page|ɑːn ðə ˌseɪm ˈpeɪdʒ|cùng chung hiểu biết|I send a short summary so everyone is on the same page.
-follow up|ˌfɑː.loʊ ˈʌp|theo dõi, liên hệ lại sau|I always follow up with the client after a call.
-in the loop|ɪn ðə ˈluːp|được cập nhật thông tin|I make sure my manager stays in the loop about any risks.
-reach out|riːtʃ ˈaʊt|chủ động liên hệ|If I get stuck, I reach out to my teammates early.
-ask for help|æsk fɚ ˈhelp|nhờ giúp đỡ|I'm not afraid to ask for help when I need it.
-teammate|ˈtiːm.meɪt|đồng đội|My teammates describe me as calm and helpful.
-respect|rɪˈspekt|tôn trọng|I respect different opinions in the team.
-misunderstanding|ˌmɪs.ʌn.dɚˈstæn.dɪŋ|sự hiểu lầm|A quick call helped us clear up the misunderstanding.
-explain|ɪkˈspleɪn|giải thích|I can explain technical ideas in simple words.
-summarize|ˈsʌm.ə.raɪz|tóm tắt|At the end of the meeting, I summarize the decisions.
-point out|pɔɪnt ˈaʊt|chỉ ra|I'm not afraid to point out risks early.
-open to|ˈoʊ.pən tuː|sẵn sàng đón nhận|I'm always open to feedback from anyone on the team.
-speak up|spiːk ˈʌp|mạnh dạn lên tiếng|I speak up when I see a problem.
-get along with|ɡet əˈlɑːŋ wɪð|hòa hợp với|I get along with people from different backgrounds easily.
-hand over|hænd ˈoʊ.vɚ|bàn giao|Before a holiday, I always hand over my tasks clearly.
-assist|əˈsɪst|hỗ trợ, giúp|I assisted a senior engineer on a big project.
+meeting|ˈmiː.t̬ɪŋ|cuộc họp|In the meeting, I presented two options to the team.|Trong cuộc họp, tôi đã trình bày hai phương án cho cả nhóm.
+discuss|dɪˈskʌs|thảo luận|We discussed the plan before starting the work.|Chúng tôi đã thảo luận kế hoạch trước khi bắt tay vào làm.
+share|ʃer|chia sẻ|I like to share what I learn with my team.|Tôi thích chia sẻ những gì mình học được với nhóm.
+suggest|səɡˈdʒest|gợi ý, đề nghị|I suggested a simpler way to handle the problem.|Tôi đã đề nghị một cách đơn giản hơn để xử lý vấn đề đó.
+agree|əˈɡriː|đồng ý|We didn't always agree, but we respected each other.|Chúng tôi không phải lúc nào cũng đồng ý với nhau, nhưng vẫn tôn trọng nhau.
+disagree|ˌdɪs.əˈɡriː|không đồng ý|When I disagree, I explain my reasons politely.|Khi không đồng ý, tôi giải thích lý do của mình một cách lịch sự.
+compromise|ˈkɑːm.prə.maɪz|sự thỏa hiệp|We reached a compromise that worked for both teams.|Chúng tôi đã đạt được một sự thỏa hiệp phù hợp với cả hai nhóm.
+consensus|kənˈsen.səs|sự đồng thuận|We talked it through until we reached a consensus.|Chúng tôi trao đổi kỹ cho đến khi đạt được sự đồng thuận.
+brainstorm|ˈbreɪn.stɔːrm|cùng động não tìm ý tưởng|We brainstorm ideas together before each project.|Chúng tôi cùng nhau động não tìm ý tưởng trước mỗi dự án.
+on the same page|ɑːn ðə ˌseɪm ˈpeɪdʒ|cùng chung hiểu biết|I send a short summary so everyone is on the same page.|Tôi gửi một bản tóm tắt ngắn để mọi người đều có chung hiểu biết.
+follow up|ˌfɑː.loʊ ˈʌp|theo dõi, liên hệ lại sau|I always follow up with the client after a call.|Tôi luôn liên hệ lại với khách hàng sau mỗi cuộc gọi.
+in the loop|ɪn ðə ˈluːp|được cập nhật thông tin|I make sure my manager stays in the loop about any risks.|Tôi đảm bảo quản lý của mình luôn được cập nhật thông tin về mọi rủi ro.
+reach out|riːtʃ ˈaʊt|chủ động liên hệ|If I get stuck, I reach out to my teammates early.|Nếu bị mắc kẹt, tôi chủ động liên hệ với đồng nghiệp từ sớm.
+ask for help|æsk fɚ ˈhelp|nhờ giúp đỡ|I'm not afraid to ask for help when I need it.|Tôi không ngại nhờ giúp đỡ khi cần.
+teammate|ˈtiːm.meɪt|đồng đội|My teammates describe me as calm and helpful.|Các đồng đội mô tả tôi là người điềm tĩnh và hay giúp đỡ.
+respect|rɪˈspekt|tôn trọng|I respect different opinions in the team.|Tôi tôn trọng những ý kiến khác nhau trong nhóm.
+misunderstanding|ˌmɪs.ʌn.dɚˈstæn.dɪŋ|sự hiểu lầm|A quick call helped us clear up the misunderstanding.|Một cuộc gọi nhanh đã giúp chúng tôi làm rõ sự hiểu lầm.
+explain|ɪkˈspleɪn|giải thích|I can explain technical ideas in simple words.|Tôi có thể giải thích các ý tưởng kỹ thuật bằng những từ ngữ đơn giản.
+summarize|ˈsʌm.ə.raɪz|tóm tắt|At the end of the meeting, I summarize the decisions.|Cuối cuộc họp, tôi tóm tắt lại các quyết định.
+point out|pɔɪnt ˈaʊt|chỉ ra|I'm not afraid to point out risks early.|Tôi không ngại chỉ ra các rủi ro từ sớm.
+open to|ˈoʊ.pən tuː|sẵn sàng đón nhận|I'm always open to feedback from anyone on the team.|Tôi luôn sẵn sàng đón nhận phản hồi từ bất kỳ ai trong nhóm.
+speak up|spiːk ˈʌp|mạnh dạn lên tiếng|I speak up when I see a problem.|Tôi mạnh dạn lên tiếng khi thấy có vấn đề.
+get along with|ɡet əˈlɑːŋ wɪð|hòa hợp với|I get along with people from different backgrounds easily.|Tôi dễ dàng hòa hợp với những người có hoàn cảnh khác nhau.
+hand over|hænd ˈoʊ.vɚ|bàn giao|Before a holiday, I always hand over my tasks clearly.|Trước kỳ nghỉ, tôi luôn bàn giao công việc của mình một cách rõ ràng.
+assist|əˈsɪst|hỗ trợ, giúp|I assisted a senior engineer on a big project.|Tôi đã hỗ trợ một kỹ sư senior trong một dự án lớn.
 ##Quản lý công việc & tiến độ
-deadline|ˈded.laɪn|hạn chót|We delivered the project before the deadline.
-milestone|ˈmaɪl.stoʊn|cột mốc|The first milestone was launching the first version of the app.
-deliverable|dɪˈlɪv.ɚ.ə.bəl|sản phẩm bàn giao|The main deliverable was a working payment feature.
-requirement|rɪˈkwaɪɚ.mənt|yêu cầu|I clarify every requirement with the product owner before coding.
-estimation|ˌes.təˈmeɪ.ʃən|ước lượng|I break tasks down to make estimation more accurate.
-schedule|ˈskedʒ.uːl|lịch trình|We finished the project ahead of schedule.
-plan|plæn|kế hoạch|I always make a plan before I start a big task.
-progress|ˈprɑː.ɡres|tiến độ|I report my progress to the team every day.
-on track|ɑːn ˈtræk|đúng tiến độ|Thanks to good planning, the project stayed on track.
-fall behind|fɑːl bɪˈhaɪnd|bị chậm, tụt lại|When we started to fall behind, I asked for extra help.
-scope|skoʊp|phạm vi công việc|We reduced the scope to meet the deadline.
-priority|praɪˈɔːr.ə.t̬i|việc ưu tiên|Customer safety was our top priority.
-time frame|ˈtaɪm freɪm|khung thời gian|We had a short time frame of just two weeks.
-resource|ˈriː.sɔːrs|nguồn lực|We didn't have enough resources, so I helped with testing.
-allocate|ˈæl.ə.keɪt|phân bổ|I allocated tasks based on each person's strengths.
-delegate|ˈdel.ə.ɡeɪt|giao việc, ủy quyền|As a team lead, I learned to delegate more.
-risk|rɪsk|rủi ro|I listed the main risks at the start of the project.
-status update|ˈsteɪ.t̬əs ˌʌp.deɪt|báo cáo tình hình|I send a short status update every Friday.
-action item|ˈæk.ʃən ˌaɪ.t̬əm|việc cần làm sau cuộc họp|Each meeting ended with clear action items.
-juggle|ˈdʒʌɡ.əl|xoay xở nhiều việc cùng lúc|I had to juggle two projects at the same time.
-postpone|poʊstˈpoʊn|hoãn lại|We postponed the launch by one week to fix some issues.
-roadmap|ˈroʊd.mæp|lộ trình sản phẩm|I helped plan the product roadmap for next year.
-kick off|kɪk ˈɑːf|bắt đầu, khởi động|We kick off every project with a short workshop.
-wrap up|ræp ˈʌp|kết thúc, hoàn tất|We usually wrap up each project with a short review.
-phase|feɪz|giai đoạn|In the first phase, we focused on research.
+deadline|ˈded.laɪn|hạn chót|We delivered the project before the deadline.|Chúng tôi đã giao dự án trước hạn chót.
+milestone|ˈmaɪl.stoʊn|cột mốc|The first milestone was launching the first version of the app.|Cột mốc đầu tiên là ra mắt phiên bản đầu tiên của ứng dụng.
+deliverable|dɪˈlɪv.ɚ.ə.bəl|sản phẩm bàn giao|The main deliverable was a working payment feature.|Sản phẩm bàn giao chính là một tính năng thanh toán hoạt động được.
+requirement|rɪˈkwaɪɚ.mənt|yêu cầu|I clarify every requirement with the product owner before coding.|Tôi làm rõ mọi yêu cầu với product owner trước khi bắt đầu code.
+estimation|ˌes.təˈmeɪ.ʃən|ước lượng|I break tasks down to make estimation more accurate.|Tôi chia nhỏ các task để việc ước lượng chính xác hơn.
+schedule|ˈskedʒ.uːl|lịch trình|We finished the project ahead of schedule.|Chúng tôi đã hoàn thành dự án sớm hơn lịch trình.
+plan|plæn|kế hoạch|I always make a plan before I start a big task.|Tôi luôn lập kế hoạch trước khi bắt đầu một công việc lớn.
+progress|ˈprɑː.ɡres|tiến độ|I report my progress to the team every day.|Tôi báo cáo tiến độ của mình cho cả nhóm mỗi ngày.
+on track|ɑːn ˈtræk|đúng tiến độ|Thanks to good planning, the project stayed on track.|Nhờ lập kế hoạch tốt, dự án luôn đi đúng tiến độ.
+fall behind|fɑːl bɪˈhaɪnd|bị chậm, tụt lại|When we started to fall behind, I asked for extra help.|Khi chúng tôi bắt đầu bị chậm, tôi đã nhờ thêm người hỗ trợ.
+scope|skoʊp|phạm vi công việc|We reduced the scope to meet the deadline.|Chúng tôi đã thu hẹp phạm vi công việc để kịp hạn chót.
+priority|praɪˈɔːr.ə.t̬i|việc ưu tiên|Customer safety was our top priority.|An toàn của khách hàng là ưu tiên hàng đầu của chúng tôi.
+time frame|ˈtaɪm freɪm|khung thời gian|We had a short time frame of just two weeks.|Chúng tôi chỉ có một khung thời gian ngắn, vỏn vẹn hai tuần.
+resource|ˈriː.sɔːrs|nguồn lực|We didn't have enough resources, so I helped with testing.|Chúng tôi không có đủ nguồn lực, nên tôi đã giúp thêm phần testing.
+allocate|ˈæl.ə.keɪt|phân bổ|I allocated tasks based on each person's strengths.|Tôi phân bổ công việc dựa trên thế mạnh của từng người.
+delegate|ˈdel.ə.ɡeɪt|giao việc, ủy quyền|As a team lead, I learned to delegate more.|Khi làm team lead, tôi đã học cách giao việc nhiều hơn.
+risk|rɪsk|rủi ro|I listed the main risks at the start of the project.|Tôi đã liệt kê các rủi ro chính ngay từ đầu dự án.
+status update|ˈsteɪ.t̬əs ˌʌp.deɪt|báo cáo tình hình|I send a short status update every Friday.|Tôi gửi một báo cáo tình hình ngắn gọn vào mỗi thứ Sáu.
+action item|ˈæk.ʃən ˌaɪ.t̬əm|việc cần làm sau cuộc họp|Each meeting ended with clear action items.|Mỗi cuộc họp đều kết thúc bằng những đầu việc cần làm rõ ràng.
+juggle|ˈdʒʌɡ.əl|xoay xở nhiều việc cùng lúc|I had to juggle two projects at the same time.|Tôi đã phải xoay xở cùng lúc hai dự án.
+postpone|poʊstˈpoʊn|hoãn lại|We postponed the launch by one week to fix some issues.|Chúng tôi đã hoãn việc ra mắt một tuần để sửa một số vấn đề.
+roadmap|ˈroʊd.mæp|lộ trình sản phẩm|I helped plan the product roadmap for next year.|Tôi đã giúp lên kế hoạch lộ trình sản phẩm cho năm sau.
+kick off|kɪk ˈɑːf|bắt đầu, khởi động|We kick off every project with a short workshop.|Chúng tôi khởi động mỗi dự án bằng một buổi workshop ngắn.
+wrap up|ræp ˈʌp|kết thúc, hoàn tất|We usually wrap up each project with a short review.|Chúng tôi thường kết thúc mỗi dự án bằng một buổi đánh giá ngắn.
+phase|feɪz|giai đoạn|In the first phase, we focused on research.|Trong giai đoạn đầu, chúng tôi tập trung vào nghiên cứu.
 ##Giải quyết vấn đề
-issue|ˈɪʃ.uː|vấn đề|I noticed an issue and fixed it before the release.
-solve|sɑːlv|giải quyết|I like to solve problems that other people avoid.
-figure out|ˌfɪɡ.jɚ ˈaʊt|tìm ra, hiểu ra|It took me two days to figure out the cause.
-investigate|ɪnˈves.tə.ɡeɪt|điều tra, tìm hiểu kỹ|I investigated why some users could not sign in.
-workaround|ˈwɝːk.ə.raʊnd|giải pháp tạm thời|We used a quick workaround while we built a proper fix.
-fix|fɪks|sửa chữa|I fixed the problem within an hour.
-bottleneck|ˈbɑː.t̬əl.nek|điểm nghẽn|We found that manual approval was the bottleneck in our process.
-break down|breɪk ˈdaʊn|chia nhỏ|I break down big problems into smaller steps.
-step by step|ˌstep baɪ ˈstep|từng bước một|I solved the problem step by step.
-option|ˈɑːp.ʃən|lựa chọn|I compared three options before making a decision.
-alternative|ɑːlˈtɝː.nə.t̬ɪv|phương án thay thế|When the first plan failed, we had an alternative ready.
-pros and cons|ˌproʊz ən ˈkɑːnz|ưu và nhược điểm|I listed the pros and cons of each solution.
-come up with|kʌm ˈʌp wɪð|nghĩ ra|I can come up with simple ideas under pressure.
-complex|kɑːmˈpleks|phức tạp|I enjoy working on complex problems.
-straightforward|ˌstreɪtˈfɔːr.wɚd|đơn giản, dễ hiểu|The solution was more straightforward than we expected.
-stuck|stʌk|bế tắc, mắc kẹt|When I'm stuck, I take a short break and try again.
-prevent|prɪˈvent|ngăn ngừa|We added extra checks to prevent the same mistake.
-occur|əˈkɝː|xảy ra|The error only occurred on weekends.
-temporary|ˈtem.pə.rer.i|tạm thời|It was only a temporary solution.
-permanent|ˈpɝː.mə.nənt|lâu dài, vĩnh viễn|Later, we built a permanent fix.
-urgent|ˈɝː.dʒənt|khẩn cấp|I stay calm when there's an urgent problem.
-escalate|ˈes.kə.leɪt|báo lên cấp trên|If I can't solve it, I escalate the issue quickly.
-in a timely manner|ɪn ə ˈtaɪm.li ˈmæn.ɚ|kịp thời|I always respond to problems in a timely manner.
-hypothesis|haɪˈpɑː.θə.sɪs|giả thuyết|I tested each hypothesis one by one.
-trial and error|ˌtraɪ.əl ən ˈer.ɚ|thử và sai|We found the right setting through trial and error.
+issue|ˈɪʃ.uː|vấn đề|I noticed an issue and fixed it before the release.|Tôi phát hiện một vấn đề và đã sửa nó trước khi release.
+solve|sɑːlv|giải quyết|I like to solve problems that other people avoid.|Tôi thích giải quyết những vấn đề mà người khác né tránh.
+figure out|ˌfɪɡ.jɚ ˈaʊt|tìm ra, hiểu ra|It took me two days to figure out the cause.|Tôi mất hai ngày để tìm ra nguyên nhân.
+investigate|ɪnˈves.tə.ɡeɪt|điều tra, tìm hiểu kỹ|I investigated why some users could not sign in.|Tôi đã tìm hiểu kỹ vì sao một số người dùng không thể đăng nhập.
+workaround|ˈwɝːk.ə.raʊnd|giải pháp tạm thời|We used a quick workaround while we built a proper fix.|Chúng tôi dùng một giải pháp tạm thời nhanh gọn trong lúc xây dựng bản sửa lỗi đúng nghĩa.
+fix|fɪks|sửa chữa|I fixed the problem within an hour.|Tôi đã sửa lỗi đó trong vòng một giờ.
+bottleneck|ˈbɑː.t̬əl.nek|điểm nghẽn|We found that manual approval was the bottleneck in our process.|Chúng tôi nhận ra việc phê duyệt thủ công chính là điểm nghẽn trong quy trình.
+break down|breɪk ˈdaʊn|chia nhỏ|I break down big problems into smaller steps.|Tôi chia các vấn đề lớn thành những bước nhỏ hơn.
+step by step|ˌstep baɪ ˈstep|từng bước một|I solved the problem step by step.|Tôi đã giải quyết vấn đề từng bước một.
+option|ˈɑːp.ʃən|lựa chọn|I compared three options before making a decision.|Tôi đã so sánh ba lựa chọn trước khi đưa ra quyết định.
+alternative|ɑːlˈtɝː.nə.t̬ɪv|phương án thay thế|When the first plan failed, we had an alternative ready.|Khi kế hoạch đầu tiên thất bại, chúng tôi đã có sẵn một phương án thay thế.
+pros and cons|ˌproʊz ən ˈkɑːnz|ưu và nhược điểm|I listed the pros and cons of each solution.|Tôi đã liệt kê ưu và nhược điểm của từng giải pháp.
+come up with|kʌm ˈʌp wɪð|nghĩ ra|I can come up with simple ideas under pressure.|Tôi có thể nghĩ ra những ý tưởng đơn giản ngay cả khi chịu áp lực.
+complex|kɑːmˈpleks|phức tạp|I enjoy working on complex problems.|Tôi thích làm việc với những vấn đề phức tạp.
+straightforward|ˌstreɪtˈfɔːr.wɚd|đơn giản, dễ hiểu|The solution was more straightforward than we expected.|Giải pháp đơn giản hơn chúng tôi nghĩ.
+stuck|stʌk|bế tắc, mắc kẹt|When I'm stuck, I take a short break and try again.|Khi bị bế tắc, tôi nghỉ ngơi một chút rồi thử lại.
+prevent|prɪˈvent|ngăn ngừa|We added extra checks to prevent the same mistake.|Chúng tôi đã thêm các bước kiểm tra để ngăn ngừa lặp lại lỗi tương tự.
+occur|əˈkɝː|xảy ra|The error only occurred on weekends.|Lỗi này chỉ xảy ra vào cuối tuần.
+temporary|ˈtem.pə.rer.i|tạm thời|It was only a temporary solution.|Đó chỉ là một giải pháp tạm thời.
+permanent|ˈpɝː.mə.nənt|lâu dài, vĩnh viễn|Later, we built a permanent fix.|Sau đó, chúng tôi đã xây dựng một bản sửa lỗi lâu dài.
+urgent|ˈɝː.dʒənt|khẩn cấp|I stay calm when there's an urgent problem.|Tôi giữ bình tĩnh khi có một vấn đề khẩn cấp.
+escalate|ˈes.kə.leɪt|báo lên cấp trên|If I can't solve it, I escalate the issue quickly.|Nếu không tự giải quyết được, tôi sẽ báo lên cấp trên ngay.
+in a timely manner|ɪn ə ˈtaɪm.li ˈmæn.ɚ|kịp thời|I always respond to problems in a timely manner.|Tôi luôn phản hồi các vấn đề một cách kịp thời.
+hypothesis|haɪˈpɑː.θə.sɪs|giả thuyết|I tested each hypothesis one by one.|Tôi đã kiểm chứng từng giả thuyết một.
+trial and error|ˌtraɪ.əl ən ˈer.ɚ|thử và sai|We found the right setting through trial and error.|Chúng tôi tìm ra cấu hình phù hợp thông qua thử và sai.
 ##Chất lượng & cải tiến
-performance|pɚˈfɔːr.məns|hiệu năng|I improved the performance of our search page.
-thorough|ˈθɝː.oʊ|kỹ lưỡng|I'm thorough when I check my own work.
-accurate|ˈæk.jɚ.ət|chính xác|I make sure every report is accurate.
-consistent|kənˈsɪs.tənt|nhất quán, đều đặn|I try to deliver consistent results every month.
-standard|ˈstæn.dɚd|tiêu chuẩn|Our team follows high standards for quality.
-double-check|ˌdʌb.əlˈtʃek|kiểm tra lại|I always double-check before I send anything to a client.
-flaw|flɑː|khuyết điểm, lỗi|We found a flaw in the design and fixed it early.
-improvement|ɪmˈpruːv.mənt|sự cải thiện|I suggested small improvements every week.
-best practice|ˌbest ˈpræk.tɪs|cách làm tốt nhất|I follow the best practices that the team agreed on.
-guideline|ˈɡaɪd.laɪn|hướng dẫn, quy tắc|We wrote clear guidelines for new members.
-process|ˈprɑː.ses|quy trình|I helped improve our hiring process.
-review|rɪˈvjuː|xem xét lại|I review my work carefully before I share it.
-polish|ˈpɑː.lɪʃ|trau chuốt|We spent a week polishing the user experience.
-user-friendly|ˌjuː.zɚˈfrend.li|dễ sử dụng|We made the app more user-friendly for older people.
-high-quality|ˌhaɪˈkwɑː.lə.t̬i|chất lượng cao|I care about delivering high-quality work.
-attention to detail|əˈten.ʃən tə ˈdiː.teɪl|sự chú ý tới chi tiết|My attention to detail helps me catch small problems.
-incremental|ˌɪŋ.krəˈmen.t̬əl|từng bước, tăng dần|We made incremental changes instead of starting over.
-iterate|ˈɪt̬.ə.reɪt|lặp lại để cải tiến|We iterate quickly based on user feedback.
-tweak|twiːk|chỉnh nhẹ|After a few tweaks, the page felt much faster.
-overhaul|ˌoʊ.vɚˈhɑːl|đại tu, làm lại toàn bộ|We overhauled the old system in three months.
-refine|rɪˈfaɪn|tinh chỉnh|We refined the plan after talking with users.
-ensure|ɪnˈʃʊr|đảm bảo|I ensure that every feature is tested before release.
-meet expectations|miːt ˌek.spekˈteɪ.ʃənz|đáp ứng kỳ vọng|I always try to meet expectations and then go further.
-efficient|ɪˈfɪʃ.ənt|hiệu quả (ít tốn công sức)|I look for more efficient ways to work.
-sustainable|səˈsteɪ.nə.bəl|bền vững|We want a sustainable pace, not constant overtime.
+performance|pɚˈfɔːr.məns|hiệu năng|I improved the performance of our search page.|Tôi đã cải thiện hiệu năng của trang tìm kiếm.
+thorough|ˈθɝː.oʊ|kỹ lưỡng|I'm thorough when I check my own work.|Tôi làm việc kỹ lưỡng khi tự kiểm tra công việc của mình.
+accurate|ˈæk.jɚ.ət|chính xác|I make sure every report is accurate.|Tôi luôn đảm bảo mọi báo cáo đều chính xác.
+consistent|kənˈsɪs.tənt|nhất quán, đều đặn|I try to deliver consistent results every month.|Tôi cố gắng mang lại kết quả nhất quán mỗi tháng.
+standard|ˈstæn.dɚd|tiêu chuẩn|Our team follows high standards for quality.|Nhóm chúng tôi tuân theo những tiêu chuẩn chất lượng cao.
+double-check|ˌdʌb.əlˈtʃek|kiểm tra lại|I always double-check before I send anything to a client.|Tôi luôn kiểm tra lại trước khi gửi bất cứ thứ gì cho khách hàng.
+flaw|flɑː|khuyết điểm, lỗi|We found a flaw in the design and fixed it early.|Chúng tôi phát hiện một lỗi trong thiết kế và đã sửa sớm.
+improvement|ɪmˈpruːv.mənt|sự cải thiện|I suggested small improvements every week.|Tuần nào tôi cũng đề xuất những cải thiện nhỏ.
+best practice|ˌbest ˈpræk.tɪs|cách làm tốt nhất|I follow the best practices that the team agreed on.|Tôi làm theo các best practice mà cả nhóm đã thống nhất.
+guideline|ˈɡaɪd.laɪn|hướng dẫn, quy tắc|We wrote clear guidelines for new members.|Chúng tôi đã viết hướng dẫn rõ ràng cho thành viên mới.
+process|ˈprɑː.ses|quy trình|I helped improve our hiring process.|Tôi đã giúp cải thiện quy trình tuyển dụng của chúng tôi.
+review|rɪˈvjuː|xem xét lại|I review my work carefully before I share it.|Tôi xem lại công việc của mình cẩn thận trước khi chia sẻ.
+polish|ˈpɑː.lɪʃ|trau chuốt|We spent a week polishing the user experience.|Chúng tôi đã dành một tuần để trau chuốt trải nghiệm người dùng.
+user-friendly|ˌjuː.zɚˈfrend.li|dễ sử dụng|We made the app more user-friendly for older people.|Chúng tôi đã làm ứng dụng dễ sử dụng hơn cho người lớn tuổi.
+high-quality|ˌhaɪˈkwɑː.lə.t̬i|chất lượng cao|I care about delivering high-quality work.|Tôi quan tâm đến việc mang lại công việc chất lượng cao.
+attention to detail|əˈten.ʃən tə ˈdiː.teɪl|sự chú ý tới chi tiết|My attention to detail helps me catch small problems.|Sự chú ý tới chi tiết giúp tôi phát hiện những vấn đề nhỏ.
+incremental|ˌɪŋ.krəˈmen.t̬əl|từng bước, tăng dần|We made incremental changes instead of starting over.|Chúng tôi thay đổi từng bước thay vì làm lại từ đầu.
+iterate|ˈɪt̬.ə.reɪt|lặp lại để cải tiến|We iterate quickly based on user feedback.|Chúng tôi lặp lại để cải tiến rất nhanh dựa trên phản hồi của người dùng.
+tweak|twiːk|chỉnh nhẹ|After a few tweaks, the page felt much faster.|Sau vài lần chỉnh nhẹ, trang web có cảm giác nhanh hơn hẳn.
+overhaul|ˌoʊ.vɚˈhɑːl|đại tu, làm lại toàn bộ|We overhauled the old system in three months.|Chúng tôi đã đại tu hệ thống cũ trong ba tháng.
+refine|rɪˈfaɪn|tinh chỉnh|We refined the plan after talking with users.|Chúng tôi đã tinh chỉnh kế hoạch sau khi trao đổi với người dùng.
+ensure|ɪnˈʃʊr|đảm bảo|I ensure that every feature is tested before release.|Tôi đảm bảo mọi tính năng đều được kiểm thử trước khi phát hành.
+meet expectations|miːt ˌek.spekˈteɪ.ʃənz|đáp ứng kỳ vọng|I always try to meet expectations and then go further.|Tôi luôn cố gắng đáp ứng kỳ vọng rồi làm tốt hơn nữa.
+efficient|ɪˈfɪʃ.ənt|hiệu quả (ít tốn công sức)|I look for more efficient ways to work.|Tôi luôn tìm những cách làm việc hiệu quả hơn.
+sustainable|səˈsteɪ.nə.bəl|bền vững|We want a sustainable pace, not constant overtime.|Chúng tôi muốn một nhịp làm việc bền vững, chứ không phải tăng ca liên tục.
 ##Kết quả & số liệu
-impact|ˈɪm.pækt|tác động|My work had a direct impact on revenue.
-outcome|ˈaʊt.kʌm|kết quả|The outcome was a faster and more stable system.
-achievement|əˈtʃiːv.mənt|thành tựu|My biggest achievement was leading a major system upgrade.
-metric|ˈmet.rɪk|chỉ số|We tracked response time as our main metric.
-KPI|ˌkeɪ.piːˈaɪ|chỉ số hiệu suất chính|Our team KPI was to keep the error rate below 0.1 percent.
-measurable|ˈmeʒ.ɚ.ə.bəl|đo lường được|I like setting measurable goals for each project.
-significantly|sɪɡˈnɪf.ə.kənt.li|một cách đáng kể|Caching significantly reduced database load.
-by X percent|baɪ eks pɚˈsent|(tăng hoặc giảm) X phần trăm|We cut page load time by 60 percent.
-revenue|ˈrev.ə.nuː|doanh thu|The new subscription feature increased revenue by 20 percent.
-conversion rate|kənˈvɝː.ʒən reɪt|tỷ lệ chuyển đổi|A simpler checkout improved the conversion rate.
-user retention|ˈjuː.zɚ rɪˈten.ʃən|giữ chân người dùng|Push notifications improved user retention.
-downtime|ˈdaʊn.taɪm|thời gian ngừng hoạt động|We reduced downtime during updates to almost zero.
-cost saving|kɑːst ˈseɪ.vɪŋ|tiết kiệm chi phí|Moving jobs to cheaper servers led to a big cost saving.
-efficiency|ɪˈfɪʃ.ən.si|hiệu suất|Automation improved the team's efficiency.
-productivity|ˌproʊ.dʌkˈtɪv.ə.t̬i|năng suất|Better tooling boosted developer productivity.
-engagement|ɪnˈɡeɪdʒ.mənt|mức độ tương tác|User engagement grew after the redesign.
-reduction|rɪˈdʌk.ʃən|sự cắt giảm|We saw a 40 percent reduction in support tickets.
-growth|ɡroʊθ|tăng trưởng|The system handled rapid user growth without problems.
-turnaround time|ˈtɝːn.ə.raʊnd taɪm|thời gian xử lý xong việc|We shortened the turnaround time for customer requests.
-quality|ˈkwɑː.lə.t̬i|chất lượng|Code reviews raised the quality of our releases.
-stability|stəˈbɪl.ə.t̬i|độ ổn định|Better tests improved the stability of the app.
-customer satisfaction|ˈkʌs.tə.mɚ ˌsæt̬.ɪsˈfæk.ʃən|sự hài lòng của khách hàng|Faster pages led to higher customer satisfaction.
-complaint|kəmˈpleɪnt|lời phàn nàn|Customer complaints dropped by forty percent.
-target|ˈtɑːr.ɡɪt|mục tiêu, chỉ tiêu|We reached our sales target in six months.
-ROI|ˌɑːr.oʊˈaɪ|lợi tức đầu tư|The automation project had a clear ROI within three months.
+impact|ˈɪm.pækt|tác động|My work had a direct impact on revenue.|Công việc của tôi có tác động trực tiếp đến doanh thu.
+outcome|ˈaʊt.kʌm|kết quả|The outcome was a faster and more stable system.|Kết quả là một hệ thống nhanh và ổn định hơn.
+achievement|əˈtʃiːv.mənt|thành tựu|My biggest achievement was leading a major system upgrade.|Thành tựu lớn nhất của tôi là dẫn dắt một đợt nâng cấp hệ thống lớn.
+metric|ˈmet.rɪk|chỉ số|We tracked response time as our main metric.|Chúng tôi theo dõi thời gian phản hồi như chỉ số chính.
+KPI|ˌkeɪ.piːˈaɪ|chỉ số hiệu suất chính|Our team KPI was to keep the error rate below 0.1 percent.|KPI của nhóm tôi là giữ tỷ lệ lỗi dưới 0,1 phần trăm.
+measurable|ˈmeʒ.ɚ.ə.bəl|đo lường được|I like setting measurable goals for each project.|Tôi thích đặt ra những mục tiêu đo lường được cho mỗi dự án.
+significantly|sɪɡˈnɪf.ə.kənt.li|một cách đáng kể|The new process significantly reduced our waiting time.|Quy trình mới đã giảm đáng kể thời gian chờ của chúng tôi.
+by X percent|baɪ eks pɚˈsent|(tăng hoặc giảm) X phần trăm|We cut page load time by 60 percent.|Chúng tôi đã giảm thời gian tải trang 60 phần trăm.
+revenue|ˈrev.ə.nuː|doanh thu|The new subscription feature increased revenue by 20 percent.|Tính năng đăng ký mới đã tăng doanh thu 20 phần trăm.
+conversion rate|kənˈvɝː.ʒən reɪt|tỷ lệ chuyển đổi|A simpler checkout improved the conversion rate.|Quy trình thanh toán đơn giản hơn đã cải thiện tỷ lệ chuyển đổi.
+user retention|ˈjuː.zɚ rɪˈten.ʃən|giữ chân người dùng|Push notifications improved user retention.|Push notification đã cải thiện việc giữ chân người dùng.
+downtime|ˈdaʊn.taɪm|thời gian ngừng hoạt động|We reduced downtime during updates to almost zero.|Chúng tôi đã giảm thời gian ngừng hoạt động khi cập nhật xuống gần như bằng không.
+cost saving|kɑːst ˈseɪ.vɪŋ|tiết kiệm chi phí|Switching to a cheaper supplier led to a big cost saving.|Việc chuyển sang nhà cung cấp rẻ hơn đã giúp tiết kiệm chi phí đáng kể.
+efficiency|ɪˈfɪʃ.ən.si|hiệu suất|Automation improved the team's efficiency.|Tự động hóa đã nâng cao hiệu suất của cả nhóm.
+productivity|ˌproʊ.dʌkˈtɪv.ə.t̬i|năng suất|Better tooling boosted developer productivity.|Công cụ tốt hơn đã tăng năng suất của lập trình viên.
+engagement|ɪnˈɡeɪdʒ.mənt|mức độ tương tác|User engagement grew after the redesign.|Mức độ tương tác của người dùng tăng lên sau khi thiết kế lại.
+reduction|rɪˈdʌk.ʃən|sự cắt giảm|We saw a 40 percent reduction in support tickets.|Chúng tôi ghi nhận số ticket hỗ trợ giảm 40 phần trăm.
+growth|ɡroʊθ|tăng trưởng|The system handled rapid user growth without problems.|Hệ thống đã xử lý tốt tốc độ tăng trưởng người dùng nhanh mà không gặp vấn đề.
+turnaround time|ˈtɝːn.ə.raʊnd taɪm|thời gian xử lý xong việc|We shortened the turnaround time for customer requests.|Chúng tôi đã rút ngắn thời gian xử lý các yêu cầu của khách hàng.
+quality|ˈkwɑː.lə.t̬i|chất lượng|Code reviews raised the quality of our releases.|Code review đã nâng cao chất lượng các bản phát hành của chúng tôi.
+stability|stəˈbɪl.ə.t̬i|độ ổn định|Better tests improved the stability of the app.|Các bài test tốt hơn đã cải thiện độ ổn định của ứng dụng.
+customer satisfaction|ˈkʌs.tə.mɚ ˌsæt̬.ɪsˈfæk.ʃən|sự hài lòng của khách hàng|Faster pages led to higher customer satisfaction.|Trang tải nhanh hơn đã giúp khách hàng hài lòng hơn.
+complaint|kəmˈpleɪnt|lời phàn nàn|Customer complaints dropped by forty percent.|Lời phàn nàn của khách hàng đã giảm bốn mươi phần trăm.
+target|ˈtɑːr.ɡɪt|mục tiêu, chỉ tiêu|We reached our sales target in six months.|Chúng tôi đạt chỉ tiêu doanh số trong sáu tháng.
+ROI|ˌɑːr.oʊˈaɪ|lợi tức đầu tư|The automation project had a clear ROI within three months.|Dự án tự động hóa có ROI rõ ràng chỉ trong ba tháng.
 ##Kể chuyện theo STAR
-situation|ˌsɪtʃ.uˈeɪ.ʃən|tình huống|The situation was that our checkout failed during a big sale.
-task|tæsk|nhiệm vụ|My task was to find the cause and fix it quickly.
-action|ˈæk.ʃən|hành động|The first action I took was talking to the users who had the problem.
-result|rɪˈzʌlt|kết quả|As a final result, the checkout success rate went back to 99 percent.
-challenge|ˈtʃæl.ɪndʒ|thử thách|The biggest challenge was working with old code that nobody understood.
-obstacle|ˈɑːb.stə.kəl|trở ngại|The main obstacle was a lack of documentation.
-root cause|ruːt kɑːz|nguyên nhân gốc|The root cause was a small setting that nobody had checked.
-trade-off|ˈtreɪd.ɑːf|sự đánh đổi|We accepted a trade-off between speed and quality.
-solution|səˈluː.ʃən|giải pháp|My solution was to split the big task into smaller pieces.
-approach|əˈproʊtʃ|cách tiếp cận|My approach was to fix the urgent issue first, then improve the design.
-lesson learned|ˈles.ən lɝːnd|bài học rút ra|The lesson learned was to always add monitoring.
-in retrospect|ɪn ˈret.rə.spekt|khi nhìn lại|In retrospect, I should have asked for help earlier.
-as a result|æz ə rɪˈzʌlt|kết quả là|As a result, we saved ten hours of manual work per week.
-consequently|ˈkɑːn.sə.kwent.li|do đó|The tests were slow; consequently, developers skipped them.
-initially|ɪˈnɪʃ.əl.i|ban đầu|Initially, we stored all uploaded files on the app server.
-eventually|ɪˈven.tʃu.ə.li|cuối cùng|Eventually, we moved all the files to S3.
-to tackle this|tə ˈtæk.əl ðɪs|để giải quyết việc này|To tackle this, I split the large job into smaller batches.
-I was responsible for|aɪ wəz rɪˈspɑːn.sə.bəl fɔːr|tôi phụ trách|I was responsible for the payment integration.
-I took the initiative to|aɪ tʊk ði ɪˈnɪʃ.ə.t̬ɪv tuː|tôi đã chủ động|I took the initiative to set up error monitoring.
-we managed to|wi ˈmæn.ɪdʒd tuː|chúng tôi đã làm được|In the end, we managed to launch two weeks ahead of schedule.
-it turned out that|ɪt tɝːnd aʊt ðæt|hóa ra là|It turned out that a gem update caused the memory leak.
-the key takeaway|ðə kiː ˈteɪk.ə.weɪ|điều rút ra quan trọng nhất|The key takeaway was that small changes are easier to review.
-under pressure|ˈʌn.dɚ ˈpreʃ.ɚ|dưới áp lực|I stay calm and focused under pressure.
-tight deadline|taɪt ˈded.laɪn|deadline gấp|We had a tight deadline, so I cut scope with the product owner.
-turning point|ˈtɝː.nɪŋ pɔɪnt|bước ngoặt|That project was a turning point in my career.
+situation|ˌsɪtʃ.uˈeɪ.ʃən|tình huống|The situation was that our checkout failed during a big sale.|Tình huống là chức năng thanh toán bị lỗi trong đợt giảm giá lớn.
+task|tæsk|nhiệm vụ|My task was to find the cause and fix it quickly.|Nhiệm vụ của tôi là tìm ra nguyên nhân và sửa thật nhanh.
+action|ˈæk.ʃən|hành động|The first action I took was talking to the users who had the problem.|Hành động đầu tiên của tôi là nói chuyện với những người dùng gặp vấn đề.
+result|rɪˈzʌlt|kết quả|As a final result, the checkout success rate went back to 99 percent.|Kết quả cuối cùng là tỷ lệ thanh toán thành công trở lại 99 phần trăm.
+challenge|ˈtʃæl.ɪndʒ|thử thách|The biggest challenge was working with old code that nobody understood.|Thử thách lớn nhất là làm việc với code cũ mà không ai hiểu.
+obstacle|ˈɑːb.stə.kəl|trở ngại|The main obstacle was a lack of documentation.|Trở ngại chính là thiếu tài liệu.
+root cause|ruːt kɑːz|nguyên nhân gốc|The root cause was a small setting that nobody had checked.|Nguyên nhân gốc là một thiết lập nhỏ mà không ai kiểm tra.
+trade-off|ˈtreɪd.ɑːf|sự đánh đổi|We accepted a trade-off between speed and quality.|Chúng tôi chấp nhận đánh đổi giữa tốc độ và chất lượng.
+solution|səˈluː.ʃən|giải pháp|My solution was to split the big task into smaller pieces.|Giải pháp của tôi là chia nhiệm vụ lớn thành các phần nhỏ hơn.
+approach|əˈproʊtʃ|cách tiếp cận|My approach was to fix the urgent issue first, then improve the design.|Cách tiếp cận của tôi là sửa vấn đề khẩn cấp trước, rồi mới cải thiện thiết kế.
+lesson learned|ˈles.ən lɝːnd|bài học rút ra|The lesson learned was to always add monitoring.|Bài học rút ra là luôn phải thêm monitoring.
+in retrospect|ɪn ˈret.rə.spekt|khi nhìn lại|In retrospect, I should have asked for help earlier.|Khi nhìn lại, lẽ ra tôi nên nhờ giúp đỡ sớm hơn.
+as a result|æz ə rɪˈzʌlt|kết quả là|As a result, we saved ten hours of manual work per week.|Kết quả là chúng tôi tiết kiệm được mười giờ làm thủ công mỗi tuần.
+consequently|ˈkɑːn.sə.kwent.li|do đó|The tests were slow; consequently, developers skipped them.|Các bài test chạy chậm, do đó lập trình viên bỏ qua chúng.
+initially|ɪˈnɪʃ.əl.i|ban đầu|Initially, the whole team worked on one shared spreadsheet.|Ban đầu, cả nhóm cùng làm việc trên một bảng tính chung.
+eventually|ɪˈven.tʃu.ə.li|cuối cùng|Eventually, we moved all the files to S3.|Cuối cùng, chúng tôi đã chuyển toàn bộ file sang S3.
+to tackle this|tə ˈtæk.əl ðɪs|để giải quyết việc này|To tackle this, I split the big task into smaller steps.|Để giải quyết việc này, tôi đã chia nhiệm vụ lớn thành những bước nhỏ hơn.
+I was responsible for|aɪ wəz rɪˈspɑːn.sə.bəl fɔːr|tôi phụ trách|I was responsible for the payment integration.|Tôi phụ trách phần tích hợp thanh toán.
+I took the initiative to|aɪ tʊk ði ɪˈnɪʃ.ə.t̬ɪv tuː|tôi đã chủ động|I took the initiative to set up error monitoring.|Tôi đã chủ động thiết lập hệ thống giám sát lỗi.
+we managed to|wi ˈmæn.ɪdʒd tuː|chúng tôi đã làm được|In the end, we managed to launch two weeks ahead of schedule.|Cuối cùng, chúng tôi đã làm được việc ra mắt sớm hơn kế hoạch hai tuần.
+it turned out that|ɪt tɝːnd aʊt ðæt|hóa ra là|It turned out that a small setting caused the whole problem.|Hóa ra chỉ một thiết lập nhỏ đã gây ra toàn bộ vấn đề.
+the key takeaway|ðə kiː ˈteɪk.ə.weɪ|điều rút ra quan trọng nhất|The key takeaway was that small changes are easier to review.|Điều rút ra quan trọng nhất là những thay đổi nhỏ thì dễ review hơn.
+under pressure|ˈʌn.dɚ ˈpreʃ.ɚ|dưới áp lực|I stay calm and focused under pressure.|Tôi giữ bình tĩnh và tập trung khi làm việc dưới áp lực.
+tight deadline|taɪt ˈded.laɪn|deadline gấp|We had a tight deadline, so I cut scope with the product owner.|Chúng tôi có deadline gấp nên tôi đã cùng product owner cắt giảm phạm vi.
+turning point|ˈtɝː.nɪŋ pɔɪnt|bước ngoặt|That project was a turning point in my career.|Dự án đó là một bước ngoặt trong sự nghiệp của tôi.
 ##Nêu ý kiến & lập luận
-in my opinion|ɪn maɪ əˈpɪn.jən|theo ý kiến của tôi|In my opinion, simple solutions are usually the best.
-I believe|aɪ bɪˈliːv|tôi tin rằng|I believe clear communication saves a lot of time.
-from my perspective|frʌm maɪ pɚˈspek.tɪv|từ góc nhìn của tôi|From my perspective, the biggest risk was the deadline.
-point of view|ˌpɔɪnt əv ˈvjuː|quan điểm|I always try to understand the client's point of view.
-for example|fɚ ɪɡˈzæm.pəl|ví dụ|For example, I cut our weekly meeting time in half.
-for instance|fɚ ˈɪn.stəns|chẳng hạn|For instance, I created a checklist for new team members.
-in addition|ɪn əˈdɪʃ.ən|ngoài ra|In addition, I trained two junior colleagues.
-moreover|mɔːrˈoʊ.vɚ|hơn nữa|Moreover, the change made our users happier.
-however|haʊˈev.ɚ|tuy nhiên|However, the first version was too slow.
-on the other hand|ɑːn ði ˈʌð.ɚ ˌhænd|mặt khác|On the other hand, the cheaper option took more time.
-although|ɑːlˈðoʊ|mặc dù|Although the task was difficult, we finished on time.
-therefore|ˈðer.fɔːr|vì vậy|The team was small; therefore, everyone had many roles.
-because of|bɪˈkɑːz əv|bởi vì|Because of the new process, we made fewer mistakes.
-due to|ˈduː tuː|do, bởi|The delay was due to a change in requirements.
-in other words|ɪn ˈʌð.ɚ ˌwɝːdz|nói cách khác|In other words, I like to own the whole problem.
-to sum up|tə ˌsʌm ˈʌp|tóm lại|To sum up, I'm ready for a bigger challenge.
-specifically|spəˈsɪf.ɪ.kəl.i|cụ thể là|Specifically, I worked on the checkout page.
-for this reason|fɚ ðɪs ˈriː.zən|vì lý do này|For this reason, I want to work for a product company.
-I'd say|aɪd ˈseɪ|tôi cho rằng|I'd say my biggest strength is patience.
-it depends on|ɪt dɪˈpendz ɑːn|còn tùy vào|It depends on the size of the team.
-as far as I know|æz ˈfɑːr æz aɪ ˈnoʊ|theo những gì tôi biết|As far as I know, your team uses English every day.
-compared to|kəmˈperd tuː|so với|Compared to my last job, this role has more ownership.
-in fact|ɪn ˈfækt|thực tế là|In fact, the project finished one week early.
-overall|ˌoʊ.vɚˈɑːl|nhìn chung|Overall, it was a great learning experience.
-the main reason|ðə ˌmeɪn ˈriː.zən|lý do chính|The main reason I applied is your strong product.
+in my opinion|ɪn maɪ əˈpɪn.jən|theo ý kiến của tôi|In my opinion, simple solutions are usually the best.|Theo ý kiến của tôi, giải pháp đơn giản thường là tốt nhất.
+I believe|aɪ bɪˈliːv|tôi tin rằng|I believe clear communication saves a lot of time.|Tôi tin rằng giao tiếp rõ ràng giúp tiết kiệm rất nhiều thời gian.
+from my perspective|frʌm maɪ pɚˈspek.tɪv|từ góc nhìn của tôi|From my perspective, the biggest risk was the deadline.|Từ góc nhìn của tôi, rủi ro lớn nhất là deadline.
+point of view|ˌpɔɪnt əv ˈvjuː|quan điểm|I always try to understand the client's point of view.|Tôi luôn cố gắng hiểu quan điểm của khách hàng.
+for example|fɚ ɪɡˈzæm.pəl|ví dụ|For example, I cut our weekly meeting time in half.|Ví dụ, tôi đã rút ngắn một nửa thời gian họp hằng tuần của chúng tôi.
+for instance|fɚ ˈɪn.stəns|chẳng hạn|For instance, I created a checklist for new team members.|Chẳng hạn, tôi đã tạo một checklist cho thành viên mới của nhóm.
+in addition|ɪn əˈdɪʃ.ən|ngoài ra|In addition, I trained two junior colleagues.|Ngoài ra, tôi còn đào tạo hai đồng nghiệp junior.
+moreover|mɔːrˈoʊ.vɚ|hơn nữa|Moreover, the change made our users happier.|Hơn nữa, thay đổi đó làm người dùng của chúng tôi hài lòng hơn.
+however|haʊˈev.ɚ|tuy nhiên|However, the first version was too slow.|Tuy nhiên, phiên bản đầu tiên quá chậm.
+on the other hand|ɑːn ði ˈʌð.ɚ ˌhænd|mặt khác|On the other hand, the cheaper option took more time.|Mặt khác, lựa chọn rẻ hơn lại tốn nhiều thời gian hơn.
+although|ɑːlˈðoʊ|mặc dù|Although the task was difficult, we finished on time.|Mặc dù nhiệm vụ khó, chúng tôi vẫn hoàn thành đúng hạn.
+therefore|ˈðer.fɔːr|vì vậy|The team was small; therefore, everyone had many roles.|Nhóm khá nhỏ, vì vậy ai cũng đảm nhận nhiều vai trò.
+because of|bɪˈkɑːz əv|bởi vì|Because of the new process, we made fewer mistakes.|Nhờ quy trình mới, chúng tôi mắc ít lỗi hơn.
+due to|ˈduː tuː|do, bởi|The delay was due to a change in requirements.|Sự chậm trễ là do yêu cầu bị thay đổi.
+in other words|ɪn ˈʌð.ɚ ˌwɝːdz|nói cách khác|In other words, I like to own the whole problem.|Nói cách khác, tôi thích làm chủ toàn bộ vấn đề.
+to sum up|tə ˌsʌm ˈʌp|tóm lại|To sum up, I'm ready for a bigger challenge.|Tóm lại, tôi đã sẵn sàng cho một thử thách lớn hơn.
+specifically|spəˈsɪf.ɪ.kəl.i|cụ thể là|Specifically, I worked on the checkout page.|Cụ thể là tôi đã làm việc trên trang thanh toán.
+for this reason|fɚ ðɪs ˈriː.zən|vì lý do này|For this reason, I want to work for a product company.|Vì lý do này, tôi muốn làm việc cho một công ty sản phẩm.
+I'd say|aɪd ˈseɪ|tôi cho rằng|I'd say my biggest strength is patience.|Tôi cho rằng điểm mạnh lớn nhất của mình là sự kiên nhẫn.
+it depends on|ɪt dɪˈpendz ɑːn|còn tùy vào|It depends on the size of the team.|Điều đó còn tùy vào quy mô của nhóm.
+as far as I know|æz ˈfɑːr æz aɪ ˈnoʊ|theo những gì tôi biết|As far as I know, your team uses English every day.|Theo những gì tôi biết, nhóm của anh chị dùng tiếng Anh hằng ngày.
+compared to|kəmˈperd tuː|so với|Compared to my last job, this role has more ownership.|So với công việc trước, vị trí này có quyền làm chủ nhiều hơn.
+in fact|ɪn ˈfækt|thực tế là|In fact, the project finished one week early.|Thực tế là dự án đã hoàn thành sớm một tuần.
+overall|ˌoʊ.vɚˈɑːl|nhìn chung|Overall, it was a great learning experience.|Nhìn chung, đó là một trải nghiệm học hỏi tuyệt vời.
+the main reason|ðə ˌmeɪn ˈriː.zən|lý do chính|The main reason I applied is your strong product.|Lý do chính khiến tôi ứng tuyển là sản phẩm rất tốt của công ty.
 ##Học hỏi & phát triển
-pick up|pɪk ˈʌp|học được (nhanh, tự nhiên)|I can pick up a new tool in a few weeks.
-knowledge|ˈnɑː.lɪdʒ|kiến thức|I share my knowledge through short internal talks.
-skill set|ˈskɪl ˌset|bộ kỹ năng|My skill set fits this role very well.
-expertise|ˌek.spɚˈtiːz|chuyên môn sâu|My expertise is in building web applications.
-certificate|sɚˈtɪf.ɪ.kət|chứng chỉ|I earned an English certificate last year.
-online course|ˌɑːn.laɪn ˈkɔːrs|khóa học trực tuyến|I took an online course on project management.
-workshop|ˈwɝːk.ʃɑːp|buổi hội thảo thực hành|I attended a workshop on public speaking.
-conference|ˈkɑːn.fɚ.əns|hội nghị|Last year I gave a talk at a local tech conference.
-keep up with|kiːp ˈʌp wɪð|theo kịp|I read articles every week to keep up with new trends.
-up to date|ˌʌp tə ˈdeɪt|cập nhật mới nhất|I try to stay up to date with the industry.
-broaden|ˈbrɑː.dən|mở rộng|I want to broaden my experience beyond web development.
-deepen|ˈdiː.pən|đào sâu|I'd like to deepen my understanding of data.
-side project|ˈsaɪd ˌprɑː.dʒekt|dự án cá nhân ngoài giờ|I built a side project to practice what I learned.
-hobby|ˈhɑː.bi|sở thích|My favorite hobby is reading about history.
-practice|ˈpræk.tɪs|luyện tập|I practice speaking English every day.
-fluent|ˈfluː.ənt|trôi chảy, lưu loát|I'm not fully fluent yet, but I improve every week.
-read up on|riːd ˈʌp ɑːn|tìm đọc kỹ về|Before the interview, I read up on your company.
-learning curve|ˈlɝː.nɪŋ ˌkɝːv|quá trình làm quen với cái mới|The learning curve was steep, but I enjoyed it.
-outside my comfort zone|ˌaʊtˈsaɪd maɪ ˈkʌm.fɚt ˌzoʊn|ra khỏi vùng an toàn|Leading the team pushed me outside my comfort zone.
-role model|ˈroʊl ˌmɑː.dəl|hình mẫu|My first manager was a great role model.
-guidance|ˈɡaɪ.dəns|sự hướng dẫn|With her guidance, I became a better engineer.
-gain experience|ˌɡeɪn ɪkˈspɪr.i.əns|tích lũy kinh nghiệm|I want to gain experience in larger teams.
-master|ˈmæs.tɚ|thành thạo, làm chủ|It took me a year to master the basics.
-self-improvement|ˌself.ɪmˈpruːv.mənt|tự hoàn thiện bản thân|I spend time on self-improvement every weekend.
-on my own|ɑːn maɪ ˈoʊn|tự mình|I learned most of these skills on my own.
+pick up|pɪk ˈʌp|học được (nhanh, tự nhiên)|I can pick up a new tool in a few weeks.|Tôi có thể học một công cụ mới trong vài tuần.
+knowledge|ˈnɑː.lɪdʒ|kiến thức|I share my knowledge through short internal talks.|Tôi chia sẻ kiến thức của mình qua những buổi nói chuyện nội bộ ngắn.
+skill set|ˈskɪl ˌset|bộ kỹ năng|My skill set fits this role very well.|Bộ kỹ năng của tôi rất phù hợp với vị trí này.
+expertise|ˌek.spɚˈtiːz|chuyên môn sâu|My expertise is in building web applications.|Chuyên môn sâu của tôi là xây dựng ứng dụng web.
+certificate|sɚˈtɪf.ɪ.kət|chứng chỉ|I earned an English certificate last year.|Năm ngoái tôi đã lấy được chứng chỉ tiếng Anh.
+online course|ˌɑːn.laɪn ˈkɔːrs|khóa học trực tuyến|I took an online course on project management.|Tôi đã học một khóa học trực tuyến về quản lý dự án.
+workshop|ˈwɝːk.ʃɑːp|buổi hội thảo thực hành|I attended a workshop on public speaking.|Tôi đã tham dự một buổi hội thảo thực hành về kỹ năng thuyết trình.
+conference|ˈkɑːn.fɚ.əns|hội nghị|Last year I gave a talk at a local tech conference.|Năm ngoái tôi đã có một bài nói tại một hội nghị công nghệ ở địa phương.
+keep up with|kiːp ˈʌp wɪð|theo kịp|I read articles every week to keep up with new trends.|Tuần nào tôi cũng đọc bài viết để theo kịp các xu hướng mới.
+up to date|ˌʌp tə ˈdeɪt|cập nhật mới nhất|I try to stay up to date with the industry.|Tôi cố gắng luôn cập nhật mới nhất về ngành.
+broaden|ˈbrɑː.dən|mở rộng|I want to broaden my experience beyond web development.|Tôi muốn mở rộng kinh nghiệm ra ngoài mảng phát triển web.
+deepen|ˈdiː.pən|đào sâu|I'd like to deepen my understanding of data.|Tôi muốn đào sâu hiểu biết của mình về dữ liệu.
+side project|ˈsaɪd ˌprɑː.dʒekt|dự án cá nhân ngoài giờ|I built a side project to practice what I learned.|Tôi đã làm một dự án cá nhân ngoài giờ để thực hành những gì đã học.
+hobby|ˈhɑː.bi|sở thích|My favorite hobby is reading about history.|Sở thích yêu thích của tôi là đọc về lịch sử.
+practice|ˈpræk.tɪs|luyện tập|I practice speaking English every day.|Tôi luyện nói tiếng Anh mỗi ngày.
+fluent|ˈfluː.ənt|trôi chảy, lưu loát|I'm not fully fluent yet, but I improve every week.|Tôi chưa thật sự lưu loát, nhưng tuần nào cũng tiến bộ.
+read up on|riːd ˈʌp ɑːn|tìm đọc kỹ về|Before the interview, I read up on your company.|Trước buổi phỏng vấn, tôi đã tìm đọc kỹ về công ty của anh chị.
+learning curve|ˈlɝː.nɪŋ ˌkɝːv|quá trình làm quen với cái mới|The learning curve was steep, but I enjoyed it.|Quá trình làm quen khá dốc, nhưng tôi rất thích.
+outside my comfort zone|ˌaʊtˈsaɪd maɪ ˈkʌm.fɚt ˌzoʊn|ra khỏi vùng an toàn|Leading the team pushed me outside my comfort zone.|Việc dẫn dắt nhóm đã đưa tôi ra khỏi vùng an toàn.
+role model|ˈroʊl ˌmɑː.dəl|hình mẫu|My first manager was a great role model.|Quản lý đầu tiên của tôi là một hình mẫu tuyệt vời.
+guidance|ˈɡaɪ.dəns|sự hướng dẫn|With her guidance, I became a better engineer.|Nhờ sự hướng dẫn của chị ấy, tôi đã trở thành một kỹ sư tốt hơn.
+gain experience|ˌɡeɪn ɪkˈspɪr.i.əns|tích lũy kinh nghiệm|I want to gain experience in larger teams.|Tôi muốn tích lũy kinh nghiệm trong các nhóm lớn hơn.
+master|ˈmæs.tɚ|thành thạo, làm chủ|It took me a year to master the basics.|Tôi mất một năm để thành thạo những kiến thức nền tảng.
+self-improvement|ˌself.ɪmˈpruːv.mənt|tự hoàn thiện bản thân|I spend time on self-improvement every weekend.|Cuối tuần nào tôi cũng dành thời gian để tự hoàn thiện bản thân.
+on my own|ɑːn maɪ ˈoʊn|tự mình|I learned most of these skills on my own.|Tôi đã tự mình học được phần lớn những kỹ năng này.
 ##Câu hỏi khó & điểm yếu
-weakness|ˈwiːk.nəs|điểm yếu|My weakness is that I sometimes take on too much.
-mistake|mɪˈsteɪk|sai lầm|I made a mistake early in my career and learned a lot from it.
-failure|ˈfeɪl.jɚ|thất bại|That failure taught me to test my ideas early.
-admit|ədˈmɪt|thừa nhận|I admitted my mistake and fixed it the same day.
-take responsibility|teɪk rɪˌspɑːn.səˈbɪl.ə.t̬i|nhận trách nhiệm|I take responsibility for my team's results.
-learn from|ˈlɝːn frʌm|rút kinh nghiệm từ|I always try to learn from my failures.
-criticism|ˈkrɪt̬.ɪ.sɪ.zəm|lời phê bình|I take criticism as a chance to grow.
-perfectionist|pɚˈfek.ʃən.ɪst|người cầu toàn|I'm a bit of a perfectionist, so I set time limits for myself.
-overcome|ˌoʊ.vɚˈkʌm|vượt qua|I worked hard to overcome my fear of public speaking.
-struggle|ˈstrʌɡ.əl|gặp khó khăn, vật lộn|At first, I struggled with meetings in English.
-setback|ˈset.bæk|bước lùi, trở ngại|After a setback, I focus on what I can control.
-gap|ɡæp|khoảng trống (trong CV)|I had a six-month gap in my resume to care for my family.
-career break|kəˈrɪr ˌbreɪk|thời gian tạm nghỉ làm|During my career break, I studied English full time.
-laid off|ˌleɪd ˈɑːf|bị cắt giảm nhân sự|I was laid off when the company closed its Vietnam office.
-cope with|ˈkoʊp wɪð|đương đầu với|I cope with pressure by breaking work into small steps.
-calm|kɑːm|bình tĩnh|I stay calm even when things go wrong.
-patient|ˈpeɪ.ʃənt|kiên nhẫn|I'm patient when I explain things to new members.
-honest|ˈɑː.nɪst|trung thực|I prefer to be honest about problems early.
-work on|ˈwɝːk ɑːn|rèn luyện, cải thiện (điều gì)|I continue to work on my public speaking skills.
-disagreement|ˌdɪs.əˈɡriː.mənt|sự bất đồng|We solved the disagreement with a short meeting.
-regret|rɪˈɡret|điều hối tiếc|My only regret is not asking for help sooner.
-turn down|tɝːn ˈdaʊn|từ chối|I had to turn down an offer because the role wasn't a good match.
-in hindsight|ɪn ˈhaɪnd.saɪt|nhìn lại thì|In hindsight, I should have asked more questions.
-lack of|ˈlæk əv|sự thiếu|The project failed because of a lack of clear goals.
-self-aware|ˌself.əˈwer|hiểu rõ bản thân|Being self-aware helps me know when to ask for help.
+weakness|ˈwiːk.nəs|điểm yếu|My weakness is that I sometimes take on too much.|Điểm yếu của tôi là đôi khi tôi nhận quá nhiều việc.
+mistake|mɪˈsteɪk|sai lầm|I made a mistake early in my career and learned a lot from it.|Tôi đã mắc một sai lầm từ sớm trong sự nghiệp và học được rất nhiều từ đó.
+failure|ˈfeɪl.jɚ|thất bại|That failure taught me to test my ideas early.|Thất bại đó dạy tôi phải kiểm chứng ý tưởng của mình sớm.
+admit|ədˈmɪt|thừa nhận|I admitted my mistake and fixed it the same day.|Tôi đã thừa nhận sai lầm của mình và sửa nó ngay trong ngày.
+take responsibility|teɪk rɪˌspɑːn.səˈbɪl.ə.t̬i|nhận trách nhiệm|I take responsibility for my team's results.|Tôi nhận trách nhiệm về kết quả của team mình.
+learn from|ˈlɝːn frʌm|rút kinh nghiệm từ|I always try to learn from my failures.|Tôi luôn cố gắng rút kinh nghiệm từ những thất bại của mình.
+criticism|ˈkrɪt̬.ɪ.sɪ.zəm|lời phê bình|I take criticism as a chance to grow.|Tôi xem lời phê bình là cơ hội để trưởng thành.
+perfectionist|pɚˈfek.ʃən.ɪst|người cầu toàn|I'm a bit of a perfectionist, so I set time limits for myself.|Tôi hơi cầu toàn một chút, nên tôi tự đặt giới hạn thời gian cho mình.
+overcome|ˌoʊ.vɚˈkʌm|vượt qua|I worked hard to overcome my fear of public speaking.|Tôi đã nỗ lực rất nhiều để vượt qua nỗi sợ nói trước đám đông.
+struggle|ˈstrʌɡ.əl|gặp khó khăn, vật lộn|At first, I struggled with meetings in English.|Lúc đầu, tôi gặp khó khăn với các buổi họp bằng tiếng Anh.
+setback|ˈset.bæk|bước lùi, trở ngại|After a setback, I focus on what I can control.|Sau một bước lùi, tôi tập trung vào những gì mình có thể kiểm soát.
+gap|ɡæp|khoảng trống (trong CV)|I had a six-month gap in my resume to care for my family.|Hồ sơ của tôi có khoảng trống sáu tháng vì tôi nghỉ để chăm sóc gia đình.
+career break|kəˈrɪr ˌbreɪk|thời gian tạm nghỉ làm|During my career break, I studied English full time.|Trong thời gian tạm nghỉ làm, tôi học tiếng Anh toàn thời gian.
+laid off|ˌleɪd ˈɑːf|bị cắt giảm nhân sự|I was laid off when the company closed its Vietnam office.|Tôi bị cắt giảm nhân sự khi công ty đóng văn phòng ở Việt Nam.
+cope with|ˈkoʊp wɪð|đương đầu với|I cope with pressure by breaking work into small steps.|Tôi đương đầu với áp lực bằng cách chia nhỏ công việc thành từng bước.
+calm|kɑːm|bình tĩnh|I stay calm even when things go wrong.|Tôi vẫn giữ bình tĩnh ngay cả khi mọi thứ đi sai hướng.
+patient|ˈpeɪ.ʃənt|kiên nhẫn|I'm patient when I explain things to new members.|Tôi rất kiên nhẫn khi giải thích mọi thứ cho các thành viên mới.
+honest|ˈɑː.nɪst|trung thực|I prefer to be honest about problems early.|Tôi thích trung thực về các vấn đề ngay từ sớm.
+work on|ˈwɝːk ɑːn|rèn luyện, cải thiện (điều gì)|I continue to work on my public speaking skills.|Tôi vẫn tiếp tục rèn luyện kỹ năng thuyết trình của mình.
+disagreement|ˌdɪs.əˈɡriː.mənt|sự bất đồng|We solved the disagreement with a short meeting.|Chúng tôi đã giải quyết sự bất đồng bằng một buổi họp ngắn.
+regret|rɪˈɡret|điều hối tiếc|My only regret is not asking for help sooner.|Điều hối tiếc duy nhất của tôi là đã không nhờ giúp đỡ sớm hơn.
+turn down|tɝːn ˈdaʊn|từ chối|I had to turn down an offer because the role wasn't a good match.|Tôi phải từ chối một lời mời làm việc vì vai trò đó không phù hợp.
+in hindsight|ɪn ˈhaɪnd.saɪt|nhìn lại thì|In hindsight, I should have asked more questions.|Nhìn lại thì lẽ ra tôi nên hỏi nhiều câu hỏi hơn.
+lack of|ˈlæk əv|sự thiếu|The project failed because of a lack of clear goals.|Dự án thất bại vì thiếu mục tiêu rõ ràng.
+self-aware|ˌself.əˈwer|hiểu rõ bản thân|Being self-aware helps me know when to ask for help.|Hiểu rõ bản thân giúp tôi biết khi nào cần nhờ giúp đỡ.
 ##Lý do chuyển việc & định hướng
-reason for leaving|ˈriː.zən fɚ ˈliː.vɪŋ|lý do nghỉ việc|My reason for leaving is that I want to grow in a bigger team.
-new challenge|ˌnuː ˈtʃæl.ɪndʒ|thử thách mới|I'm ready for a new challenge.
-look for|ˈlʊk fɔːr|tìm kiếm|I look for a team where I can keep learning.
-relocate|ˌriːˈloʊ.keɪt|chuyển nơi ở|I'm willing to relocate for the right opportunity.
-career change|kəˈrɪr ˌtʃeɪndʒ|chuyển ngành|After a career change from teaching, I became a developer.
-move on|muːv ˈɑːn|chuyển sang việc khác|After four years, I felt it was time to move on.
-outgrow|ˌaʊtˈɡroʊ|lớn hơn, vượt quá (môi trường cũ)|I feel I'm starting to outgrow my current role.
-limited|ˈlɪm.ɪ.t̬ɪd|hạn chế|Growth opportunities in my company are limited.
-company culture|ˈkʌm.pə.ni ˌkʌl.tʃɚ|văn hóa công ty|I really like your company culture of learning.
-reputation|ˌrep.jəˈteɪ.ʃən|danh tiếng|Your company has a great reputation in the market.
-long-term goal|ˌlɑːŋ.tɝːm ˈɡoʊl|mục tiêu dài hạn|My long-term goal is to become a technical leader.
-short-term goal|ˌʃɔːrt.tɝːm ˈɡoʊl|mục tiêu ngắn hạn|My short-term goal is to learn your product quickly.
-in five years|ɪn ˌfaɪv ˈjɪrz|trong năm năm tới|In five years, I see myself leading a small team.
-aspire to|əˈspaɪr tuː|khao khát, mong muốn trở thành|I aspire to become an engineering manager.
-ideal job|aɪˈdiː.əl ˌdʒɑːb|công việc lý tưởng|My ideal job combines coding and mentoring.
-meaningful|ˈmiː.nɪŋ.fəl|có ý nghĩa|I want to do meaningful work that helps people.
-willing to|ˈwɪl.ɪŋ tuː|sẵn lòng|I'm willing to learn whatever the team needs.
-available|əˈveɪ.lə.bəl|sẵn sàng (nhận việc)|I'm available to start next month.
-commute|kəˈmjuːt|việc đi lại (nhà - công ty)|My commute is only fifteen minutes.
-full-time|ˌfʊlˈtaɪm|toàn thời gian|I'm looking for a full-time position.
-contract|ˈkɑːn.trækt|hợp đồng|My current contract ends in March.
-resign|rɪˈzaɪn|xin nghỉ việc|I plan to resign after I accept an offer.
-opportunity|ˌɑː.pɚˈtuː.nə.t̬i|cơ hội|This is a great opportunity for me to grow.
-dream company|ˌdriːm ˈkʌm.pə.ni|công ty mơ ước|Your company has been my dream company for years.
-step up|step ˈʌp|tiến lên, nhận vai trò lớn hơn|I'm ready to step up and take on more responsibility.
+reason for leaving|ˈriː.zən fɚ ˈliː.vɪŋ|lý do nghỉ việc|My reason for leaving is that I want to grow in a bigger team.|Lý do tôi nghỉ việc là vì tôi muốn phát triển trong một team lớn hơn.
+new challenge|ˌnuː ˈtʃæl.ɪndʒ|thử thách mới|I'm ready for a new challenge.|Tôi đã sẵn sàng cho một thử thách mới.
+look for|ˈlʊk fɔːr|tìm kiếm|I look for a team where I can keep learning.|Tôi tìm kiếm một team nơi tôi có thể tiếp tục học hỏi.
+relocate|ˌriːˈloʊ.keɪt|chuyển nơi ở|I'm willing to relocate for the right opportunity.|Tôi sẵn sàng chuyển nơi ở nếu có cơ hội phù hợp.
+career change|kəˈrɪr ˌtʃeɪndʒ|chuyển ngành|After a career change from teaching, I became a developer.|Sau khi chuyển ngành từ giảng dạy, tôi trở thành lập trình viên.
+move on|muːv ˈɑːn|chuyển sang việc khác|After four years, I felt it was time to move on.|Sau bốn năm, tôi cảm thấy đã đến lúc chuyển sang việc khác.
+outgrow|ˌaʊtˈɡroʊ|lớn hơn, vượt quá (môi trường cũ)|I feel I'm starting to outgrow my current role.|Tôi cảm thấy mình bắt đầu vượt quá vai trò hiện tại.
+limited|ˈlɪm.ɪ.t̬ɪd|hạn chế|Growth opportunities in my company are limited.|Cơ hội phát triển ở công ty tôi khá hạn chế.
+company culture|ˈkʌm.pə.ni ˌkʌl.tʃɚ|văn hóa công ty|I really like your company culture of learning.|Tôi rất thích văn hóa học hỏi của công ty anh chị.
+reputation|ˌrep.jəˈteɪ.ʃən|danh tiếng|Your company has a great reputation in the market.|Công ty anh chị có danh tiếng rất tốt trên thị trường.
+long-term goal|ˌlɑːŋ.tɝːm ˈɡoʊl|mục tiêu dài hạn|My long-term goal is to become a technical leader.|Mục tiêu dài hạn của tôi là trở thành một technical leader.
+short-term goal|ˌʃɔːrt.tɝːm ˈɡoʊl|mục tiêu ngắn hạn|My short-term goal is to learn your product quickly.|Mục tiêu ngắn hạn của tôi là nhanh chóng nắm được sản phẩm của anh chị.
+in five years|ɪn ˌfaɪv ˈjɪrz|trong năm năm tới|In five years, I see myself leading a small team.|Trong năm năm tới, tôi thấy mình dẫn dắt một team nhỏ.
+aspire to|əˈspaɪr tuː|khao khát, mong muốn trở thành|I aspire to become an engineering manager.|Tôi mong muốn trở thành engineering manager.
+ideal job|aɪˈdiː.əl ˌdʒɑːb|công việc lý tưởng|My ideal job combines coding and mentoring.|Công việc lý tưởng của tôi là kết hợp giữa viết code và hướng dẫn người khác.
+meaningful|ˈmiː.nɪŋ.fəl|có ý nghĩa|I want to do meaningful work that helps people.|Tôi muốn làm công việc có ý nghĩa, giúp ích cho mọi người.
+willing to|ˈwɪl.ɪŋ tuː|sẵn lòng|I'm willing to learn whatever the team needs.|Tôi sẵn lòng học bất cứ điều gì team cần.
+available|əˈveɪ.lə.bəl|sẵn sàng (nhận việc)|I'm available to start next month.|Tôi sẵn sàng bắt đầu đi làm vào tháng sau.
+commute|kəˈmjuːt|việc đi lại (nhà - công ty)|My commute is only fifteen minutes.|Tôi đi làm chỉ mất mười lăm phút.
+full-time|ˌfʊlˈtaɪm|toàn thời gian|I'm looking for a full-time position.|Tôi đang tìm một vị trí toàn thời gian.
+contract|ˈkɑːn.trækt|hợp đồng|My current contract ends in March.|Hợp đồng hiện tại của tôi kết thúc vào tháng Ba.
+resign|rɪˈzaɪn|xin nghỉ việc|I plan to resign after I accept an offer.|Tôi dự định xin nghỉ việc sau khi nhận lời mời làm việc.
+opportunity|ˌɑː.pɚˈtuː.nə.t̬i|cơ hội|This is a great opportunity for me to grow.|Đây là một cơ hội tuyệt vời để tôi phát triển.
+dream company|ˌdriːm ˈkʌm.pə.ni|công ty mơ ước|Your company has been my dream company for years.|Công ty anh chị đã là công ty mơ ước của tôi suốt nhiều năm.
+step up|step ˈʌp|tiến lên, nhận vai trò lớn hơn|I'm ready to step up and take on more responsibility.|Tôi sẵn sàng tiến lên và đảm nhận nhiều trách nhiệm hơn.
 ##Công ty, sản phẩm & khách hàng
-customer|ˈkʌs.tə.mɚ|khách hàng|We talked with customers every week to understand them better.
-user|ˈjuː.zɚ|người dùng|Our app has more than one million users.
-product|ˈprɑː.dʌkt|sản phẩm|I love building products that solve real problems.
-feature|ˈfiː.tʃɚ|tính năng|Half of our users tried the new feature in the first month.
-market|ˈmɑːr.kɪt|thị trường|We launched the product in the Japanese market.
-competitor|kəmˈpet̬.ɪ.t̬ɚ|đối thủ cạnh tranh|Our main competitor released a similar feature.
-headquarters|ˈhedˌkwɔːr.t̬ɚz|trụ sở chính|The company's headquarters is in Singapore.
-subsidiary|səbˈsɪd.i.er.i|công ty con|I worked for a Japanese subsidiary in Hanoi.
-partner|ˈpɑːrt.nɚ|đối tác|We worked with partners in three countries.
-business model|ˈbɪz.nɪs ˌmɑː.dəl|mô hình kinh doanh|I like to understand the business model behind a product.
-audience|ˈɑː.di.əns|đối tượng khách hàng|Our audience is mostly small business owners.
-needs|niːdz|nhu cầu|We changed the design to match our customers' needs.
-pain point|ˈpeɪn ˌpɔɪnt|vấn đề khiến khách hàng khó chịu|We focused on the biggest pain point for our users.
-demand|dɪˈmænd|nhu cầu thị trường|There was high demand for the new service.
-expand|ɪkˈspænd|mở rộng|The company expanded to two new countries.
-fast-growing|ˌfæstˈɡroʊ.ɪŋ|phát triển nhanh|I want to join a fast-growing company.
-well-established|ˌwel.ɪˈstæb.lɪʃt|lâu năm, vững mạnh|It's a well-established company with a strong name.
-brand|brænd|thương hiệu|The redesign made our brand look more modern.
-service|ˈsɝː.vɪs|dịch vụ|We provide services to banks and insurance companies.
-founder|ˈfaʊn.dɚ|nhà sáng lập|I worked directly with the founder of the startup.
-management|ˈmæn.ɪdʒ.mənt|ban lãnh đạo, quản lý|Management supported our idea from the start.
-budget|ˈbʌdʒ.ɪt|ngân sách|We finished the project under budget.
-profit|ˈprɑː.fɪt|lợi nhuận|The new feature helped increase profit by ten percent.
-loyal|ˈlɔɪ.əl|trung thành|Our loyal customers gave us valuable feedback.
-value proposition|ˈvæl.juː ˌprɑː.pəˈzɪʃ.ən|giá trị sản phẩm mang lại cho khách hàng|I can explain our product's value proposition in one sentence.
+customer|ˈkʌs.tə.mɚ|khách hàng|We talked with customers every week to understand them better.|Chúng tôi trò chuyện với khách hàng mỗi tuần để hiểu họ hơn.
+user|ˈjuː.zɚ|người dùng|Our app has more than one million users.|Ứng dụng của chúng tôi có hơn một triệu người dùng.
+product|ˈprɑː.dʌkt|sản phẩm|I love building products that solve real problems.|Tôi thích xây dựng những sản phẩm giải quyết các vấn đề thực tế.
+feature|ˈfiː.tʃɚ|tính năng|Half of our users tried the new feature in the first month.|Một nửa số người dùng của chúng tôi đã thử tính năng mới trong tháng đầu tiên.
+market|ˈmɑːr.kɪt|thị trường|We launched the product in the Japanese market.|Chúng tôi đã ra mắt sản phẩm tại thị trường Nhật Bản.
+competitor|kəmˈpet̬.ɪ.t̬ɚ|đối thủ cạnh tranh|Our main competitor released a similar feature.|Đối thủ cạnh tranh chính của chúng tôi đã ra mắt một tính năng tương tự.
+headquarters|ˈhedˌkwɔːr.t̬ɚz|trụ sở chính|The company's headquarters is in Singapore.|Trụ sở chính của công ty đặt tại Singapore.
+subsidiary|səbˈsɪd.i.er.i|công ty con|I worked for a Japanese subsidiary in Hanoi.|Tôi từng làm cho một công ty con của Nhật ở Hà Nội.
+partner|ˈpɑːrt.nɚ|đối tác|We worked with partners in three countries.|Chúng tôi làm việc với các đối tác ở ba quốc gia.
+business model|ˈbɪz.nɪs ˌmɑː.dəl|mô hình kinh doanh|I like to understand the business model behind a product.|Tôi thích tìm hiểu mô hình kinh doanh đằng sau một sản phẩm.
+audience|ˈɑː.di.əns|đối tượng khách hàng|Our audience is mostly small business owners.|Đối tượng khách hàng của chúng tôi chủ yếu là các chủ doanh nghiệp nhỏ.
+needs|niːdz|nhu cầu|We changed the design to match our customers' needs.|Chúng tôi đã thay đổi thiết kế cho phù hợp với nhu cầu của khách hàng.
+pain point|ˈpeɪn ˌpɔɪnt|vấn đề khiến khách hàng khó chịu|We focused on the biggest pain point for our users.|Chúng tôi tập trung vào vấn đề khiến người dùng khó chịu nhất.
+demand|dɪˈmænd|nhu cầu thị trường|There was high demand for the new service.|Dịch vụ mới có nhu cầu thị trường rất cao.
+expand|ɪkˈspænd|mở rộng|The company expanded to two new countries.|Công ty đã mở rộng sang hai quốc gia mới.
+fast-growing|ˌfæstˈɡroʊ.ɪŋ|phát triển nhanh|I want to join a fast-growing company.|Tôi muốn gia nhập một công ty đang phát triển nhanh.
+well-established|ˌwel.ɪˈstæb.lɪʃt|lâu năm, vững mạnh|It's a well-established company with a strong name.|Đó là một công ty lâu năm, vững mạnh với cái tên uy tín.
+brand|brænd|thương hiệu|The redesign made our brand look more modern.|Việc thiết kế lại giúp thương hiệu của chúng tôi trông hiện đại hơn.
+service|ˈsɝː.vɪs|dịch vụ|We provide services to banks and insurance companies.|Chúng tôi cung cấp dịch vụ cho các ngân hàng và công ty bảo hiểm.
+founder|ˈfaʊn.dɚ|nhà sáng lập|I worked directly with the founder of the startup.|Tôi đã làm việc trực tiếp với nhà sáng lập của startup đó.
+management|ˈmæn.ɪdʒ.mənt|ban lãnh đạo, quản lý|Management supported our idea from the start.|Ban lãnh đạo ủng hộ ý tưởng của chúng tôi ngay từ đầu.
+budget|ˈbʌdʒ.ɪt|ngân sách|We finished the project under budget.|Chúng tôi hoàn thành dự án dưới mức ngân sách.
+profit|ˈprɑː.fɪt|lợi nhuận|The new feature helped increase profit by ten percent.|Tính năng mới đã giúp tăng lợi nhuận lên mười phần trăm.
+loyal|ˈlɔɪ.əl|trung thành|Our loyal customers gave us valuable feedback.|Những khách hàng trung thành của chúng tôi đã đưa ra phản hồi rất giá trị.
+value proposition|ˈvæl.juː ˌprɑː.pəˈzɪʃ.ən|giá trị sản phẩm mang lại cho khách hàng|I can explain our product's value proposition in one sentence.|Tôi có thể giải thích giá trị mà sản phẩm của chúng tôi mang lại cho khách hàng chỉ trong một câu.
 ##Cụm từ thuyết phục
-align with|əˈlaɪn wɪð|phù hợp với|My goals align with your company's mission.
-a good fit|ə ɡʊd fɪt|người phù hợp|I believe I'm a good fit for this role.
-bring value|brɪŋ ˈvæl.juː|mang lại giá trị|I can bring value with my experience in growing products.
-hit the ground running|hɪt ðə ɡraʊnd ˈrʌn.ɪŋ|bắt tay vào việc ngay|I know your tech stack well, so I can hit the ground running.
-long-term commitment|ˈlɑːŋ.tɝːm kəˈmɪt.mənt|gắn bó lâu dài|I'm looking for a long-term commitment with a stable team.
-culture fit|ˈkʌl.tʃɚ fɪt|hợp văn hóa công ty|I think I'm a culture fit because I value openness and learning.
-mission|ˈmɪʃ.ən|sứ mệnh|Your mission of helping people find better jobs really inspires me.
-vision|ˈvɪʒ.ən|tầm nhìn|I share the company's vision for the product.
-core values|kɔːr ˈvæl.juːz|giá trị cốt lõi|Ownership is one of your core values, and it's also important to me.
-eager to|ˈiː.ɡɚ tuː|háo hức muốn|I'm eager to take on more responsibility.
-excited about|ɪkˈsaɪ.t̬ɪd əˈbaʊt|hào hứng với|I'm excited about the chance to work on a large-scale product.
-I'm confident that|aɪm ˈkɑːn.fə.dənt ðæt|tôi tự tin rằng|I'm confident that I can help your team move faster.
-strength|streŋθ|điểm mạnh|My main strength is solving performance problems.
-area for improvement|ˈer.i.ə fɚ ɪmˈpruːv.mənt|điểm cần cải thiện|An area for improvement is public speaking, and I'm working on it.
-career goal|kəˈrɪr ɡoʊl|mục tiêu nghề nghiệp|My career goal is to become a senior engineer within three years.
-growth opportunity|ɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i|cơ hội phát triển|This role is a great growth opportunity for me.
-challenge myself|ˈtʃæl.ɪndʒ maɪˈself|thử thách bản thân|I want to challenge myself with bigger technical problems.
-make a difference|meɪk ə ˈdɪf.ɚ.əns|tạo ra khác biệt|I want to make a difference for real users.
-track record|ˈtræk ˌrek.ɚd|thành tích đã có|I have a strong track record of delivering projects on time.
-proven|ˈpruː.vən|đã được chứng minh|I have proven experience in building secure payment systems.
-transferable skills|trænsˈfɝː.ə.bəl skɪlz|kỹ năng dùng được ở nhiều nơi|My transferable skills include communication and problem-solving.
-stand out|stænd aʊt|nổi bật|What makes me stand out is my focus on business impact.
-ramp up|ræmp ʌp|bắt nhịp nhanh|I can ramp up quickly on a new project.
-motivated by|ˈmoʊ.t̬ə.veɪ.t̬ɪd baɪ|có động lực từ|I'm motivated by solving hard problems.
-keen on|kiːn ɑːn|rất thích|I'm keen on learning more about system design.
+align with|əˈlaɪn wɪð|phù hợp với|My goals align with your company's mission.|Mục tiêu của tôi phù hợp với sứ mệnh của công ty anh chị.
+a good fit|ə ɡʊd fɪt|người phù hợp|I believe I'm a good fit for this role.|Tôi tin mình là người phù hợp với vị trí này.
+bring value|brɪŋ ˈvæl.juː|mang lại giá trị|I can bring value with my experience in growing products.|Tôi có thể mang lại giá trị nhờ kinh nghiệm phát triển sản phẩm.
+hit the ground running|hɪt ðə ɡraʊnd ˈrʌn.ɪŋ|bắt tay vào việc ngay|I have done this kind of work before, so I can hit the ground running.|Tôi đã từng làm công việc tương tự, nên tôi có thể bắt tay vào việc ngay.
+long-term commitment|ˈlɑːŋ.tɝːm kəˈmɪt.mənt|gắn bó lâu dài|I'm looking for a long-term commitment with a stable team.|Tôi đang tìm sự gắn bó lâu dài với một team ổn định.
+culture fit|ˈkʌl.tʃɚ fɪt|hợp văn hóa công ty|I think I'm a culture fit because I value openness and learning.|Tôi nghĩ mình hợp với văn hóa công ty vì tôi coi trọng sự cởi mở và học hỏi.
+mission|ˈmɪʃ.ən|sứ mệnh|Your mission of helping people find better jobs really inspires me.|Sứ mệnh giúp mọi người tìm được công việc tốt hơn của công ty thực sự truyền cảm hứng cho tôi.
+vision|ˈvɪʒ.ən|tầm nhìn|I share the company's vision for the product.|Tôi đồng cảm với tầm nhìn của công ty về sản phẩm.
+core values|kɔːr ˈvæl.juːz|giá trị cốt lõi|Ownership is one of your core values, and it's also important to me.|Tinh thần làm chủ là một trong những giá trị cốt lõi của anh chị, và nó cũng rất quan trọng với tôi.
+eager to|ˈiː.ɡɚ tuː|háo hức muốn|I'm eager to take on more responsibility.|Tôi háo hức muốn đảm nhận nhiều trách nhiệm hơn.
+excited about|ɪkˈsaɪ.t̬ɪd əˈbaʊt|hào hứng với|I'm excited about the chance to work on a large-scale product.|Tôi rất hào hứng với cơ hội làm việc trên một sản phẩm quy mô lớn.
+I'm confident that|aɪm ˈkɑːn.fə.dənt ðæt|tôi tự tin rằng|I'm confident that I can help your team move faster.|Tôi tự tin rằng mình có thể giúp team của anh chị làm việc nhanh hơn.
+strength|streŋθ|điểm mạnh|My main strength is solving performance problems.|Điểm mạnh chính của tôi là giải quyết các vấn đề về hiệu năng.
+area for improvement|ˈer.i.ə fɚ ɪmˈpruːv.mənt|điểm cần cải thiện|An area for improvement is public speaking, and I'm working on it.|Một điểm cần cải thiện của tôi là kỹ năng nói trước đám đông, và tôi đang rèn luyện nó.
+career goal|kəˈrɪr ɡoʊl|mục tiêu nghề nghiệp|My career goal is to become a senior engineer within three years.|Mục tiêu nghề nghiệp của tôi là trở thành senior engineer trong vòng ba năm.
+growth opportunity|ɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i|cơ hội phát triển|This role is a great growth opportunity for me.|Vai trò này là một cơ hội phát triển tuyệt vời đối với tôi.
+challenge myself|ˈtʃæl.ɪndʒ maɪˈself|thử thách bản thân|I want to challenge myself with bigger technical problems.|Tôi muốn thử thách bản thân với những bài toán kỹ thuật lớn hơn.
+make a difference|meɪk ə ˈdɪf.ɚ.əns|tạo ra khác biệt|I want to make a difference for real users.|Tôi muốn tạo ra sự khác biệt cho người dùng thực.
+track record|ˈtræk ˌrek.ɚd|thành tích đã có|I have a strong track record of delivering projects on time.|Tôi có thành tích vững chắc trong việc bàn giao dự án đúng hạn.
+proven|ˈpruː.vən|đã được chứng minh|I have proven experience in building secure payment systems.|Tôi có kinh nghiệm đã được chứng minh trong việc xây dựng các hệ thống thanh toán an toàn.
+transferable skills|trænsˈfɝː.ə.bəl skɪlz|kỹ năng dùng được ở nhiều nơi|My transferable skills include communication and problem-solving.|Các kỹ năng có thể áp dụng ở nhiều nơi của tôi gồm giao tiếp và giải quyết vấn đề.
+stand out|stænd aʊt|nổi bật|What makes me stand out is my focus on business impact.|Điều giúp tôi nổi bật là sự tập trung vào tác động đối với kinh doanh.
+ramp up|ræmp ʌp|bắt nhịp nhanh|I can ramp up quickly on a new project.|Tôi có thể bắt nhịp nhanh với một dự án mới.
+motivated by|ˈmoʊ.t̬ə.veɪ.t̬ɪd baɪ|có động lực từ|I'm motivated by solving hard problems.|Tôi có động lực từ việc giải quyết những vấn đề khó.
+keen on|kiːn ɑːn|rất thích|I'm keen on learning more about system design.|Tôi rất thích tìm hiểu thêm về system design.
 ##Hỏi ngược & đàm phán
-team size|ˈtiːm ˌsaɪz|quy mô nhóm|What is the team size for this project?
-team structure|tiːm ˈstrʌk.tʃɚ|cơ cấu team|What does the team structure look like?
-onboarding|ˈɑːnˌbɔːr.dɪŋ|hội nhập nhân viên mới|How does onboarding work for new developers?
-work environment|ˈwɝːk ɪnˌvaɪ.rən.mənt|môi trường làm việc|How would you describe the work environment here?
-career development|kəˈrɪr dɪˈvel.əp.mənt|phát triển sự nghiệp|What opportunities are there for career development?
-promotion|prəˈmoʊ.ʃən|thăng chức|How does promotion work in the engineering team?
-performance review|pɚˈfɔːr.məns rɪˈvjuː|đánh giá hiệu suất|How often do you have a performance review?
-salary expectation|ˈsæl.ɚ.i ˌek.spekˈteɪ.ʃən|mức lương mong muốn|My salary expectation is around 2,000 to 2,500 dollars per month.
-compensation|ˌkɑːm.pənˈseɪ.ʃən|đãi ngộ|Could you share more about the compensation for this role?
-benefits|ˈben.ə.fɪts|phúc lợi|What benefits do you offer, such as health insurance?
-package|ˈpæk.ɪdʒ|gói đãi ngộ|I'm open to discussing the whole package, not just the salary.
-bonus|ˈboʊ.nəs|thưởng|Is there a performance bonus at the end of the year?
-negotiable|nəˈɡoʊ.ʃi.ə.bəl|có thể thương lượng|Is the salary negotiable?
-notice period|ˈnoʊ.t̬ɪs ˈpɪr.i.əd|thời gian báo nghỉ việc|My notice period at my current company is 30 days.
-probation|proʊˈbeɪ.ʃən|thử việc|How long is the probation period?
-remote|rɪˈmoʊt|làm từ xa|Is this position fully remote?
-hybrid|ˈhaɪ.brɪd|kết hợp tại nhà và văn phòng|I prefer a hybrid model with two office days a week.
-on-site|ˌɑːnˈsaɪt|làm tại văn phòng|I'm happy to work on-site if needed.
-working hours|ˈwɝː.kɪŋ aʊrz|giờ làm việc|What are the usual working hours?
-overtime|ˈoʊ.vɚ.taɪm|làm thêm giờ|How often does the team need to work overtime?
-work-life balance|ˌwɝːkˈlaɪf ˈbæl.əns|cân bằng công việc và cuộc sống|How does the company support work-life balance?
-training budget|ˈtreɪ.nɪŋ ˈbʌdʒ.ɪt|ngân sách đào tạo|Is there a training budget for courses and conferences?
-next steps|nekst steps|các bước tiếp theo|What are the next steps in the hiring process?
-timeline|ˈtaɪm.laɪn|lộ trình tuyển dụng|What is the timeline for making a decision?
-offer letter|ˈɑː.fɚ ˈlet̬.ɚ|thư mời nhận việc|When can I expect to receive the offer letter?
+team size|ˈtiːm ˌsaɪz|quy mô nhóm|What is the team size for this project?|Quy mô nhóm của dự án này là bao nhiêu người?
+team structure|tiːm ˈstrʌk.tʃɚ|cơ cấu team|What does the team structure look like?|Cơ cấu team như thế nào ạ?
+onboarding|ˈɑːnˌbɔːr.dɪŋ|hội nhập nhân viên mới|How does onboarding work for new developers?|Quy trình hội nhập dành cho lập trình viên mới diễn ra như thế nào?
+work environment|ˈwɝːk ɪnˌvaɪ.rən.mənt|môi trường làm việc|How would you describe the work environment here?|Anh chị mô tả môi trường làm việc ở đây như thế nào?
+career development|kəˈrɪr dɪˈvel.əp.mənt|phát triển sự nghiệp|What opportunities are there for career development?|Ở đây có những cơ hội phát triển sự nghiệp nào?
+promotion|prəˈmoʊ.ʃən|thăng chức|How does promotion work in the engineering team?|Việc thăng chức trong team engineering diễn ra như thế nào?
+performance review|pɚˈfɔːr.məns rɪˈvjuː|đánh giá hiệu suất|How often do you have a performance review?|Công ty đánh giá hiệu suất bao lâu một lần?
+salary expectation|ˈsæl.ɚ.i ˌek.spekˈteɪ.ʃən|mức lương mong muốn|My salary expectation is around 2,000 to 2,500 dollars per month.|Mức lương mong muốn của tôi khoảng 2.000 đến 2.500 đô la mỗi tháng.
+compensation|ˌkɑːm.pənˈseɪ.ʃən|đãi ngộ|Could you share more about the compensation for this role?|Anh chị có thể chia sẻ thêm về chế độ đãi ngộ cho vị trí này không?
+benefits|ˈben.ə.fɪts|phúc lợi|What benefits do you offer, such as health insurance?|Công ty có những phúc lợi gì, chẳng hạn như bảo hiểm sức khỏe?
+package|ˈpæk.ɪdʒ|gói đãi ngộ|I'm open to discussing the whole package, not just the salary.|Tôi sẵn sàng trao đổi về toàn bộ gói đãi ngộ, không chỉ riêng mức lương.
+bonus|ˈboʊ.nəs|thưởng|Is there a performance bonus at the end of the year?|Cuối năm có thưởng theo hiệu suất không ạ?
+negotiable|nəˈɡoʊ.ʃi.ə.bəl|có thể thương lượng|Is the salary negotiable?|Mức lương có thể thương lượng không ạ?
+notice period|ˈnoʊ.t̬ɪs ˈpɪr.i.əd|thời gian báo nghỉ việc|My notice period at my current company is 30 days.|Thời gian báo nghỉ việc của tôi ở công ty hiện tại là 30 ngày.
+probation|proʊˈbeɪ.ʃən|thử việc|How long is the probation period?|Thời gian thử việc kéo dài bao lâu ạ?
+remote|rɪˈmoʊt|làm từ xa|Is this position fully remote?|Vị trí này có làm việc từ xa hoàn toàn không ạ?
+hybrid|ˈhaɪ.brɪd|kết hợp tại nhà và văn phòng|I prefer a hybrid model with two office days a week.|Tôi thích mô hình kết hợp, với hai ngày làm ở văn phòng mỗi tuần.
+on-site|ˌɑːnˈsaɪt|làm tại văn phòng|I'm happy to work on-site if needed.|Tôi sẵn lòng làm việc tại văn phòng nếu cần.
+working hours|ˈwɝː.kɪŋ aʊrz|giờ làm việc|What are the usual working hours?|Giờ làm việc thông thường là như thế nào ạ?
+overtime|ˈoʊ.vɚ.taɪm|làm thêm giờ|How often does the team need to work overtime?|Team có thường phải làm thêm giờ không ạ?
+work-life balance|ˌwɝːkˈlaɪf ˈbæl.əns|cân bằng công việc và cuộc sống|How does the company support work-life balance?|Công ty hỗ trợ cân bằng công việc và cuộc sống như thế nào?
+training budget|ˈtreɪ.nɪŋ ˈbʌdʒ.ɪt|ngân sách đào tạo|Is there a training budget for courses and conferences?|Có ngân sách đào tạo cho các khóa học và hội nghị không ạ?
+next steps|nekst steps|các bước tiếp theo|What are the next steps in the hiring process?|Các bước tiếp theo trong quy trình tuyển dụng là gì ạ?
+timeline|ˈtaɪm.laɪn|lộ trình tuyển dụng|What is the timeline for making a decision?|Lộ trình để đưa ra quyết định tuyển dụng như thế nào ạ?
+offer letter|ˈɑː.fɚ ˈlet̬.ɚ|thư mời nhận việc|When can I expect to receive the offer letter?|Khi nào tôi có thể nhận được thư mời nhận việc ạ?
 `;
 
 const G=[],W=[];
-RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##')){G.push(l.slice(2));return}const [w,ipa,vi,ex]=l.split('|');W.push({id:W.length,w,ipa,vi,ex:ex||'',g:G.length-1})});
-const DAYS=Math.ceil(W.length/10);
+RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##')){G.push(l.slice(2));return}const [w,ipa,vi,ex,exv]=l.split('|');W.push({id:W.length,w,ipa,vi,ex:ex||'',exv:exv||'',g:G.length-1})});
+const PER=25,DAYS=Math.ceil(W.length/PER);
 const REG=['Làng Khởi Đầu','Thung lũng Công Việc','Đồi Thành Tích','Cổng Đồng Đội','Đầm lầy Thử Thách','Rừng Thành Quả','Đấu trường Lập Luận','Tháp Rèn Luyện','Thư viện Định Hướng','Lâu đài Phỏng vấn'];
 const REGC=['#e59aa6','#e9c46a','#8fc79a','#86b8d6','#d9a07a','#ab9fdb','#d6b35a','#9fcf7a','#c39bd3','#ee8a96'];
-const regionOf=d=>Math.floor((d-1)/5);
-const lesson=d=>W.slice((d-1)*10,d*10);
+const regionOf=d=>Math.floor((d-1)/2);
+const lesson=d=>W.slice((d-1)*PER,d*PER);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1055,12 +1062,13 @@ const Music={on:false,timer:0,step:0,next:0,gain:null,
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hl(s,w){const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+w.length))+'</mark>'+esc(s.slice(i+w.length))}
 function cloze(s,w){const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?null:esc(s.slice(0,i))+'<u aria-label="chỗ trống"></u>'+esc(s.slice(i+w.length))}
-function exHtml(x){if(!x.ex)return '';return `<p class="ex"><span lang="en">${hl(x.ex,x.w)}</span>${TTS?` <button class="exb" data-ex="${x.id}" aria-label="Nghe câu ví dụ">${ICON}<span>Nghe câu</span></button>`:''}</p>`}
+function exHtml(x){if(!x.ex)return '';return `<p class="ex"><span lang="en">${hl(x.ex,x.w)}</span>${TTS?` <button class="exb" data-ex="${x.id}" aria-label="Nghe câu ví dụ">${ICON}<span>Nghe câu</span></button>`:''}${x.exv?`<span class="exv">${esc(x.exv)}</span>`:''}</p>`}
 
 /* ---------- state ---------- */
 const KEY='rails-english-500';
-const fresh=()=>({v:2,start:today(),extra:0,done:{},scores:{},xp:0,battles:{played:0,won:0},bw:{},dv:2,ed:{},star:{},known:{}});
-const norm=x=>({v:2,start:typeof x?.start==='string'?x.start:today(),extra:+x?.extra||0,done:{...(x?.done||{})},scores:{...(x?.scores||{})},
+const fresh=()=>({v:2,start:today(),extra:0,done:{},scores:{},xp:0,battles:{played:0,won:0},bw:{},dv:2,lv:25,ed:{},star:{},known:{}});
+function conv25(done){const o={};for(let k=1;k<=20;k++){const a=Math.floor(25*(k-1)/10)+1,b=Math.floor((25*k-1)/10)+1;let last='';for(let d=a;d<=b;d++){if(!done[d]){last=null;break}if(done[d]>last)last=done[d]}if(last)o[k]=last}return o}
+const norm=x=>(x&&x.lv!==25&&(x={...x,lv:25,done:conv25(x.done||{}),scores:{},bw:{}}),{v:2,lv:25,start:typeof x?.start==='string'?x.start:today(),extra:+x?.extra||0,done:{...(x?.done||{})},scores:{...(x?.scores||{})},
   xp:+x?.xp||0,battles:{played:+x?.battles?.played||0,won:+x?.battles?.won||0},bw:{...(x?.bw||{})},dv:2,ed:{...(x?.dv===2&&x?.ed||{})},star:{...(x?.dv===2&&x?.star||{})},known:{...(x?.dv===2&&x?.known||{})}});
 let S=(()=>{try{const s=localStorage.getItem(KEY);if(!s)return fresh();const n=norm(JSON.parse(s));if(!JSON.parse(s).xp)n.xp=Object.keys(n.done).length*50;return n}catch(e){return fresh()}})();
 let ref=null,saving=false,again=false;
@@ -1079,7 +1087,7 @@ function merge(a,b){
   for(const k in b.done)if(!m.done[k])m.done[k]=b.done[k];
   for(const k in b.bw)m.bw[k]=1;
   for(const f of ['ed','star','known'])for(const k in b[f])if(!m[f][k]||(+b[f][k].at||0)>(+m[f][k].at||0))m[f][k]=b[f][k];
-  for(const k in b.scores){const x=m.scores[k],y=b.scores[k];if(!x)m.scores[k]=y;else m.scores[k]={best:Math.max(x.best,y.best),last:(y.at||'')>(x.at||'')?y.last:x.last,at:(y.at||'')>(x.at||'')?y.at:x.at}}
+  for(const k in b.scores){const x=m.scores[k],y=b.scores[k];if(!x)m.scores[k]=y;else m.scores[k]={n:x.n||y.n,best:Math.max(x.best,y.best),last:(y.at||'')>(x.at||'')?y.last:x.last,at:(y.at||'')>(x.at||'')?y.at:x.at}}
   return m;
 }
 const unlocked=()=>Math.min(DAYS,Math.max(1,diff(S.start,today())+1+S.extra));
@@ -1090,7 +1098,7 @@ const level=()=>Math.floor(S.xp/200)+1;
 const title=l=>TITLES.filter(t=>l>=t[0]).pop()[1];
 function gainXP(n,msg){if(n<=0)return;const before=level();S.xp+=n;const after=level();if(!isGame())return;toast(after>before?`Lên cấp ${after}: ${title(after)}!`:`+${n} XP${msg?' · '+msg:''}`)}
 let tt=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-const stars=s=>!s?'':s.best>=9?'★★★':s.best>=7?'★★☆':s.best>=5?'★☆☆':'☆☆☆';
+const sn=s=>s.n||PER,stars=s=>{if(!s)return '';const r=s.best/sn(s);return r>=.9?'★★★':r>=.7?'★★☆':r>=.5?'★☆☆':'☆☆☆'};
 
 /* ---------- view state ---------- */
 function view(){const h=location.hash.slice(1);return ({'trang-chu':1,'hoc':1,'flashcard':1,'kiem-tra':1,'lo-trinh':1,'tu-vung':1,'ban-do':1,'than-chu':1,'dau-phep':1})[h]?h:'trang-chu'}
@@ -1102,11 +1110,11 @@ let cur=nextDay(),hideVi=false,Q=null,qDay=null,B=null,bDay=null,raf=0;
 const PXBTN=()=>`<a class="pxbtn" href="#ban-do"><svg viewBox="0 0 28 35" aria-hidden="true">${sprite(WIZ,WIZP,0,0,1)}</svg><span>Witch Adventure</span><em>BETA</em></a>`;
 function header(){
   const m=modeOf(),dd=doneDays().length;
-  if(m==='home'){$('hero').innerHTML=`<span class="chip"><b>${dd*10}</b>/500 từ đã học</span>`;return}
-  if(m==='classic'){$('hero').innerHTML=`<span class="chip"><b>${dd*10}</b>/500 từ · ngày <b>${nextDay()}</b>/${DAYS}</span>${PXBTN()}`;return}
+  if(m==='home'){$('hero').innerHTML=`<span class="chip"><b>${dd*PER}</b>/500 từ đã học</span>`;return}
+  if(m==='classic'){$('hero').innerHTML=`<span class="chip"><b>${dd*PER}</b>/500 từ · bài <b>${nextDay()}</b>/${DAYS}</span>${PXBTN()}`;return}
   const l=level(),inLvl=S.xp%200;
   $('hero').innerHTML=`<div class="lvl"><b>${l}</b><div><strong>${title(l)}</strong><div class="xp" title="${inLvl}/200 XP"><i style="width:${inLvl/2}%"></i></div><span>${S.xp} XP</span></div></div>
-  <div class="chips"><span class="chip"><b>${dd*10}</b>/500 thần chú</span><span class="chip"><b>${S.battles.won}</b> trận thắng</span></div><a class="btnlink" href="#hoc">Chế độ học thường</a>`;
+  <div class="chips"><span class="chip"><b>${dd*PER}</b>/500 thần chú</span><span class="chip"><b>${S.battles.won}</b> trận thắng</span></div><a class="btnlink" href="#hoc">Chế độ học thường</a>`;
 }
 const groupsOf=list=>[...new Set(list.map(x=>G[x.g]))].join(' · ');
 
@@ -1149,9 +1157,9 @@ function renderMap(){
     <div class="qbody"><div><p class="kick">Chặng ${nd} / ${DAYS} · ${REG[r]}</p><h2>${S.done[nd]?'Bạn đã đi hết các chặng đang mở':'Chặng tiếp theo đang chờ'}</h2>
     <p>${S.done[nd]?'Chặng mới mở vào ngày mai. Trong lúc chờ, hãy đấu phép để ôn thần chú cũ.':esc(groupsOf(lesson(nd)))}</p></div>
     <div class="tools"><button class="pri" data-day="${nd}">Học thần chú chặng ${nd}</button><button data-nav="dau-phep" ${dd?'':'disabled'}>Đấu phép</button></div></div></div>
-  <div class="head"><div><p class="kick">10 vùng đất · 50 chặng</p><h2>Bản đồ phiêu lưu</h2><p class="g">★ là điểm kiểm tra tốt nhất; chữ “thắng” nghĩa là đã thắng trận đấu phép của chặng đó.</p></div><div class="tools"><button id="reset">Đặt lại hành trình</button></div></div>
-  <div class="regions">${REG.map((name,ri)=>{const days=[1,2,3,4,5].map(k=>ri*5+k),dn=days.filter(d=>S.done[d]).length,lock=days[0]>u;
-    return `<div class="region panel${lock?' lock':''}"><div class="medal" style="background:${REGC[ri]}">${ri+1}</div><div><h3>${name}</h3><p>${esc(G[ri*2])} · ${esc(G[ri*2+1])}</p><div class="rprog" title="${dn}/5 chặng"><i style="width:${dn*20}%"></i></div></div>
+  <div class="head"><div><p class="kick">10 vùng đất · 20 chặng</p><h2>Bản đồ phiêu lưu</h2><p class="g">★ là điểm kiểm tra tốt nhất; chữ “thắng” nghĩa là đã thắng trận đấu phép của chặng đó.</p></div><div class="tools"><button id="reset">Đặt lại hành trình</button></div></div>
+  <div class="regions">${REG.map((name,ri)=>{const days=[1,2].map(k=>ri*2+k),dn=days.filter(d=>S.done[d]).length,lock=days[0]>u;
+    return `<div class="region panel${lock?' lock':''}"><div class="medal" style="background:${REGC[ri]}">${ri+1}</div><div><h3>${name}</h3><p>${esc(G[ri*2])} · ${esc(G[ri*2+1])}</p><div class="rprog" title="${dn}/2 chặng"><i style="width:${dn*50}%"></i></div></div>
     <div class="nodes">${days.map(d=>{const l=d>u,c=S.done[d]?'d':d===nd&&!l?'t':l?'l':'';
       return `<div class="node ${c}"><button data-day="${d}" ${l?'disabled':''} aria-label="Chặng ${d}${S.done[d]?', đã học':l?', chưa mở':''}">${d}</button><span class="${S.bw[d]?'c':''}">${S.bw[d]?'thắng':stars(S.scores[d])}</span></div>`}).join('')}</div></div>`}).join('')}</div>`;
   const tr=document.getElementById('trail'),me=document.getElementById('me');
@@ -1164,8 +1172,8 @@ function renderLearn(){
   const L=lesson(cur),done=!!S.done[cur],isLast=cur===DAYS;
   $('v-hoc').innerHTML=`
   <div class="head">
-    <div><p class="kick">${T(`Ngày ${cur} / ${DAYS}`,`Chặng ${cur} / ${DAYS} · ${REG[regionOf(cur)]}`)}</p>
-    <h2>${done?T('Ôn lại 10 từ','Ôn lại 10 thần chú'):T('10 từ mới hôm nay','10 thần chú mới')}</h2>
+    <div><p class="kick">${T(`Bài ${cur} / ${DAYS}`,`Chặng ${cur} / ${DAYS} · ${REG[regionOf(cur)]}`)}</p>
+    <h2>${done?T('Ôn lại 25 từ','Ôn lại 25 thần chú'):T('25 từ mới','25 thần chú mới')}</h2>
     <p class="g">${esc(groupsOf(L))}</p></div>
     <div class="tools">
       <button id="hideBtn" aria-pressed="${hideVi}">${hideVi?'Hiện nghĩa':'Ẩn nghĩa để tự kiểm tra'}</button>
@@ -1181,8 +1189,8 @@ function renderLearn(){
     </li>`).join('')}</ol>
   <div class="foot">
     ${done
-      ?T(`<span class="badge">Đã thuộc ngày ${cur}</span><button class="pri" id="toQuiz">Làm bài kiểm tra ngày ${cur}</button>`,`<span class="badge">Đã thuộc chặng ${cur}</span><button class="pri" id="toBattle">Đấu phép chặng ${cur}</button>`)+(!isLast?(cur+1<=u?`<button id="goNext">Sang ${T('ngày','chặng')} ${cur+1}</button>`:`<button id="ahead">Học vượt sang ${T('ngày','chặng')} ${cur+1}</button>`):'')
-      :T('<button class="pri" id="doneBtn">Tôi đã thuộc 10 từ này</button><p>Bài mới mở mỗi ngày một lần.</p>','<button class="pri" id="doneBtn">Đã thuộc 10 thần chú · +50 XP</button><p>Chặng mới mở mỗi ngày một lần.</p>')}
+      ?T(`<span class="badge">Đã thuộc bài ${cur}</span><button class="pri" id="toQuiz">Làm bài kiểm tra bài ${cur}</button>`,`<span class="badge">Đã thuộc chặng ${cur}</span><button class="pri" id="toBattle">Đấu phép chặng ${cur}</button>`)+(!isLast?(cur+1<=u?`<button id="goNext">Sang ${T('bài','chặng')} ${cur+1}</button>`:`<button id="ahead">Học vượt sang ${T('bài','chặng')} ${cur+1}</button>`):'')
+      :T('<button class="pri" id="doneBtn">Tôi đã thuộc 25 từ này</button><p>Mỗi ngày mở thêm một bài, bài chưa học vẫn được giữ lại.</p>','<button class="pri" id="doneBtn">Đã thuộc 25 thần chú · +100 XP</button><p>Chặng mới mở mỗi ngày một lần.</p>')}
     <div class="pager"><button id="prev" ${cur<=1?'disabled':''}>‹ Trước</button><button id="next" ${cur>=u?'disabled':''}>Sau ›</button></div>
   </div>
   ${!TTS?'<p class="note">Trình duyệt này không hỗ trợ đọc phát âm, hãy dựa vào phiên âm IPA.</p>':''}`;
@@ -1195,7 +1203,7 @@ function options(x){
   return shuffle([x,...same.concat(rest).slice(0,3)]).map(y=>y.id);
 }
 const pool=day=>day==='mix'?shuffle(doneDays().flatMap(lesson)).slice(0,10):shuffle(lesson(day));
-function dayOptions(sel){const days=doneDays();return days.map(d=>`<option value="${d}" ${sel===d?'selected':''}>${T('Ngày','Chặng')} ${d}${S.scores[d]?T(` · tốt nhất ${S.scores[d].best}/10`,' · '+stars(S.scores[d])):''}${isGame()&&S.bw[d]?' · đã thắng':''}</option>`).join('')+(days.length>1?`<option value="mix" ${sel==='mix'?'selected':''}>${T('Ôn tổng hợp: 10 từ ngẫu nhiên đã học','Hỗn hợp: 10 thần chú ngẫu nhiên đã học')}</option>`:'')}
+function dayOptions(sel){const days=doneDays();return days.map(d=>`<option value="${d}" ${sel===d?'selected':''}>${T('Bài','Chặng')} ${d}${S.scores[d]?T(` · tốt nhất ${S.scores[d].best}/${sn(S.scores[d])}`,' · '+stars(S.scores[d])):''}${isGame()&&S.bw[d]?' · đã thắng':''}</option>`).join('')+(days.length>1?`<option value="mix" ${sel==='mix'?'selected':''}>${T('Ôn tổng hợp: 10 từ ngẫu nhiên đã học','Hỗn hợp: 10 thần chú ngẫu nhiên đã học')}</option>`:'')}
 function defaultDay(){const days=doneDays();return days.filter(d=>d!==cur||days.length===1).pop()??days[days.length-1]}
 
 /* ---------- classic quiz ---------- */
@@ -1212,7 +1220,7 @@ function renderQuiz(){
   if(qDay==null||(qDay!=='mix'&&!S.done[qDay]))qDay=defaultDay();
   const pick=`<div class="pick"><label for="qSel">Chọn bài:</label><select id="qSel">${dayOptions(qDay)}</select>${Q?'':'<button class="pri" id="qStart">Bắt đầu</button>'}</div>`;
   if(!Q||Q.day!==qDay){
-    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra</p><h2>Trắc nghiệm 10 câu, không giới hạn thời gian</h2><p class="g">Chọn nghĩa, chọn từ tiếng Anh, hoặc nghe rồi chọn từ.</p></div></div>${pick}
+    box.innerHTML=`<div class="head"><div><p class="kick">Kiểm tra</p><h2>Trắc nghiệm cả bài, không giới hạn thời gian</h2><p class="g">Chọn nghĩa, chọn từ tiếng Anh, hoặc nghe rồi chọn từ.</p></div></div>${pick}
     <div class="empty panel"><p>${qDay==='mix'?'10 từ ngẫu nhiên đã học':esc(groupsOf(lesson(qDay)))}</p></div>`;
     Q=null;return;
   }
@@ -1220,9 +1228,9 @@ function renderQuiz(){
   if(Q.i>=n){
     const right=Q.items.filter(it=>it.pick===it.id),wrong=Q.items.filter(it=>it.pick!==it.id);
     box.innerHTML=`<div class="quizbox">${pick}
-      <p class="kick">Kết quả ${qDay==='mix'?'ôn tổng hợp':'ngày '+qDay}</p>
+      <p class="kick">Kết quả ${qDay==='mix'?'ôn tổng hợp':'bài '+qDay}</p>
       <p class="score">${right.length}/${n}</p>
-      <p>${right.length===n?'Hoàn hảo, bạn đã thuộc hết bài này.':right.length>=7?'Khá tốt. Ôn lại vài từ bên dưới nhé.':'Nên học lại bài này rồi làm lại.'}</p>
+      <p>${right.length===n?'Hoàn hảo, bạn đã thuộc hết bài này.':right.length>=n*.7?'Khá tốt. Ôn lại vài từ bên dưới nhé.':'Nên học lại bài này rồi làm lại.'}</p>
       ${wrong.length?`<h3>Từ cần ôn lại</h3><ul class="miss">${wrong.map(it=>{const x=W[it.id];return `<li class="panel"><b lang="en">${esc(x.w)}</b> /${esc(x.ipa)}/ · ${esc(x.vi)}${exHtml(x)}</li>`}).join('')}</ul>`:''}
       <div class="tools"><button class="pri" id="qRetry">Làm lại</button><button data-nav="hoc">Về bài học</button></div></div>`;
     return;
@@ -1246,13 +1254,13 @@ function answerQuiz(o){
   it.pick=o;say(W[it.id].w);(o===it.id?SFX.ok:SFX.bad)();
   if(Q.i===Q.items.length-1){
     const right=Q.items.filter(q=>q.pick===q.id).length;
-    if(Q.day!=='mix'){const p=S.scores[Q.day];S.scores[Q.day]={best:Math.max(p?.best||0,right),last:right,at:today()}}
+    if(Q.day!=='mix'){const p=S.scores[Q.day];S.scores[Q.day]={n:Q.items.length,best:Math.max(p?.best||0,right),last:right,at:today()}}
     gainXP(right*5);save();header();
   }
   renderQuiz();$('qNext')?.focus({preventScroll:true});
 }
 function emptyHtml(t){return `<div class="head"><div><p class="kick">${t}</p><h2>${T('Chưa có bài để kiểm tra','Chưa có thần chú để thử')}</h2></div></div>
-  <div class="empty panel"><p>${T('Học xong bài ngày 1 và bấm “Tôi đã thuộc 10 từ này”, phần này sẽ mở ra.','Học xong chặng 1 và bấm “Đã thuộc 10 thần chú”, phần này sẽ mở ra.')}</p><button class="pri" data-day="${nextDay()}">${T('Vào bài ngày','Vào chặng')} ${nextDay()}</button></div>`}
+  <div class="empty panel"><p>${T('Học xong bài 1 và bấm “Tôi đã thuộc 25 từ này”, phần này sẽ mở ra.','Học xong chặng 1 và bấm “Đã thuộc 25 thần chú”, phần này sẽ mở ra.')}</p><button class="pri" data-day="${nextDay()}">${T('Vào bài','Vào chặng')} ${nextDay()}</button></div>`}
 
 /* ---------- battle ---------- */
 const SEC=20,RC=150.8;
@@ -1329,7 +1337,7 @@ function floatNum(text,cls){const p=B.p,x=158+464*p/100,y=126+54*p/100,d=documen
 function showCombo(){const c=A('#combo');if(B.combo>=2){c.textContent='Combo ×'+B.combo+(B.combo>=3?' · +1':'');c.classList.add('on')}else c.classList.remove('on')}
 const TAUNT=['Hí hí! Sai rồi!','Thuốc độc của ta mạnh hơn!','Vạc thuốc sôi rồi đây!','Thử lại đi, tập sự!'];
 
-function buildBattle(day){return pool(day).map(x=>{const cz=x.ex&&x.ex.toLowerCase().includes(x.w.toLowerCase());return {id:x.id,t:cz&&Math.random()<.5?'cloze':'vi',opts:options(x),pick:undefined,delta:0}})}
+function buildBattle(day){return pool(day).slice(0,10).map(x=>{const cz=x.ex&&x.ex.toLowerCase().includes(x.w.toLowerCase());return {id:x.id,t:cz&&Math.random()<.5?'cloze':'vi',opts:options(x),pick:undefined,delta:0}})}
 function startBattle(day){stopTimer();bDay=day;B={day,items:buildBattle(day),i:0,p:50,state:'play',xp:0,lastSec:SEC,combo:0,maxCombo:0};arena.classList.remove('idle');setP(50);showCombo();renderBattle();Music.start();beginQ()}
 function stopTimer(){cancelAnimationFrame(raf);raf=0}
 function beginQ(){B.t0=performance.now();B.lastSec=SEC;setRing(SEC*1000);renderBattleBody();tick()}
@@ -1430,14 +1438,14 @@ function renderFlash(){
   const box=$('v-flashcard'),u=unlocked();
   if(fDay==null||(fDay!=='mix'&&fDay>u))fDay=Math.min(cur,u);
   if(!F||F.day!==fDay){startFlash(fDay);return}
-  const opts=Array.from({length:u},(_,i)=>i+1).map(d=>`<option value="${d}" ${fDay===d?'selected':''}>Ngày ${d}${S.done[d]?' · đã học':''}</option>`).join('')+(doneDays().length>1?`<option value="mix" ${fDay==='mix'?'selected':''}>Ôn tổng hợp: 20 từ đã học</option>`:'');
+  const opts=Array.from({length:u},(_,i)=>i+1).map(d=>`<option value="${d}" ${fDay===d?'selected':''}>Bài ${d}${S.done[d]?' · đã học':''}</option>`).join('')+(doneDays().length>1?`<option value="mix" ${fDay==='mix'?'selected':''}>Ôn tổng hợp: 20 từ đã học</option>`:'');
   const head=`<div class="head"><div><p class="kick">Flashcard</p><h2>Lật thẻ để ghi nhớ</h2><p class="g">Nhìn từ tiếng Anh, tự nhớ nghĩa rồi lật thẻ. Phím tắt: Space lật thẻ, ← → chuyển thẻ, 1 đã nhớ, 2 chưa nhớ.</p></div>
     <div class="tools"><label for="fSel" style="font-weight:600">Bài:</label><select id="fSel">${opts}</select><button id="fShuffle">Xáo thẻ</button></div></div>`;
   const n=F.ids.length;
   if(F.i>=n){
     box.innerHTML=head+`<div class="fcwrap"><div class="fcsum panel"><p class="kick">Hoàn thành ${n} thẻ</p><p class="score">${F.known.length}/${n}</p><p>${F.unknown.length?'Những từ bạn chưa nhớ:':'Bạn đã nhớ hết các thẻ trong lượt này.'}</p>
       ${F.unknown.length?`<ul>${F.unknown.map(id=>`<li lang="en">${esc(W[id].w)}</li>`).join('')}</ul>`:''}
-      <div class="tools">${F.unknown.length?`<button class="pri" id="fAgain">Ôn lại ${F.unknown.length} thẻ chưa nhớ</button>`:''}<button id="fRestart">Học lại từ đầu</button>${fDay!=='mix'&&S.done[fDay]?`<button data-nav="kiem-tra">Làm bài kiểm tra</button>`:fDay!=='mix'?`<button data-day="${fDay}">Về bài ngày ${fDay}</button>`:''}</div></div></div>`;
+      <div class="tools">${F.unknown.length?`<button class="pri" id="fAgain">Ôn lại ${F.unknown.length} thẻ chưa nhớ</button>`:''}<button id="fRestart">Học lại từ đầu</button>${fDay!=='mix'&&S.done[fDay]?`<button data-nav="kiem-tra">Làm bài kiểm tra</button>`:fDay!=='mix'?`<button data-day="${fDay}">Về bài ${fDay}</button>`:''}</div></div></div>`;
     return;
   }
   const x=W[F.ids[F.i]],k=F.i%5;
@@ -1480,25 +1488,25 @@ ${sprite(WIZ,WIZP,26,52,3.9)}${sprite(WIT,WITP,250,52,3.9)}
 </svg>`;
 function renderHome(){
   const dd=doneDays().length;let last=null;try{last=localStorage.getItem('rails-english-500-mode')}catch(e){}
-  $('v-trang-chu').innerHTML=`<div class="homehead"><p class="kick">500 từ vựng · 50 ngày · 10 từ mỗi ngày</p><h2>Bạn muốn học theo cách nào?</h2><p>Hai chế độ có cùng nội dung và dùng chung một tiến độ: học bài ở chế độ này thì chế độ kia cũng được tính.</p></div>
+  $('v-trang-chu').innerHTML=`<div class="homehead"><p class="kick">500 từ vựng · 20 bài · 25 từ mỗi bài</p><h2>Bạn muốn học theo cách nào?</h2><p>Hai chế độ có cùng nội dung và dùng chung một tiến độ: học bài ở chế độ này thì chế độ kia cũng được tính.</p></div>
   <div class="modes">
-    <a class="mode c" href="#hoc"><div class="pic">${PIC_CLASSIC}</div><div class="txt"><h3>Học & kiểm tra</h3><p>Giao diện học quen thuộc, gọn gàng, tập trung vào từ vựng.</p><ul><li>10 từ mỗi ngày: phiên âm, phát âm, nghĩa, câu ví dụ</li><li>Trắc nghiệm 10 câu, không giới hạn thời gian</li><li>Lộ trình 50 ngày</li></ul><span class="go">${last==='classic'?'Tiếp tục học':'Vào học'}</span></div></a>
-    <a class="mode g" href="#ban-do"><div class="pic">${PIC_GAME}</div><div class="txt"><h3>The Witch Adventure <em class="beta">BETA</em></h3><p>Cùng nội dung đó, học theo kiểu game nhập vai.</p><ol><li>Bản đồ 10 vùng đất, 50 chặng</li><li>Play battle với Phù thủy Độc Dược</li><li>Combo, cấp độ, XP</li></ol><span class="go">${last==='game'?'Continue Adventure':'Start Adventure'}</span></div></a>
+    <a class="mode c" href="#hoc"><div class="pic">${PIC_CLASSIC}</div><div class="txt"><h3>Học & kiểm tra</h3><p>Giao diện học quen thuộc, gọn gàng, tập trung vào từ vựng.</p><ul><li>25 từ mỗi bài: phiên âm, phát âm, nghĩa, câu ví dụ kèm bản dịch</li><li>Trắc nghiệm cả bài, không giới hạn thời gian</li><li>Lộ trình 20 bài</li></ul><span class="go">${last==='classic'?'Tiếp tục học':'Vào học'}</span></div></a>
+    <a class="mode g" href="#ban-do"><div class="pic">${PIC_GAME}</div><div class="txt"><h3>The Witch Adventure <em class="beta">BETA</em></h3><p>Cùng nội dung đó, học theo kiểu game nhập vai.</p><ol><li>Bản đồ 10 vùng đất, 20 chặng</li><li>Play battle với Phù thủy Độc Dược</li><li>Combo, cấp độ, XP</li></ol><span class="go">${last==='game'?'Continue Adventure':'Start Adventure'}</span></div></a>
   </div>
-  <div class="shared panel"><b>Tiến độ chung</b><div class="pbar"><i style="width:${dd*2}%"></i></div><span>${dd*10}/500 từ · ngày ${nextDay()}/${DAYS}${S.battles.won?' · '+S.battles.won+' trận đấu phép thắng':''}</span></div>`;
+  <div class="shared panel"><b>Tiến độ chung</b><div class="pbar"><i style="width:${dd/DAYS*100}%"></i></div><span>${dd*PER}/500 từ · bài ${nextDay()}/${DAYS}${S.battles.won?' · '+S.battles.won+' trận đấu phép thắng':''}</span></div>`;
 }
 function renderPath(){
-  const u=unlocked(),nd=nextDay(),dd=doneDays().length,sc=Object.values(S.scores),avg=sc.length?Math.round(sc.reduce((a,x)=>a+x.best,0)/sc.length*10):null;
-  $('v-lo-trinh').innerHTML=`<div class="head"><div><p class="kick">Lộ trình</p><h2>50 ngày, 500 từ</h2><p class="g">Đã học ${dd*10}/500 từ${avg!=null?` · điểm kiểm tra tốt nhất trung bình ${avg}%`:''}. Mỗi ngày mở thêm một bài 10 từ.</p></div><div class="tools"><button id="reset">Đặt lại tiến độ</button></div></div>
+  const u=unlocked(),nd=nextDay(),dd=doneDays().length,sc=Object.values(S.scores),avg=sc.length?Math.round(sc.reduce((a,x)=>a+x.best/sn(x),0)/sc.length*100):null;
+  $('v-lo-trinh').innerHTML=`<div class="head"><div><p class="kick">Lộ trình</p><h2>20 bài, 500 từ</h2><p class="g">Đã học ${dd*PER}/500 từ${avg!=null?` · điểm kiểm tra tốt nhất trung bình ${avg}%`:''}. Mỗi ngày mở thêm một bài 25 từ, bài chưa học vẫn được giữ lại.</p></div><div class="tools"><button id="reset">Đặt lại tiến độ</button></div></div>
   <ul class="days">${Array.from({length:DAYS},(_,i)=>{const d=i+1,dn=S.done[d],s2=S.scores[d],lock=d>u;const cls=dn?'d':d===nd&&!lock?'t':'';
-    const sub=lock?'Chưa mở':dn?(s2?`Kiểm tra ${s2.best}/10`:'Đã học'):d===nd?'Hôm nay':'Chưa học';
-    return `<li><button class="${cls}" data-day="${d}" ${lock?'disabled':''} aria-label="Ngày ${d}, ${sub}"><b>Ngày ${d}</b><span>${sub}</span></button></li>`}).join('')}</ul>`;
+    const sub=lock?'Chưa mở':dn?(s2?`Kiểm tra ${s2.best}/${sn(s2)}`:'Đã học'):d===nd?'Hôm nay':'Chưa học';
+    return `<li><button class="${cls}" data-day="${d}" ${lock?'disabled':''} aria-label="Bài ${d}, ${sub}"><b>Bài ${d}</b><span>${sub}</span></button></li>`}).join('')}</ul>`;
 }
 
 /* ---------- vocabulary manager ---------- */
 const ORIG=W.map(x=>({...x}));
 function applyEdits(){ORIG.forEach((o,i)=>{const e=S.ed[i]?.f;Object.assign(W[i],o,e||{})})}
-const dayOf=x=>Math.floor(x.id/10)+1;
+const dayOf=x=>Math.floor(x.id/PER)+1;
 const isStar=id=>S.star[id]?.v===1,isKnown=id=>S.known[id]?.v===1,isEdited=id=>!!S.ed[id]?.f;
 function setFlag(k,id,v){S[k][id]={v:v?1:0,at:Date.now()}}
 const VST=[['all','Tất cả'],['new','Chưa học'],['learned','Đã học'],['known','Đã thuộc'],['review','Đã học, chưa thuộc'],['star','Gắn sao'],['edited','Đã sửa']];
@@ -1509,7 +1517,7 @@ function vMatch(x){
   if(V.g!=='all'&&x.g!==+V.g)return false;
   switch(V.st){case 'new':if(S.done[d])return false;break;case 'learned':if(!S.done[d])return false;break;case 'known':if(!isKnown(x.id))return false;break;
     case 'review':if(!S.done[d]||isKnown(x.id))return false;break;case 'star':if(!isStar(x.id))return false;break;case 'edited':if(!isEdited(x.id))return false;break}
-  if(V.q){const q=norm1(V.q.trim());if(q&&!norm1(x.w+' '+x.vi+' '+x.ex+' '+x.ipa).includes(q))return false}
+  if(V.q){const q=norm1(V.q.trim());if(q&&!norm1(x.w+' '+x.vi+' '+x.ex+' '+x.exv+' '+x.ipa).includes(q))return false}
   return true;
 }
 function vList(){
@@ -1526,8 +1534,8 @@ function vRow(x,q){
   return `<li class="vrow panel" data-v="${x.id}">
     <span class="n">#${x.id+1}</span>
     <div><h3 lang="en">${mk(x.w,q)}</h3><p class="ipa">/${esc(x.ipa)}/</p></div>
-    <div class="vm"><p class="vi">${mk(x.vi,q)}</p>${x.ex?`<p class="vx" lang="en">${mk(x.ex,q)}</p>`:''}
-      <div class="tags"><span class="tag">${esc(G[x.g])}</span><span class="tag">Ngày ${d}</span>${lr?'<span class="tag ok">Đã học</span>':''}${kn?'<span class="tag km">Đã thuộc</span>':''}${ed?'<span class="tag ed">Đã sửa</span>':''}</div></div>
+    <div class="vm"><p class="vi">${mk(x.vi,q)}</p>${x.ex?`<p class="vx" lang="en">${mk(x.ex,q)}</p>`:''}${x.exv?`<p class="vx vxv">${mk(x.exv,q)}</p>`:''}
+      <div class="tags"><span class="tag">${esc(G[x.g])}</span><span class="tag">Bài ${d}</span>${lr?'<span class="tag ok">Đã học</span>':''}${kn?'<span class="tag km">Đã thuộc</span>':''}${ed?'<span class="tag ed">Đã sửa</span>':''}</div></div>
     <div class="vact">${TTS?`<button data-say="${x.id}" aria-label="Nghe ${esc(x.w)}" title="Nghe">${ICON}</button>`:''}
       <button class="st" data-star="${x.id}" aria-pressed="${st}" aria-label="Gắn sao ${esc(x.w)}" title="Gắn sao">${st?'★':'☆'}</button>
       <button class="kn" data-known="${x.id}" aria-pressed="${kn}" aria-label="Đã thuộc ${esc(x.w)}" title="Đánh dấu đã thuộc">✓</button>
@@ -1564,7 +1572,7 @@ function renderVocab(){
 function openEdit(id){
   edId=id;const x=W[id],o=ORIG[id],f=$('edForm');
   $('edT').textContent='Sửa từ #'+(id+1);
-  f.w.value=x.w;f.ipa.value=x.ipa;f.vi.value=x.vi;f.ex.value=x.ex;
+  f.w.value=x.w;f.ipa.value=x.ipa;f.vi.value=x.vi;f.ex.value=x.ex;f.exv.value=x.exv;
   $('edOrig').textContent=isEdited(id)?`Bản gốc: ${o.w} · ${o.vi}`:'';
   $('edReset').hidden=!isEdited(id);
   $('edDlg').classList.add('on');f.vi.focus();
@@ -1572,7 +1580,7 @@ function openEdit(id){
 const closeEdit=()=>{$('edDlg').classList.remove('on');edId=null};
 $('edForm').addEventListener('submit',e=>{
   e.preventDefault();if(edId==null)return;const f=e.target,o=ORIG[edId];
-  const v={w:f.w.value.trim(),ipa:f.ipa.value.trim().replace(/^\/|\/$/g,''),vi:f.vi.value.trim(),ex:f.ex.value.trim()};
+  const v={w:f.w.value.trim(),ipa:f.ipa.value.trim().replace(/^\/|\/$/g,''),vi:f.vi.value.trim(),ex:f.ex.value.trim(),exv:f.exv.value.trim()};
   if(!v.w||!v.vi)return;
   const diffF={};for(const k in v)if(v[k]!==o[k])diffF[k]=v[k];
   S.ed[edId]={f:Object.keys(diffF).length?diffF:null,at:Date.now()};
@@ -1584,7 +1592,7 @@ $('edDlg').addEventListener('click',e=>{if(e.target.id==='edDlg')closeEdit()});
 document.addEventListener('input',e=>{if(e.target.id==='vQ'){V.q=e.target.value;V.limit=60;renderVocabList()}});
 async function csvOut(){
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
-  const rows=[['STT','Ngày','Nhóm','Từ vựng','Phiên âm','Nghĩa','Ví dụ','Đã học','Đã thuộc','Gắn sao']].concat(vList().map(x=>[x.id+1,dayOf(x),G[x.g],x.w,'/'+x.ipa+'/',x.vi,x.ex,S.done[dayOf(x)]?'Có':'',isKnown(x.id)?'Có':'',isStar(x.id)?'Có':'']));
+  const rows=[['STT','Bài','Nhóm','Từ vựng','Phiên âm','Nghĩa','Ví dụ','Nghĩa ví dụ','Đã học','Đã thuộc','Gắn sao']].concat(vList().map(x=>[x.id+1,dayOf(x),G[x.g],x.w,'/'+x.ipa+'/',x.vi,x.ex,x.exv,S.done[dayOf(x)]?'Có':'',isKnown(x.id)?'Có':'',isStar(x.id)?'Có':'']));
   const text='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
   try{const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:'rails-english-500.csv',data:text});return}}catch(e){if(window.claude?.use){toast('Chưa tải được file CSV');return}}
   const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
@@ -1645,7 +1653,7 @@ document.addEventListener('click',e=>{
     case 'fShuffle':startFlash(fDay,shuffle(F.ids));break;
     case 'fAgain':startFlash(fDay,F.unknown.slice());break;
     case 'fRestart':startFlash(fDay);break;
-    case 'doneBtn':S.done[cur]=today();gainXP(50,'thuộc chặng '+cur);if(!isGame())toast('Đã lưu: bạn đã thuộc ngày '+cur);save();header();renderLearn();break;
+    case 'doneBtn':S.done[cur]=today();gainXP(100,'thuộc chặng '+cur);if(!isGame())toast('Đã lưu: bạn đã thuộc bài '+cur);save();header();renderLearn();break;
     case 'toQuiz':qDay=cur;Q=null;go('kiem-tra');startQuiz(cur);break;
     case 'toBattle':bDay=cur;B=null;go('dau-phep');break;
     case 'goNext':cur++;renderLearn();scrollTo(0,0);break;
@@ -1660,7 +1668,7 @@ document.addEventListener('click',e=>{
     case 'bNext':nextBattle();break;
     case 'music':musicOn=!musicOn;try{localStorage.setItem('rails-english-500-music',musicOn?'1':'0')}catch(e){};if(musicOn&&B&&B.state==='play')Music.start();else Music.stop();b.textContent=musicOn?'Tắt nhạc':'Bật nhạc';b.setAttribute('aria-pressed',musicOn);break;
     case 'mute':muted=!muted;try{localStorage.setItem('rails-english-500-mute',muted?'1':'0')}catch(e){};b.textContent=muted?'Bật hiệu ứng':'Tắt hiệu ứng';b.setAttribute('aria-pressed',muted);break;
-    case 'reset':ask('Xoá toàn bộ tiến độ (dùng chung cho cả hai chế độ), XP và điểm, bắt đầu lại từ ngày 1 hôm nay?',()=>{S=fresh();cur=1;Q=null;qDay=null;B=null;bDay=null;save();render()});break;
+    case 'reset':ask('Xoá toàn bộ tiến độ (dùng chung cho cả hai chế độ), XP và điểm, bắt đầu lại từ bài 1?',()=>{S=fresh();cur=1;Q=null;qDay=null;B=null;bDay=null;save();render()});break;
   }
 });
 document.addEventListener('change',e=>{
@@ -1689,7 +1697,7 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('hashchange',render);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Music.stop();else if(B&&B.state==='play')Music.start()});
-addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Chặng':String(Math.floor(x.id/10)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Ví dụ':x.ex,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#cards',W.map(x=>({'STT':String(x.id+1),'Bài':String(Math.floor(x.id/PER)+1),'Nhóm':G[x.g],'Từ vựng':x.w,'Phiên âm':'/'+x.ipa+'/','Nghĩa':x.vi,'Ví dụ':x.ex,'Nghĩa ví dụ':x.exv,'Đã học':S.done[Math.floor(x.id/10)+1]?'Có':'Chưa'}))));
 
 /* ---------- restore across republish ---------- */
 function start(d){
