@@ -1,6 +1,6 @@
 # Rails English 500
 
-Học 500 từ vựng tiếng Anh cho phỏng vấn Ruby on Rails, với hai chế độ dùng chung một tiến độ:
+Học 500 từ vựng tiếng Anh giao tiếp cho buổi phỏng vấn của lập trình viên Ruby on Rails, với hai chế độ dùng chung một tiến độ. Bộ từ không gồm thuật ngữ chuyên ngành (object-oriented, full-stack, back-end…): 20 nhóm đi theo mạch một buổi phỏng vấn, từ mở đầu, giới thiệu bản thân, mô tả công việc, kể thành tích theo STAR, nêu ý kiến, trả lời câu hỏi khó, đến hỏi ngược và đàm phán.
 
 1. **Học & kiểm tra:** giao diện học thường (Bài học, Flashcard, Kiểm tra, Lộ trình 50 ngày, Từ vựng).
    Trang **Từ vựng** quản lí cả 500 từ: tìm kiếm (không cần dấu), lọc theo nhóm và trạng thái, gắn sao, đánh dấu đã thuộc, sửa từ, nghĩa hay câu ví dụ, và xuất CSV.
